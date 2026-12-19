@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#0b0f0d"/>
+  <g stroke="#43e08a" stroke-opacity="0.07" stroke-width="1">
+    <path d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200M0 300H1200M0 360H1200M0 420H1200M0 480H1200M0 540H1200"/>
+    <path d="M60 0V630M120 0V630M180 0V630M240 0V630M300 0V630M360 0V630M420 0V630M480 0V630M540 0V630M600 0V630M660 0V630M720 0V630M780 0V630M840 0V630M900 0V630M960 0V630M1020 0V630M1080 0V630M1140 0V630"/>
+  </g>
+  <text x="80" y="250" font-family="Consolas, monospace" font-size="40" fill="#43e08a">&gt; STEMTV.exe</text>
+  <text x="82" y="360" font-family="Consolas, monospace" font-size="96" fill="#eafff2">STEMTV.exe</text>
+  <text x="86" y="440" font-family="Consolas, monospace" font-size="32" fill="#7f9489">reverse engineering · windows · game engine · security</text>
+  <rect x="80" y="500" width="340" height="4" fill="#43e08a"/>
+</svg>

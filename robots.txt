@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yoigame887.github.io/STEMTV-exe/sitemap.xml
