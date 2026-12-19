@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PE Header Viewer | อ่าน header ของ .exe .dll ในเบราว์เซอร์ | STEMTV.exe</title>
+<meta name="description" content="เลือกไฟล์ .exe หรือ .dll ในเครื่อง แล้วอ่าน DOS header, NT header, machine, entry point, ขนาด image และตาราง section ไฟล์ไม่ถูกอัปโหลด ทำงานในเบราว์เซอร์ | PE header viewer, client-side only.">
+<meta name="author" content="STEMTV CH">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/tools/pe-header-viewer.html">
+<meta name="theme-color" content="#0b0f0d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STEMTV.exe">
+<meta property="og:title" content="PE Header Viewer | STEMTV.exe">
+<meta property="og:description" content="อ่าน DOS/NT header, entry point, image size และ section table ของไฟล์ PE ในเบราว์เซอร์">
+<meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/tools/pe-header-viewer.html">
+<meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PE Header Viewer | STEMTV.exe">
+<meta name="twitter:description" content="อ่าน header ของไฟล์ .exe .dll ได้ในเบราว์เซอร์">
+
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PE Header Viewer",
+  "description": "อ่าน DOS header, NT header, entry point, image size และตาราง section ของไฟล์ PE ในเครื่อง",
+  "url": "https://yoigame887.github.io/STEMTV-exe/tools/pe-header-viewer.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "ต้องใช้ JavaScript และ File API",
+  "inLanguage": "th",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "THB" },
+  "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
+  "isPartOf": { "@type": "WebSite", "name": "STEMTV.exe", "url": "https://yoigame887.github.io/STEMTV-exe/" }
+}
+</script>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
+  <nav aria-label="เมนูหลัก">
+    <a href="../index.html#about">about</a>
+    <a href="../index.html#projects">projects</a>
+    <a href="index.html">tools</a>
+    <a href="../index.html#links">links</a>
+  </nav>
+</header>
+
+<main id="top" class="project-page">
+  <p class="crumbs"><a href="../index.html">STEMTV.exe</a><span class="sep">/</span><a href="index.html">tools</a><span class="sep">/</span><span class="current">pe-header-viewer</span></p>
+
+  <p class="tag">// tools</p>
+  <h1 class="project-title">PE Header Viewer</h1>
+  <p class="tagline">เลือกไฟล์ .exe หรือ .dll แล้วดู header แบบเร็ว ๆ ไม่ต้องเปิดโปรแกรมอื่น</p>
+  <p class="tagline muted">Read the DOS and NT headers of a PE file without leaving the browser.</p>
+
+  <p class="tool-note">ไฟล์ถูกอ่านในหน่วยความจำของเบราว์เซอร์ด้วย FileReader เท่านั้น ไม่มีการอัปโหลดขึ้นเซิร์ฟเวอร์ ลองได้กับไฟล์ของ Windows เช่น C:\Windows\System32\notepad.exe</p>
+
+  <div class="window tool">
+    <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">pe-header-viewer</span></div>
+    <div class="window-body">
+
+      <div class="field">
+        <label for="pe-file">ไฟล์ .exe / .dll / .sys</label>
+        <input id="pe-file" type="file" aria-label="เลือกไฟล์ PE จากเครื่อง" accept=".exe,.dll,.sys,.ocx,.scr,application/octet-stream">
+      </div>
+
+      <p class="tool-status" id="pe-status" role="status" aria-live="polite">ยังไม่ได้เลือกไฟล์</p>
+
+      <div id="pe-result" hidden>
+        <ul class="kv" id="pe-summary"></ul>
+        <h2 style="margin:22px 0 4px">sections</h2>
+        <div class="table-wrap">
+          <table class="sections" id="pe-sections">
+            <thead>
+              <tr>
+                <th scope="col">name</th>
+                <th scope="col">virtual size</th>
+                <th scope="col">virtual addr</th>
+                <th scope="col">raw size</th>
+                <th scope="col">raw offset</th>
+                <th scope="col">characteristics</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="window" style="margin-top:18px">
+    <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">pe-notes.txt</span></div>
+    <div class="window-body">
+      <p>ค่าที่อ่านได้คือค่าดิบใน header ไม่ได้โหลดหรือรันไฟล์ ค่า RVA ยังไม่ได้แปลงเป็นตำแหน่งในไฟล์</p>
+      <p class="muted">Values are read straight from the header. Nothing is loaded, mapped or executed.</p>
+      <ul class="facts">
+        <li><span class="k">รองรับ</span><span class="v">PE32 และ PE32+ · x86, x64, ARM64</span></li>
+        <li><span class="k">ความเป็นส่วนตัว</span><span class="v">ไฟล์อยู่ในแท็บนี้เท่านั้น · file stays in this tab</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="back"><a class="btn" href="index.html">← กลับไปหน้า tools</a></p>
+</main>
+
+<footer class="site-footer">
+  <span>STEMTV.exe</span>
+  <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+</footer>
+
+<script src="../script.js" defer></script>
+<script>
+function u8(d, o) { return d[o]; }
+function u16(d, o) { return d[o] | (d[o + 1] << 8); }
+function u32(d, o) { return (d[o] | (d[o + 1] << 8) | (d[o + 2] << 16) | (d[o + 3] << 24)) >>> 0; }
+function u64(d, o) { return u32(d, o) + u32(d, o + 4) * 4294967296; }
+
+function readName(d, o, n) {
+  var s = '';
+  for (var i = 0; i < n; i++) {
+    var c = d[o + i];
+    if (!c) break;
+    s += String.fromCharCode(c);
+  }
+  return s;
+}
+
+var PE_MACHINE = {
+  0x014c: 'i386 (x86)',
+  0x8664: 'AMD64 (x64)',
+  0x01c0: 'ARM',
+  0x01c4: 'ARMv7 (Thumb-2)',
+  0xaa64: 'ARM64',
+  0x0200: 'IA64',
+  0x0ebc: 'EFI byte code'
+};
+
+var PE_SUBSYSTEM = {
+  1: 'NATIVE',
+  2: 'WINDOWS_GUI',
+  3: 'WINDOWS_CUI',
+  5: 'OS2_CUI',
+  7: 'POSIX_CUI',
+  9: 'WINDOWS_CE_GUI',
+  10: 'EFI_APPLICATION',
+  11: 'EFI_BOOT_SERVICE_DRIVER',
+  12: 'EFI_RUNTIME_DRIVER',
+  13: 'EFI_ROM',
+  14: 'XBOX',
+  16: 'WINDOWS_BOOT_APPLICATION'
+};
+
+function sectionFlags(ch) {
+  var f = [];
+  if (ch & 0x20000000) f.push('X');
+  if (ch & 0x40000000) f.push('R');
+  if (ch & 0x80000000) f.push('W');
+  if (ch & 0x00000020) f.push('CODE');
+  if (ch & 0x00000040) f.push('IDATA');
+  if (ch & 0x00000080) f.push('UDATA');
+  return f.join(' ') || '-';
+}
+
+function hex(n, pad) {
+  var s = (n >>> 0).toString(16).toUpperCase();
+  while (s.length < (pad || 8)) s = '0' + s;
+  return '0x' + s;
+}
+
+function parsePE(d) {
+  var size = d.length;
+  if (size < 0x40) throw new Error('ไฟล์เล็กเกินไปสำหรับ PE');
+  if (u8(d, 0) !== 0x4d || u8(d, 1) !== 0x5a) throw new Error('ไม่พบ MZ header ไฟล์นี้ไม่ใช่ PE');
+  var lfanew = u32(d, 0x3c);
+  if (lfanew + 24 > size) throw new Error('e_lfanew ชี้เกินขนาดไฟล์');
+  if (!(u8(d, lfanew) === 0x50 && u8(d, lfanew + 1) === 0x45 && u8(d, lfanew + 2) === 0 && u8(d, lfanew + 3) === 0)) {
+    throw new Error('ไม่พบลายเซ็น PE ที่ e_lfanew');
+  }
+
+  var machine = u16(d, lfanew + 4);
+  var nsec = u16(d, lfanew + 6);
+  var timestamp = u32(d, lfanew + 8);
+  var optSize = u16(d, lfanew + 20);
+  var characteristics = u16(d, lfanew + 22);
+  var opt = lfanew + 24;
+  if (opt + 2 > size) throw new Error('optional header สั้นเกินไป');
+  var magic = u16(d, opt);
+  var pe32plus = magic === 0x20b;
+  if (magic !== 0x10b && magic !== 0x20b) throw new Error('magic ของ optional header ไม่รู้จัก: ' + hex(magic, 4));
+
+  var entry = u32(d, opt + 16);
+  var imageBase = pe32plus ? u64(d, opt + 24) : u32(d, opt + 28);
+  var sizeOfImage = u32(d, opt + 56);
+  var sizeOfHeaders = u32(d, opt + 60);
+  var checksum = u32(d, opt + 64);
+  var subsystem = u16(d, opt + 68);
+  var dllCharacteristics = u16(d, opt + 70);
+
+  var sections = [];
+  var table = opt + optSize;
+  for (var i = 0; i < nsec; i++) {
+    var o = table + i * 40;
+    if (o + 40 > size) break;
+    sections.push({
+      name: readName(d, o, 8),
+      vsize: u32(d, o + 8),
+      vaddr: u32(d, o + 12),
+      rawsize: u32(d, o + 16),
+      rawptr: u32(d, o + 20),
+      chars: u32(d, o + 36)
+    });
+  }
+
+  return {
+    fileSize: size,
+    lfanew: lfanew,
+    machine: machine,
+    nsec: nsec,
+    timestamp: timestamp,
+    optSize: optSize,
+    characteristics: characteristics,
+    pe32plus: pe32plus,
+    entry: entry,
+    imageBase: imageBase,
+    sizeOfImage: sizeOfImage,
+    sizeOfHeaders: sizeOfHeaders,
+    checksum: checksum,
+    subsystem: subsystem,
+    dllCharacteristics: dllCharacteristics,
+    sections: sections
+  };
+}
+
+function describePE(p, fileName) {
+  var rows = [];
+  function add(k, v) { rows.push([k, v]); }
+  var dll = (p.characteristics & 0x2000) !== 0;
+  add('ไฟล์', fileName);
+  add('ขนาดไฟล์', p.fileSize.toLocaleString('en-US') + ' bytes');
+  add('DOS (MZ) header', 'พบ, e_lfanew = ' + hex(p.lfanew, 4));
+  add('NT signature', 'PE\\0\\0');
+  add('รูปแบบ', p.pe32plus ? 'PE32+ (64-bit)' : 'PE32 (32-bit)');
+  add('machine', hex(p.machine, 4) + ' · ' + (PE_MACHINE[p.machine] || 'ไม่รู้จัก'));
+  add('types', dll ? 'DLL' : 'EXE');
+  add('number of sections', String(p.nsec));
+  add('entry point (RVA)', hex(p.entry));
+  add('image base', '0x' + p.imageBase.toString(16).toUpperCase());
+  add('size of image', hex(p.sizeOfImage) + ' (' + p.sizeOfImage.toLocaleString('en-US') + ' bytes)');
+  add('size of headers', hex(p.sizeOfHeaders));
+  add('checksum', p.checksum ? hex(p.checksum) : 'ไม่ได้ตั้ง');
+  add('subsystem', p.subsystem + ' · ' + (PE_SUBSYSTEM[p.subsystem] || 'ไม่รู้จัก'));
+  add('characteristics', hex(p.characteristics, 4) + ((p.characteristics & 0x0002) ? ' · executable' : ' · not executable'));
+  add('time date stamp', p.timestamp ? new Date(p.timestamp * 1000).toISOString().replace('.000Z', 'Z') : '0');
+  return rows;
+}
+
+function bootPe() {
+  var input = document.getElementById('pe-file');
+  var status = document.getElementById('pe-status');
+  var result = document.getElementById('pe-result');
+  var summary = document.getElementById('pe-summary');
+  var tbody = document.querySelector('#pe-sections tbody');
+
+  input.addEventListener('change', function () {
+    var file = input.files && input.files[0];
+    if (!file) return;
+    status.className = 'tool-status';
+    status.textContent = 'กำลังอ่าน ' + file.name + ' ...';
+    var reader = new FileReader();
+    reader.onerror = function () {
+      status.className = 'tool-status err';
+      status.textContent = 'อ่านไฟล์ไม่สำเร็จ';
+      result.hidden = true;
+    };
+    reader.onload = function () {
+      try {
+        var data = new Uint8Array(reader.result);
+        var pe = parsePE(data);
+        var rows = describePE(pe, file.name);
+        summary.textContent = '';
+        rows.forEach(function (r) {
+          var li = document.createElement('li');
+          var k = document.createElement('span'); k.className = 'k'; k.textContent = r[0];
+          var v = document.createElement('span'); v.className = 'v'; v.textContent = r[1];
+          li.appendChild(k); li.appendChild(v);
+          summary.appendChild(li);
+        });
+        tbody.textContent = '';
+        pe.sections.forEach(function (s) {
+          var tr = document.createElement('tr');
+          [
+            { t: s.name || '(ไม่มีชื่อ)', cls: 'nm' },
+            { t: hex(s.vsize), cls: '' },
+            { t: hex(s.vaddr), cls: '' },
+            { t: hex(s.rawsize), cls: '' },
+            { t: hex(s.rawptr), cls: '' },
+            { t: hex(s.chars) + ' ' + sectionFlags(s.chars), cls: '' }
+          ].forEach(function (c) {
+            var td = document.createElement('td');
+            td.className = c.cls;
+            td.textContent = c.t;
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        result.hidden = false;
+        status.className = 'tool-status';
+        status.textContent = 'อ่าน header สำเร็จ: ' + pe.sections.length + ' section';
+      } catch (e) {
+        result.hidden = true;
+        status.className = 'tool-status err';
+        status.textContent = 'อ่านไม่ได้: ' + e.message;
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  });
+}
+
+if (typeof document !== 'undefined') bootPe();
+</script>
+</body>
+</html>

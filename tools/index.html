@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tools | เครื่องมือ RE และ security ใช้ฟรีในเบราว์เซอร์ | STEMTV.exe</title>
+<meta name="description" content="รวมเครื่องมือ reverse engineering และ security ที่ใช้ฟรีในเบราว์เซอร์: สร้าง AOB signature, อ่าน PE header, แฮชและ encode, ดึง strings จากไฟล์ ทำงานในเครื่องทั้งหมด ไม่มีการอัปโหลด | Free browser tools for reverse engineering and security.">
+<meta name="author" content="STEMTV CH">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/tools/">
+<meta name="theme-color" content="#0b0f0d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STEMTV.exe">
+<meta property="og:title" content="tools | STEMTV.exe">
+<meta property="og:description" content="เครื่องมือ RE และ security ที่ใช้ฟรีในเบราว์เซอร์ ทำงานในเครื่อง ไม่มีการอัปโหลด">
+<meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/tools/">
+<meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="tools | STEMTV.exe">
+<meta name="twitter:description" content="เครื่องมือ RE และ security ใช้ฟรีในเบราว์เซอร์">
+
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "tools | STEMTV.exe",
+  "description": "รวมเครื่องมือ reverse engineering และ security ที่ใช้ฟรีในเบราว์เซอร์ ทำงานฝั่ง client ทั้งหมด",
+  "url": "https://yoigame887.github.io/STEMTV-exe/tools/",
+  "inLanguage": "th",
+  "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
+  "isPartOf": { "@type": "WebSite", "name": "STEMTV.exe", "url": "https://yoigame887.github.io/STEMTV-exe/" }
+}
+</script>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
+  <nav aria-label="เมนูหลัก">
+    <a href="../index.html#about">about</a>
+    <a href="../index.html#projects">projects</a>
+    <a href="index.html">tools</a>
+    <a href="../index.html#links">links</a>
+  </nav>
+</header>
+
+<main id="top" class="project-page">
+  <p class="crumbs"><a href="../index.html">STEMTV.exe</a><span class="sep">/</span><span class="current">tools</span></p>
+
+  <p class="tag">// tools</p>
+  <h1 class="project-title">tools</h1>
+  <p class="tagline">เครื่องมือเล็ก ๆ ที่ผมใช้บ่อยในงานแกะไบนารีและงาน security ใช้ฟรีบนเบราว์เซอร์</p>
+  <p class="tagline muted">Small reverse engineering and security helpers. Free, in the browser, nothing uploaded.</p>
+
+  <div class="project-meta">
+    <span class="status live">free</span>
+    <ul class="tags">
+      <li>reverse engineering</li>
+      <li>security</li>
+      <li>offline</li>
+      <li>no upload</li>
+    </ul>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="aob-pattern-generator.html">
+      <h3>aob pattern generator</h3>
+      <p>แปลง hex เป็น AOB signature พร้อม wildcard ?? เลือกช่วงไบต์ที่ไม่แน่นอนได้ คัดลอกไปใช้ต่อได้เลย</p>
+      <span class="meta">signature</span>
+      <span class="card-more">เปิดเครื่องมือ →</span>
+    </a>
+    <a class="card" href="pe-header-viewer.html">
+      <h3>pe header viewer</h3>
+      <p>เลือกไฟล์ .exe หรือ .dll แล้วอ่าน DOS/NT header, entry point, ขนาด image และตาราง section</p>
+      <span class="meta">windows / PE</span>
+      <span class="card-more">เปิดเครื่องมือ →</span>
+    </a>
+    <a class="card" href="hash-encode.html">
+      <h3>hash &amp; encode</h3>
+      <p>แฮช SHA-1/256/512 ของข้อความและไฟล์, base64, hex, URL encode/decode และ XOR ด้วยคีย์ hex</p>
+      <span class="meta">crypto / encoding</span>
+      <span class="card-more">เปิดเครื่องมือ →</span>
+    </a>
+    <a class="card" href="strings-extractor.html">
+      <h3>strings extractor</h3>
+      <p>ดึงสตริง ASCII และ UTF-16LE จากไฟล์ในเครื่อง กรองคำ และดาวน์โหลดผลเป็น .txt</p>
+      <span class="meta">analysis</span>
+      <span class="card-more">เปิดเครื่องมือ →</span>
+    </a>
+  </div>
+
+  <div class="window" style="margin-top:26px">
+    <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">readme.txt</span></div>
+    <div class="window-body">
+      <p>ทุกเครื่องมือทำงานในเบราว์เซอร์ของคุณคนเดียว ไฟล์ที่เลือกไม่ถูกส่งไปที่ไหน ไม่มีคุกกี้ ไม่มี analytics</p>
+      <p class="muted">Everything runs client-side. Your files never leave the machine. See <a href="../privacy.html">privacy</a>.</p>
+      <ul class="facts">
+        <li><span class="k">ค่าใช้จ่าย</span><span class="v">ฟรี ไม่ต้องสมัคร · free, no sign-up</span></li>
+        <li><span class="k">การเชื่อมต่อ</span><span class="v">ทำงานแบบออฟไลน์ได้หลังโหลดหน้า · works offline once loaded</span></li>
+        <li><span class="k">ใช้กับ</span><span class="v">ไฟล์และข้อมูลของคุณเอง · your own files and data</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="back"><a class="btn" href="../index.html">← กลับหน้าแรก</a></p>
+</main>
+
+<footer class="site-footer">
+  <span>STEMTV.exe</span>
+  <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+</footer>
+
+<script src="../script.js" defer></script>
+</body>
+</html>
