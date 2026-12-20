@@ -2,9 +2,10 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AOB Pattern Generator | สร้าง AOB signature ออนไลน์ | STEMTV.exe</title>
-<meta name="description" content="แปลง hex หรือ bytes เป็น AOB signature พร้อม wildcard ?? เลือกช่วงไบต์ที่เปลี่ยนได้ คัดลอกไปใช้กับโปรแกรมทดสอบของตัวเอง ทำงานในเบราว์เซอร์ ไม่มีการอัปโหลด | Byte pattern generator with wildcards.">
+<title>AOB Pattern Generator | สร้าง AOB signature</title>
+<meta name="description" content="แปลง hex หรือ bytes เป็น AOB signature พร้อม wildcard ?? เลือกช่วงไบต์ที่เปลี่ยนได้ คัดลอกไปใช้กับโปรแกรมทดสอบของตัวเอง ทำงานในเบราว์เซอร์">
 <meta name="author" content="STEMTV CH">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/tools/aob-pattern-generator.html">
@@ -13,13 +14,13 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STEMTV.exe">
-<meta property="og:title" content="AOB Pattern Generator | STEMTV.exe">
-<meta property="og:description" content="สร้าง AOB signature พร้อม wildcard ?? จาก hex หรือ bytes ทำงานในเบราว์เซอร์">
+<meta property="og:title" content="AOB Pattern Generator | สร้าง AOB signature">
+<meta property="og:description" content="แปลง hex หรือ bytes เป็น AOB signature พร้อม wildcard ?? เลือกช่วงไบต์ที่เปลี่ยนได้ คัดลอกไปใช้กับโปรแกรมทดสอบของตัวเอง ทำงานในเบราว์เซอร์">
 <meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/tools/aob-pattern-generator.html">
 <meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AOB Pattern Generator | STEMTV.exe">
-<meta name="twitter:description" content="สร้าง AOB signature พร้อม wildcard ?? จาก hex หรือ bytes">
+<meta name="twitter:title" content="AOB Pattern Generator | สร้าง AOB signature">
+<meta name="twitter:description" content="แปลง hex หรือ bytes เป็น AOB signature พร้อม wildcard ?? เลือกช่วงไบต์ที่เปลี่ยนได้ คัดลอกไปใช้กับโปรแกรมทดสอบของตัวเอง ทำงานในเบราว์เซอร์">
 
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
@@ -111,6 +112,21 @@
 <footer class="site-footer">
   <span>STEMTV.exe</span>
   <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+  <nav class="footer-nav" aria-label="site links">
+    <a href="../tools/index.html">tools</a>
+    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../guides/find-aob-pattern.html">AOB pattern</a>
+    <a href="../guides/cheat-engine-aob-scan.html">AOB scan</a>
+    <a href="../guides/pe-file-basics.html">PE basics</a>
+    <a href="../guides/check-if-exe-packed.html">packed exe</a>
+    <a href="../guides/ai-reverse-engineering-tools.html">AI RE tools</a>
+    <a href="../guides/ghidra-mcp-setup.html">GhidraMCP setup</a>
+    <a href="../projects/stemtv-exe.html">STEMTV.exe project</a>
+    <a href="../projects/recovered-source.html">recovered_source</a>
+    <a href="../projects/isle-menu.html">isle-menu</a>
+    <a href="../projects/crackme-practice.html">crackme practice</a>
+    <a href="../privacy.html">privacy</a>
+  </nav>
 </footer>
 
 <script src="../script.js" defer></script>
@@ -133,6 +149,7 @@ function applyWildcard(bytes, start, count) {
   var s = parseInt(start, 10) || 0;
   var c = parseInt(count, 10) || 0;
   if (s <= 0 || c <= 0) return res;
+  if (s > res.length) throw new Error('ตำแหน่ง wildcard เกินจำนวนไบต์ (' + res.length + ' ไบต์)');
   for (var i = s - 1; i < Math.min(s - 1 + c, res.length); i++) res[i] = '??';
   return res;
 }

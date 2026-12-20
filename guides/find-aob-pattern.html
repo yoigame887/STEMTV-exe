@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>วิธีหา AOB pattern ด้วย Cheat Engine และ IDA Free | STEMTV.exe</title>
-<meta name="description" content="สอนหา AOB pattern ทีละขั้น ตั้งแต่สแกน address ใน Cheat Engine ดู instruction ใน IDA Free สร้าง signature ด้วย wildcard ทดสอบซ้ำหลังรีสตาร์ต และข้อผิดพลาดที่พบบ่อย | Step-by-step guide to building AOB signatures.">
+<title>หา AOB pattern ด้วย Cheat Engine และ IDA Free</title>
+<meta name="description" content="หา AOB pattern ทีละขั้น ตั้งแต่สแกน address ใน Cheat Engine ดู instruction ใน IDA Free สร้าง signature ด้วย wildcard ทดสอบซ้ำ และข้อผิดพลาดที่พบบ่อย">
 <meta name="author" content="STEMTV CH">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/guides/find-aob-pattern.html">
@@ -14,13 +14,13 @@
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="STEMTV.exe">
-<meta property="og:title" content="วิธีหา AOB pattern ด้วย Cheat Engine และ IDA Free">
-<meta property="og:description" content="หา address, ดู instruction, เลือกไบต์ที่มั่นคง, สร้าง signature ด้วย wildcard และทดสอบให้เจอจุดเดียว">
+<meta property="og:title" content="หา AOB pattern ด้วย Cheat Engine และ IDA Free">
+<meta property="og:description" content="หา AOB pattern ทีละขั้น ตั้งแต่สแกน address ใน Cheat Engine ดู instruction ใน IDA Free สร้าง signature ด้วย wildcard ทดสอบซ้ำ และข้อผิดพลาดที่พบบ่อย">
 <meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/guides/find-aob-pattern.html">
 <meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="วิธีหา AOB pattern ด้วย Cheat Engine และ IDA Free">
-<meta name="twitter:description" content="ขั้นตอนสร้าง AOB signature ทีละขั้น พร้อมตัวอย่างและข้อผิดพลาดที่พบบ่อย">
+<meta name="twitter:title" content="หา AOB pattern ด้วย Cheat Engine และ IDA Free">
+<meta name="twitter:description" content="หา AOB pattern ทีละขั้น ตั้งแต่สแกน address ใน Cheat Engine ดู instruction ใน IDA Free สร้าง signature ด้วย wildcard ทดสอบซ้ำ และข้อผิดพลาดที่พบบ่อย">
 
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
@@ -37,6 +37,32 @@
   "publisher": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
   "isPartOf": { "@type": "WebSite", "name": "STEMTV.exe", "url": "https://yoigame887.github.io/STEMTV-exe/" },
   "mainEntityOfPage": "https://yoigame887.github.io/STEMTV-exe/guides/find-aob-pattern.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "STEMTV.exe",
+      "item": "https://yoigame887.github.io/STEMTV-exe/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "guides",
+      "item": "https://yoigame887.github.io/STEMTV-exe/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "หา AOB pattern",
+      "item": "https://yoigame887.github.io/STEMTV-exe/guides/find-aob-pattern.html"
+    }
+  ]
 }
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8870098751318400"
@@ -144,6 +170,21 @@
 <footer class="site-footer">
   <span>STEMTV.exe</span>
   <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+  <nav class="footer-nav" aria-label="site links">
+    <a href="../tools/index.html">tools</a>
+    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../guides/find-aob-pattern.html">AOB pattern</a>
+    <a href="../guides/cheat-engine-aob-scan.html">AOB scan</a>
+    <a href="../guides/pe-file-basics.html">PE basics</a>
+    <a href="../guides/check-if-exe-packed.html">packed exe</a>
+    <a href="../guides/ai-reverse-engineering-tools.html">AI RE tools</a>
+    <a href="../guides/ghidra-mcp-setup.html">GhidraMCP setup</a>
+    <a href="../projects/stemtv-exe.html">STEMTV.exe project</a>
+    <a href="../projects/recovered-source.html">recovered_source</a>
+    <a href="../projects/isle-menu.html">isle-menu</a>
+    <a href="../projects/crackme-practice.html">crackme practice</a>
+    <a href="../privacy.html">privacy</a>
+  </nav>
 </footer>
 
 <script src="../script.js" defer></script>

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GhidraMCP setup with Claude Code on Windows, step by step | STEMTV.exe</title>
-<meta name="description" content="Install GhidraMCP (LaurieWired) with Claude Code on Windows: install Ghidra 12.1.4 and Java 21, load the extension zip, check the HTTP server on port 8080, run the MCP server with uvx, add it to Claude Code, test the first call, and fix the common errors.">
+<title>GhidraMCP setup with Claude Code on Windows</title>
+<meta name="description" content="Install GhidraMCP (LaurieWired) with Claude Code on Windows: Ghidra 12.1.4, Java 21, the extension zip, port 8080, uvx, claude mcp add, first call and fixes.">
 <meta name="author" content="STEMTV CH">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/guides/ghidra-mcp-setup.html">
@@ -15,12 +15,12 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="STEMTV.exe">
 <meta property="og:title" content="GhidraMCP setup with Claude Code on Windows">
-<meta property="og:description" content="From a clean Windows machine to the first MCP call in Ghidra, with the errors you will hit and how to fix them.">
+<meta property="og:description" content="Install GhidraMCP (LaurieWired) with Claude Code on Windows: Ghidra 12.1.4, Java 21, the extension zip, port 8080, uvx, claude mcp add, first call and fixes.">
 <meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/guides/ghidra-mcp-setup.html">
 <meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GhidraMCP setup with Claude Code on Windows">
-<meta name="twitter:description" content="Ghidra 12.1.4, extension zip, bridge on port 8080, claude mcp add">
+<meta name="twitter:description" content="Install GhidraMCP (LaurieWired) with Claude Code on Windows: Ghidra 12.1.4, Java 21, the extension zip, port 8080, uvx, claude mcp add, first call and fixes.">
 
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
@@ -67,6 +67,32 @@
         "@type": "Answer",
         "text": "Usually Ghidra is not running, no program is open, or the plugin is not enabled under File, Configure, Developer. Check http://127.0.0.1:8080/ first."
       }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "STEMTV.exe",
+      "item": "https://yoigame887.github.io/STEMTV-exe/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "guides",
+      "item": "https://yoigame887.github.io/STEMTV-exe/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "GhidraMCP setup",
+      "item": "https://yoigame887.github.io/STEMTV-exe/guides/ghidra-mcp-setup.html"
     }
   ]
 }
@@ -206,6 +232,21 @@ cd GhidraMCP\extension
 <footer class="site-footer">
   <span>STEMTV.exe</span>
   <span class="muted"><a href="../privacy.html">Privacy</a> · © <span id="year">2026</span> STEMTV CH</span>
+  <nav class="footer-nav" aria-label="site links">
+    <a href="../tools/index.html">tools</a>
+    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../guides/find-aob-pattern.html">AOB pattern</a>
+    <a href="../guides/cheat-engine-aob-scan.html">AOB scan</a>
+    <a href="../guides/pe-file-basics.html">PE basics</a>
+    <a href="../guides/check-if-exe-packed.html">packed exe</a>
+    <a href="../guides/ai-reverse-engineering-tools.html">AI RE tools</a>
+    <a href="../guides/ghidra-mcp-setup.html">GhidraMCP setup</a>
+    <a href="../projects/stemtv-exe.html">STEMTV.exe project</a>
+    <a href="../projects/recovered-source.html">recovered_source</a>
+    <a href="../projects/isle-menu.html">isle-menu</a>
+    <a href="../projects/crackme-practice.html">crackme practice</a>
+    <a href="../privacy.html">privacy</a>
+  </nav>
 </footer>
 
 <script src="../script.js" defer></script>

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ดูว่า .exe ถูก pack หรือไม่: entropy, PE sections, strings | STEMTV.exe</title>
-<meta name="description" content="วิธีตรวจว่าไฟล์ .exe ถูก pack หรือไม่ ด้วย Shannon entropy ของไฟล์และของแต่ละ section, ขนาด section ที่ผิดปกติ, ชื่อ section แปลก, import table น้อย และ strings ที่แทบไม่มี ไล่ทีละขั้นพร้อมสิ่งที่เห็นในแต่ละเคส | How to tell if an EXE is packed.">
+<title>ดูว่า .exe ถูก pack หรือไม่: entropy, sections</title>
+<meta name="description" content="วิธีตรวจว่าไฟล์ .exe ถูก pack หรือไม่ ด้วย Shannon entropy ของแต่ละ section, ขนาด section, ชื่อ section แปลก, import น้อย และ strings ที่หายไป">
 <meta name="author" content="STEMTV CH">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/guides/check-if-exe-packed.html">
@@ -14,13 +14,13 @@
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="STEMTV.exe">
-<meta property="og:title" content="ดูว่า .exe ถูก pack หรือไม่">
-<meta property="og:description" content="entropy ต่อ section, ชื่อ section แปลก, import table น้อย และ strings ที่หายไป คือสัญญาณที่ต้องดู">
+<meta property="og:title" content="ดูว่า .exe ถูก pack หรือไม่: entropy, sections">
+<meta property="og:description" content="วิธีตรวจว่าไฟล์ .exe ถูก pack หรือไม่ ด้วย Shannon entropy ของแต่ละ section, ขนาด section, ชื่อ section แปลก, import น้อย และ strings ที่หายไป">
 <meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/guides/check-if-exe-packed.html">
 <meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ดูว่า .exe ถูก pack หรือไม่">
-<meta name="twitter:description" content="ตรวจ entropy, PE sections และ strings เพื่อดูว่าไฟล์ถูก pack">
+<meta name="twitter:title" content="ดูว่า .exe ถูก pack หรือไม่: entropy, sections">
+<meta name="twitter:description" content="วิธีตรวจว่าไฟล์ .exe ถูก pack หรือไม่ ด้วย Shannon entropy ของแต่ละ section, ขนาด section, ชื่อ section แปลก, import น้อย และ strings ที่หายไป">
 
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
@@ -37,6 +37,32 @@
   "publisher": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
   "isPartOf": { "@type": "WebSite", "name": "STEMTV.exe", "url": "https://yoigame887.github.io/STEMTV-exe/" },
   "mainEntityOfPage": "https://yoigame887.github.io/STEMTV-exe/guides/check-if-exe-packed.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "STEMTV.exe",
+      "item": "https://yoigame887.github.io/STEMTV-exe/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "guides",
+      "item": "https://yoigame887.github.io/STEMTV-exe/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "ดูว่า .exe ถูก pack หรือไม่",
+      "item": "https://yoigame887.github.io/STEMTV-exe/guides/check-if-exe-packed.html"
+    }
+  ]
 }
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8870098751318400"
@@ -150,6 +176,21 @@ strings           เจอข้อความ แต่ไม่มีชื�
 <footer class="site-footer">
   <span>STEMTV.exe</span>
   <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+  <nav class="footer-nav" aria-label="site links">
+    <a href="../tools/index.html">tools</a>
+    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../guides/find-aob-pattern.html">AOB pattern</a>
+    <a href="../guides/cheat-engine-aob-scan.html">AOB scan</a>
+    <a href="../guides/pe-file-basics.html">PE basics</a>
+    <a href="../guides/check-if-exe-packed.html">packed exe</a>
+    <a href="../guides/ai-reverse-engineering-tools.html">AI RE tools</a>
+    <a href="../guides/ghidra-mcp-setup.html">GhidraMCP setup</a>
+    <a href="../projects/stemtv-exe.html">STEMTV.exe project</a>
+    <a href="../projects/recovered-source.html">recovered_source</a>
+    <a href="../projects/isle-menu.html">isle-menu</a>
+    <a href="../projects/crackme-practice.html">crackme practice</a>
+    <a href="../privacy.html">privacy</a>
+  </nav>
 </footer>
 
 <script src="../script.js" defer></script>
