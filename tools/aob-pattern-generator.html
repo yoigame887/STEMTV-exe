@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AOB Pattern Generator | สร้าง AOB signature</title>
-<meta name="description" content="แปลง hex หรือ bytes เป็น AOB signature พร้อม wildcard ?? เลือกช่วงไบต์ที่เปลี่ยนได้ คัดลอกไปใช้กับโปรแกรมทดสอบของตัวเอง ทำงานในเบราว์เซอร์">
+<title>AOB Pattern Generator with wildcards | STEMTV.exe</title>
+<meta name="description" content="Turn hex or bytes into an AOB signature with ?? wildcards, choose the bytes that change, and copy the pattern for your own test program.">
 <meta name="author" content="STEMTV CH">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/tools/aob-pattern-generator.html">
@@ -14,13 +14,13 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STEMTV.exe">
-<meta property="og:title" content="AOB Pattern Generator | สร้าง AOB signature">
-<meta property="og:description" content="แปลง hex หรือ bytes เป็น AOB signature พร้อม wildcard ?? เลือกช่วงไบต์ที่เปลี่ยนได้ คัดลอกไปใช้กับโปรแกรมทดสอบของตัวเอง ทำงานในเบราว์เซอร์">
+<meta property="og:title" content="AOB Pattern Generator with wildcards">
+<meta property="og:description" content="Turn hex or bytes into an AOB signature with ?? wildcards, choose the bytes that change, and copy the pattern for your own test program.">
 <meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/tools/aob-pattern-generator.html">
 <meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AOB Pattern Generator | สร้าง AOB signature">
-<meta name="twitter:description" content="แปลง hex หรือ bytes เป็น AOB signature พร้อม wildcard ?? เลือกช่วงไบต์ที่เปลี่ยนได้ คัดลอกไปใช้กับโปรแกรมทดสอบของตัวเอง ทำงานในเบราว์เซอร์">
+<meta name="twitter:title" content="AOB Pattern Generator with wildcards">
+<meta name="twitter:description" content="Turn hex or bytes into an AOB signature with ?? wildcards, choose the bytes that change, and copy the pattern for your own test program.">
 
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
@@ -28,12 +28,12 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "AOB Pattern Generator",
-  "description": "แปลง hex หรือ bytes เป็น AOB signature พร้อม wildcard ?? และคัดลอกไปใช้ได้",
+  "description": "Turn hex or bytes into an AOB signature with ?? wildcards, ready to copy.",
   "url": "https://yoigame887.github.io/STEMTV-exe/tools/aob-pattern-generator.html",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
-  "browserRequirements": "ต้องใช้ JavaScript",
-  "inLanguage": "th",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "THB" },
   "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
@@ -48,10 +48,11 @@
 
 <header class="site-header">
   <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
-  <nav aria-label="เมนูหลัก">
-    <a href="../index.html#about">about</a>
+  <nav aria-label="Main menu">
+    <a href="../about.html">about</a>
     <a href="../index.html#projects">projects</a>
-    <a href="index.html">tools</a>
+    <a href="../tools/index.html">tools</a>
+    <a href="../guides/index.html">guides</a>
     <a href="../index.html#links">links</a>
   </nav>
 </header>
@@ -61,67 +62,73 @@
 
   <p class="tag">// tools</p>
   <h1 class="project-title">AOB Pattern Generator</h1>
-  <p class="tagline">วาง hex ที่คัดลอกมาจาก hex editor แล้วเลือกช่วงไบต์ที่ไม่แน่นอน เครื่องมือจะใส่ ?? ให้</p>
+  <p class="tagline">Paste hex copied from a hex editor, choose the byte range that is not stable, and the tool puts ?? in that range.</p>
   <p class="tagline muted">Paste bytes from a hex editor, mark the bytes that change, get a signature.</p>
 
-  <p class="tool-note">ใช้กับโปรแกรมหรือไฟล์ทดสอบของคุณเอง: เปิดไฟล์ใน hex editor, คัดลอกไบต์ที่อยู่รอบ ๆ จุดที่สนใจ, วางในช่องด้านล่าง แล้วกำหนดตำแหน่งไบต์ที่ค่าเปลี่ยนทุกครั้ง (เช่น offset หรือ pointer) เป็น wildcard</p>
+  <p class="tool-note">Use it on your own program or test file: open the file in a hex editor, copy the bytes around the point you care about, paste them below, then mark the bytes that change every run (an offset or a pointer) as wildcards.</p>
 
   <div class="window tool">
     <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">aob-pattern-generator</span></div>
     <div class="window-body">
 
       <div class="field">
-        <label for="aob-src">hex หรือ bytes (เว้นวรรคได้ เช่น 48 8B 05 ?? ?? ?? ?? หรือ 488B05)</label>
-        <textarea id="aob-src" spellcheck="false" aria-label="ช่องใส่ hex หรือ bytes">48 8B 05 11 22 33 44 89 45 F8 48 8B 4D 10</textarea>
+        <label for="aob-src">hex or bytes (spaces optional, e.g. 48 8B 05 ?? ?? ?? ?? or 488B05)</label>
+        <textarea id="aob-src" spellcheck="false" aria-label="hex or bytes input">48 8B 05 11 22 33 44 89 45 F8 48 8B 4D 10</textarea>
       </div>
 
       <div class="row" style="margin-bottom:14px">
         <div class="field">
-          <label for="aob-start">ไบต์แรกที่เป็น wildcard (นับจาก 1, 0 = ไม่ใส่)</label>
-          <input id="aob-start" type="number" min="0" step="1" value="4" aria-label="ตำแหน่งไบต์แรกที่เป็น wildcard">
+          <label for="aob-start">First wildcard byte (counts from 1, 0 = none)</label>
+          <input id="aob-start" type="number" min="0" step="1" value="4" aria-label="position of the first wildcard byte">
         </div>
         <div class="field">
-          <label for="aob-count">จำนวนไบต์ที่เป็น wildcard</label>
-          <input id="aob-count" type="number" min="0" step="1" value="4" aria-label="จำนวนไบต์ที่เป็น wildcard">
+          <label for="aob-count">Number of wildcard bytes</label>
+          <input id="aob-count" type="number" min="0" step="1" value="4" aria-label="Number of wildcard bytes">
         </div>
         <div class="field">
-          <label for="aob-style">รูปแบบผลลัพธ์</label>
-          <select id="aob-style" aria-label="รูปแบบผลลัพธ์">
-            <option value="space">เว้นวรรค: 48 8B 05 ??</option>
-            <option value="compact">ติดกัน: 488B05??</option>
-            <option value="escaped">แบบ \x: \x48\x8B\x05\x??</option>
+          <label for="aob-style">Output format</label>
+          <select id="aob-style" aria-label="Output format">
+            <option value="space">spaced: 48 8B 05 ??</option>
+            <option value="compact">compact: 488B05??</option>
+            <option value="escaped">escaped: \x48\x8B\x05\x??</option>
           </select>
         </div>
       </div>
 
       <div class="actions">
-        <button class="btn primary" id="aob-go" type="button">แปลงเป็น signature</button>
-        <button class="btn" id="aob-copy" type="button">คัดลอกผลลัพธ์</button>
-        <button class="btn" id="aob-clear" type="button">ล้าง wildcard</button>
+        <button class="btn primary" id="aob-go" type="button">Build signature</button>
+        <button class="btn" id="aob-copy" type="button">Copy result</button>
+        <button class="btn" id="aob-clear" type="button">Clear wildcards</button>
       </div>
 
       <p class="tool-status" id="aob-status" role="status" aria-live="polite"></p>
-      <pre class="out-text" id="aob-out" aria-label="ผลลัพธ์ signature"></pre>
-      <p class="tool-note" style="margin-top:12px">ผลลัพธ์ทำงานในเบราว์เซอร์เท่านั้น ไม่มีข้อมูลถูกส่งออก</p>
+      <pre class="out-text" id="aob-out" aria-label="signature result"></pre>
+      <p class="tool-note" style="margin-top:12px">Everything runs in the browser. Nothing is sent out.</p>
     </div>
   </div>
 
-  <p class="back"><a class="btn" href="index.html">← กลับไปหน้า tools</a></p>
+  <p class="back"><a class="btn" href="index.html">← Back to tools</a></p>
 </main>
 
 <footer class="site-footer">
   <span>STEMTV.exe</span>
-  <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+  <span class="muted"><a href="../privacy.html">Privacy</a> · © <span id="year">2026</span> STEMTV CH</span>
   <nav class="footer-nav" aria-label="site links">
+    <a href="../about.html">about</a>
+    <a href="../index.html#projects">projects</a>
     <a href="../tools/index.html">tools</a>
-    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../guides/index.html">guides</a>
+    <a href="../stemtv-exe.html">STEMTV.EXE</a>
+    <a href="../updates.html">updates</a>
+    <a href="../faq.html">FAQ</a>
     <a href="../guides/find-aob-pattern.html">AOB pattern</a>
     <a href="../guides/cheat-engine-aob-scan.html">AOB scan</a>
     <a href="../guides/pe-file-basics.html">PE basics</a>
     <a href="../guides/check-if-exe-packed.html">packed exe</a>
     <a href="../guides/ai-reverse-engineering-tools.html">AI RE tools</a>
     <a href="../guides/ghidra-mcp-setup.html">GhidraMCP setup</a>
-    <a href="../projects/stemtv-exe.html">STEMTV.exe project</a>
+    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../projects/stemtv-exe.html">stemtv-site</a>
     <a href="../projects/recovered-source.html">recovered_source</a>
     <a href="../projects/isle-menu.html">isle-menu</a>
     <a href="../projects/crackme-practice.html">crackme practice</a>
@@ -138,7 +145,7 @@ function parseBytes(text) {
   for (var i = 0; i < tokens.length; i++) {
     var t = tokens[i];
     if (/^[?*]+$/.test(t)) { out.push('??'); continue; }
-    if (!/^(?:[0-9A-Fa-f]{2})+$/.test(t)) throw new Error('ไบต์ไม่ถูกต้อง: ' + t);
+    if (!/^(?:[0-9A-Fa-f]{2})+$/.test(t)) throw new Error('invalid byte: ' + t);
     for (var j = 0; j < t.length; j += 2) out.push(t.slice(j, j + 2).toUpperCase());
   }
   return out;
@@ -149,7 +156,7 @@ function applyWildcard(bytes, start, count) {
   var s = parseInt(start, 10) || 0;
   var c = parseInt(count, 10) || 0;
   if (s <= 0 || c <= 0) return res;
-  if (s > res.length) throw new Error('ตำแหน่ง wildcard เกินจำนวนไบต์ (' + res.length + ' ไบต์)');
+  if (s > res.length) throw new Error('wildcard start is past the byte count (' + res.length + ' bytes)');
   for (var i = s - 1; i < Math.min(s - 1 + c, res.length); i++) res[i] = '??';
   return res;
 }
@@ -162,7 +169,7 @@ function formatPattern(bytes, style) {
 
 function buildAob(text, start, count, style) {
   var bytes = parseBytes(text);
-  if (!bytes.length) throw new Error('ยังไม่มีไบต์ให้แปลง');
+  if (!bytes.length) throw new Error('no bytes to convert yet');
   var wild = applyWildcard(bytes, start, count);
   return {
     pattern: formatPattern(wild, style),
@@ -172,8 +179,8 @@ function buildAob(text, start, count, style) {
 }
 
 function copyText(text, statusEl, okMsg) {
-  function done() { statusEl.textContent = okMsg || 'คัดลอกแล้ว'; statusEl.className = 'tool-status'; }
-  function fail() { statusEl.textContent = 'คัดลอกไม่ได้ ให้เลือกข้อความแล้วกด Ctrl+C'; statusEl.className = 'tool-status err'; }
+  function done() { statusEl.textContent = okMsg || 'copied'; statusEl.className = 'tool-status'; }
+  function fail() { statusEl.textContent = 'copy failed, select the text and press Ctrl+C'; statusEl.className = 'tool-status err'; }
   function fallback() {
     var ta = document.createElement('textarea');
     ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
@@ -198,19 +205,19 @@ function bootAob() {
     try {
       var r = buildAob(src.value, start.value, count.value, style.value);
       out.textContent = r.pattern;
-      status.textContent = r.total + ' ไบต์, wildcard ' + r.wildcards + ' ตัว';
+      status.textContent = r.total + ' bytes, ' + r.wildcards + ' wildcards';
       status.className = 'tool-status';
     } catch (e) {
       out.textContent = '';
-      status.textContent = 'ผิดพลาด: ' + e.message;
+      status.textContent = 'error: ' + e.message;
       status.className = 'tool-status err';
     }
   }
 
   document.getElementById('aob-go').addEventListener('click', run);
   document.getElementById('aob-copy').addEventListener('click', function () {
-    if (!out.textContent) { status.textContent = 'ยังไม่มีผลลัพธ์ให้คัดลอก'; status.className = 'tool-status err'; return; }
-    copyText(out.textContent, status, 'คัดลอก signature แล้ว');
+    if (!out.textContent) { status.textContent = 'nothing to copy yet'; status.className = 'tool-status err'; return; }
+    copyText(out.textContent, status, 'signature copied');
   });
   document.getElementById('aob-clear').addEventListener('click', function () {
     start.value = '0'; count.value = '0'; run();

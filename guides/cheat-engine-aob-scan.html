@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>สแกน AOB ใน Cheat Engine ทีละขั้น | STEMTV.exe</title>
-<meta name="description" content="วิธีสแกน Array of Bytes ใน Cheat Engine ทีละขั้น: ตั้งค่า, เลือกผลลัพธ์ที่ถูก, ตรวจไบต์รอบข้าง, สร้าง wildcard pattern แล้วทดสอบซ้ำ พร้อมตัวอย่างจริง">
+<title>Scan AOB in Cheat Engine, step by step | STEMTV.exe</title>
+<meta name="description" content="How to run an Array of Bytes scan in Cheat Engine: set the scan type, read the results, check the bytes around the hit, build a wildcard pattern and test it.">
 <meta name="author" content="STEMTV CH">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/guides/cheat-engine-aob-scan.html">
@@ -14,23 +14,23 @@
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="STEMTV.exe">
-<meta property="og:title" content="สแกน AOB ใน Cheat Engine ทีละขั้น | STEMTV.exe">
-<meta property="og:description" content="วิธีสแกน Array of Bytes ใน Cheat Engine ทีละขั้น: ตั้งค่า, เลือกผลลัพธ์ที่ถูก, ตรวจไบต์รอบข้าง, สร้าง wildcard pattern แล้วทดสอบซ้ำ พร้อมตัวอย่างจริง">
+<meta property="og:title" content="Scan AOB in Cheat Engine, step by step">
+<meta property="og:description" content="Set the scan type, read the results, check the bytes around the hit, and build a wildcard pattern that survives a restart.">
 <meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/guides/cheat-engine-aob-scan.html">
 <meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="สแกน AOB ใน Cheat Engine ทีละขั้น | STEMTV.exe">
-<meta name="twitter:description" content="วิธีสแกน Array of Bytes ใน Cheat Engine ทีละขั้น: ตั้งค่า, เลือกผลลัพธ์ที่ถูก, ตรวจไบต์รอบข้าง, สร้าง wildcard pattern แล้วทดสอบซ้ำ พร้อมตัวอย่างจริง">
+<meta name="twitter:title" content="Scan AOB in Cheat Engine, step by step">
+<meta name="twitter:description" content="Set the scan type, read the results, check the bytes around the hit, and build a wildcard pattern that survives a restart.">
 
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "สแกน AOB ใน Cheat Engine ทีละขั้น ตั้งแต่หาไบต์ถึงสร้าง wildcard pattern",
-  "description": "วิธีสแกน Array of Bytes ใน Cheat Engine ทีละขั้น ตั้งแต่ตั้งค่า Value Type, สแกน, เลือกผลลัพธ์, ตรวจไบต์รอบข้าง ไปจนถึงสร้าง wildcard pattern",
+  "headline": "Scan AOB in Cheat Engine, step by step",
+  "description": "How to run an Array of Bytes scan in Cheat Engine: set the value type, scan, pick the right result, check the neighbouring bytes and build a wildcard pattern.",
   "url": "https://yoigame887.github.io/STEMTV-exe/guides/cheat-engine-aob-scan.html",
-  "inLanguage": "th",
+  "inLanguage": "en",
   "datePublished": "2026-12-20",
   "dateModified": "2026-12-20",
   "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
@@ -54,12 +54,12 @@
       "@type": "ListItem",
       "position": 2,
       "name": "guides",
-      "item": "https://yoigame887.github.io/STEMTV-exe/"
+      "item": "https://yoigame887.github.io/STEMTV-exe/guides/"
     },
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "สแกน AOB ใน Cheat Engine",
+      "name": "Scan AOB in Cheat Engine",
       "item": "https://yoigame887.github.io/STEMTV-exe/guides/cheat-engine-aob-scan.html"
     }
   ]
@@ -73,125 +73,132 @@
 
 <header class="site-header">
   <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
-  <nav aria-label="เมนูหลัก">
-    <a href="../index.html#about">about</a>
+  <nav aria-label="Main menu">
+    <a href="../about.html">about</a>
     <a href="../index.html#projects">projects</a>
     <a href="../tools/index.html">tools</a>
+    <a href="../guides/index.html">guides</a>
     <a href="../index.html#links">links</a>
   </nav>
 </header>
 
 <main id="top" class="project-page">
-  <p class="crumbs"><a href="../index.html">STEMTV.exe</a><span class="sep">/</span><a href="../index.html#guides">guides</a><span class="sep">/</span><span class="current">cheat-engine-aob-scan</span></p>
+  <p class="crumbs"><a href="../index.html">STEMTV.exe</a><span class="sep">/</span><a href="index.html">guides</a><span class="sep">/</span><span class="current">cheat-engine-aob-scan</span></p>
 
   <p class="tag">// guides</p>
-  <h1 class="project-title">สแกน AOB ใน Cheat Engine ทีละขั้น</h1>
-  <p class="tagline">จากไบต์ชุดหนึ่งไปเป็น signature ที่ใช้ซ้ำได้หลังโปรแกรมรีสตาร์ต</p>
+  <h1 class="project-title">Scan AOB in Cheat Engine, step by step</h1>
+  <p class="tagline">From one set of bytes to a signature that still works after a restart.</p>
 
-  <p class="article-meta">2026-12-20 · ประมาณ 9 นาที · โดย STEMTV CH</p>
+  <p class="article-meta">2026-12-20 · about 9 minutes · by STEMTV CH</p>
 
   <div class="article-body">
-    <p class="article-note">ทำกับเกมหรือโปรแกรมที่คุณเป็นเจ้าของ หรือมีสิทธิ์ทดสอบบนเครื่องตัวเองเท่านั้น บทความนี้ไม่แตะระบบของบุคคลอื่น</p>
+    <p class="article-note">Run this only on a game or program that you own or may test on your own machine. This guide does not touch anyone else's system.</p>
 
-    <h2>AOB scan คืออะไร</h2>
-    <p>AOB ย่อจาก Array of Bytes คือการค้นหาชุดไบต์ในหน่วยความจำของโปรเซส ไม่ใช่การค้นหาตัวเลขอย่าง <code>100</code> หรือ <code>3.5</code> แบบ value scan แต่ค้นด้วยไบต์จริงที่คอมไพเลอร์สร้างออกมา ซึ่งก็คือโค้ดเครื่องหรือข้อมูลคงที่</p>
-    <p>ประโยชน์คือได้ <em>ตำแหน่งของคำสั่ง</em> ไม่ใช่ตำแหน่งของค่า ตำแหน่งคำสั่งไม่เปลี่ยนเมื่อค่าในเกมเปลี่ยน และถ้าเลือกไบต์ได้ดี พอรีสตาร์ตโปรแกรมแล้ว address เปลี่ยน แต่ชุดไบต์ยังอยู่ที่เดิม ค้นซ้ำแล้วเจอ</p>
+    <h2>What an AOB scan is</h2>
+    <p>AOB stands for Array of Bytes. Instead of scanning for a number such as <code>100</code> or <code>3.5</code>, you scan for the real bytes the compiler produced: machine code or fixed data.</p>
+    <p>The benefit is that you get the <em>position of an instruction</em>, not the position of a value. That position does not move when the value changes. If the bytes are chosen well, a restart moves the address but the bytes stay the same, so the next scan finds them again.</p>
 
-    <h2>สิ่งที่ต้องเตรียม</h2>
+    <h2>What to prepare</h2>
     <ul>
-      <li>Cheat Engine เวอร์ชันล่าสุด เปิดในโหมดปกติ</li>
-      <li>โปรเซสเป้าหมายที่รันอยู่ (เช่นโปรแกรมทดสอบของตัวเอง)</li>
-      <li>ถ้ามี เปิด disassembler ในตัว Cheat Engine (Memory Viewer → View → Disassembler) หรือใช้ IDA Free / Ghidra ดูโค้ดคู่กัน</li>
+      <li>Cheat Engine, current version, started normally.</li>
+      <li>The target process running, for example your own test program.</li>
+      <li>The disassembler inside Cheat Engine (Memory Viewer → View → Disassembler), or IDA Free or Ghidra open next to it.</li>
     </ul>
 
-    <h2>ขั้นที่ 1 เปิดโปรเซส</h2>
-    <p>กดไอคอนคอมพิวเตอร์สีเขียวมุมซ้ายบน เลือกโปรเซสจากรายการ ถ้าไม่เห็นให้กด <code>Open Process</code> แล้วเลือกจากชื่อไฟล์ หลังต่อสำเร็จชื่อโปรเซสจะขึ้นที่แถบ title ด้านบน</p>
+    <h2>Step 1: open the process</h2>
+    <p>Click the small computer icon at the top left and pick the process from the list. If it is not listed, press <code>Open Process</code> and choose it by file name. When the attach works, the process name appears in the title bar.</p>
 
-    <h2>ขั้นที่ 2 ตั้ง Value Type เป็น Array of Bytes</h2>
-    <p>ในหน้าต่างหลัก ช่อง <code>Value Type</code> เลือก <code>Array of Bytes</code> ช่อง <code>Scan Type</code> ปล่อยเป็น <code>Exact Value</code> ช่องค่า (Value) จะเปลี่ยนเป็นกล่องข้อความยาว ใช้พิมพ์ไบต์ที่ต้องการค้น</p>
-    <p>รูปแบบการพิมพ์คือ hex สองหลักต่อไบต์ คั่นด้วยช่องว่าง ตัวอย่าง:</p>
+    <h2>Step 2: set Value Type to Array of Bytes</h2>
+    <p>In the main window set <code>Value Type</code> to <code>Array of Bytes</code> and leave <code>Scan Type</code> on <code>Exact Value</code>. The value box becomes a long text field. Type the bytes you want to find.</p>
+    <p>The format is two hex digits per byte, separated by spaces:</p>
     <pre><code>48 8B 05 ?? ?? ?? ?? 48 85 C0</code></pre>
-    <p><code>??</code> คือ wildcard แปลว่า "ไบต์นี้เป็นอะไรก็ได้" ใช้กับไบต์ที่เปลี่ยนทุกครั้งที่โหลด เช่น ค่า offset ของ <code>RIP-relative</code> หรือ address ที่ถูกแก้ตอน relocation</p>
+    <p><code>??</code> is a wildcard: any byte matches. Use it for bytes that change on every load, such as a <code>RIP-relative</code> offset or an address fixed up at relocation.</p>
 
-    <h2>ขั้นที่ 3 หาไบต์ชุดแรก</h2>
-    <p>ก่อนจะสแกน ต้องรู้ก่อนว่าจะเอาคำสั่งไหน มักเริ่มจาก value scan ธรรมดา: หาค่าที่รู้ เช่น จำนวนเลือด แล้วใช้ <code>Find out what accesses this address</code> (คลิกขวาที่ผลลัพธ์) เพื่อดูว่าคำสั่งใดอ่านค่านั้น</p>
-    <p>ในหน้าต่างที่เด้งขึ้น จะเห็นรายการคำสั่งพร้อม address เช่น:</p>
+    <h2>Step 3: find the first set of bytes</h2>
+    <p>Before you scan, you need to know which instruction you want. The usual start is a normal value scan: find a value you can see, such as health, then right-click the result and use <code>Find out what accesses this address</code> to see which instruction reads it.</p>
+    <p>The window that opens lists instructions with their addresses:</p>
     <pre><code>game.exe+1A2B3C - 48 8B 05 34 56 78 00 - mov rax,[game.exe+234567]</code></pre>
-    <p>ทางซ้ายคือไบต์จริง ทางขวาคือคำสั่งที่ถูกถอดความ นี่คือไบต์ที่เราจะเอาไปใช้</p>
+    <p>The left side is the real byte sequence, the right side is the decoded instruction. Those bytes are what you take forward.</p>
 
-    <h2>ขั้นที่ 4 เลือกไบต์ที่มั่นคง</h2>
-    <p>ไบต์ที่ดีต้องอยู่เหมือนเดิมทุกครั้งที่เปิดโปรแกรม สังเกตง่าย ๆ:</p>
+    <h2>Step 4: pick stable bytes</h2>
+    <p>A good byte stays the same on every launch. A quick guide:</p>
     <ul>
-      <li><strong>ไบต์ของ opcode</strong> เช่น <code>48 8B 05</code> — เกือบคงที่เสมอ ใช้ได้</li>
-      <li><strong>ค่า displacement</strong> เช่น <code>34 56 78 00</code> — มักเปลี่ยนเมื่อไฟล์ถูกโหลดที่ base อื่น ใส่ <code>??</code> แทน</li>
-      <li><strong>ค่า immediate ขนาดเล็ก</strong> เช่น <code>01 00 00 00</code> — ถ้าเป็นค่าคงที่ของเกมมักเสถียร แต่ถ้าเป็นตัวแปรที่ patch ระหว่างรันจะเปลี่ยน</li>
+      <li><strong>Opcode bytes</strong> such as <code>48 8B 05</code> are almost always stable. Keep them.</li>
+      <li><strong>Displacement values</strong> such as <code>34 56 78 00</code> often change when the file loads at a different base. Replace them with <code>??</code>.</li>
+      <li><strong>Small immediates</strong> such as <code>01 00 00 00</code> are stable when they are fixed game constants, and unstable when the program patches them at run time.</li>
     </ul>
-    <p>ทางที่ดีคือปิดโปรแกรมแล้วเปิดใหม่ สแกนชุดเดิมอีกรอบ ถ้ายังเจอที่ตำแหน่งเดียวแปลว่าใช้ได้</p>
+    <p>The best check is to close the program, start it again and scan the same set. If it still hits one place, the bytes are usable.</p>
 
-    <h2>ขั้นที่ 5 สแกนและอ่านผลลัพธ์</h2>
-    <p>พิมพ์ไบต์ในช่อง Value แล้วกด <code>First Scan</code> ผลลัพธ์จะขึ้นในรายการด้านซ้าย ใต้ช่อง Address</p>
-    <p>อ่านผลลัพธ์ให้ถูก: address ที่เห็นเป็นที่อยู่ของ <strong>ไบต์แรกของชุด</strong> ไม่ใช่ที่อยู่ของคำสั่งที่ถูกอ้างอิง ถ้าต้องการ address ของคำสั่ง ให้เปิด Memory Viewer ไปที่ address นั้นแล้วดูว่า disassembler แสดงอะไร</p>
-    <p>ถ้าเจอผลลัพธ์หลายรายการ ให้แคบลงด้วยการเติมไบต์ต่อท้ายหรือข้างหน้า ทุกครั้งที่เติม ต้องกด <code>Next Scan</code> ไม่ใช่ First Scan เพราะจะค้นเฉพาะช่วงผลลัพธ์เดิม</p>
+    <h2>Step 5: scan and read the result</h2>
+    <p>Type the bytes in the Value box and press <code>First Scan</code>. Results appear in the list on the left, under the Address column.</p>
+    <p>Read the result correctly: the address shown is the address of the <strong>first byte of your pattern</strong>, not the address of the instruction it belongs to. To see the instruction, open the Memory Viewer at that address and read the disassembly.</p>
+    <p>If you get many results, narrow them down by adding bytes at the end or the start. Each time you add bytes, press <code>Next Scan</code>, not First Scan, so Cheat Engine searches only inside the previous results.</p>
 
-    <h2>ขั้นที่ 6 ตรวจไบต์รอบข้าง</h2>
-    <p>คลิกขวาที่ผลลัพธ์ แล้วเลือก <code>Browse this memory region</code> จะเปิด Memory Viewer ที่ตำแหน่งนั้น ด้านซ้ายเป็น hex ด้านขวาเป็นคำสั่ง</p>
-    <p>สิ่งที่ต้องดู:</p>
+    <h2>Step 6: check the bytes around the hit</h2>
+    <p>Right-click the result and choose <code>Browse this memory region</code>. The Memory Viewer opens at that address: hex on the left, instructions on the right.</p>
+    <p>Look at three things:</p>
     <ul>
-      <li>ไบต์ก่อนหน้าและหลังคำสั่ง เป็นส่วนหนึ่งของคำสั่งอื่นหรือเป็นข้อมูล</li>
-      <li>คำสั่งถัดไปมีไบต์ที่เสถียรพอจะใช้ต่อได้ไหม</li>
-      <li>มีจุดอ้างอิงจากที่อื่น (xref) มาที่นี่หรือไม่</li>
+      <li>the bytes before and after the instruction: are they part of another instruction, or data?</li>
+      <li>the next instruction: does it have bytes stable enough to extend the pattern?</li>
+      <li>cross references: does anything else in the code point here?</li>
     </ul>
-    <p>ช่วงที่ดีที่สุดคือ 8-20 ไบต์ที่ครอบทั้งคำสั่งที่สนใจและคำสั่งข้างเคียงอย่างน้อยหนึ่งคำสั่ง ยิ่งยาวยิ่งเจอน้อยลง และยิ่งปลอดภัยจากการชนกับโค้ดอื่น</p>
+    <p>The best range is 8 to 20 bytes that cover your instruction and at least one neighbour. A longer pattern hits fewer places and is less likely to collide with other code.</p>
 
-    <h2>ขั้นที่ 7 สร้าง pattern</h2>
-    <p>คัดลอกไบต์จาก Memory Viewer มาวางในช่อง Value ของ Cheat Engine หรือจะประกอบเองในหน้า <a href="../tools/aob-pattern-generator.html">AOB pattern generator</a> ก็ได้ หน้าเครื่องมือนั้นช่วยแปลง hex เป็น pattern พร้อม <code>??</code> และเลือกช่วงที่ไม่แน่นอนได้ในคลิกเดียว</p>
-    <p>ตัวอย่างก่อนและหลัง:</p>
-    <pre><code>ก่อน:  48 8B 05 34 56 78 00 48 85 C0 74 12
-หลัง:  48 8B 05 ?? ?? ?? ?? 48 85 C0 74 12</code></pre>
-    <p>ใส่ <code>??</code> เฉพาะไบต์ที่เปลี่ยนจริง อย่าใส่เผื่อทุกไบต์ เพราะ pattern ที่มี wildcard มากเกินไปจะไปเจอที่อื่นได้ง่าย</p>
+    <h2>Step 7: build the pattern</h2>
+    <p>Copy the bytes from the Memory Viewer into the Cheat Engine value box, or assemble them in the <a href="../tools/aob-pattern-generator.html">AOB pattern generator</a>. The tool turns hex into a pattern with <code>??</code> in one click, and you can pick which byte range becomes wildcards.</p>
+    <p>Before and after:</p>
+    <pre><code>before: 48 8B 05 34 56 78 00 48 85 C0 74 12
+after:  48 8B 05 ?? ?? ?? ?? 48 85 C0 74 12</code></pre>
+    <p>Put <code>??</code> only on bytes that really change. Do not wildcard everything: a pattern with too many wildcards matches too many places.</p>
 
-    <h2>ขั้นที่ 8 ทดสอบซ้ำ</h2>
-    <p>ปิดโปรแกรม เปิดใหม่ แล้วสแกน pattern เดิมอีกรอบ ผลที่ต้องการคือเจอหนึ่งรายการ หรืออย่างมากสองสามรายการที่อยู่ใกล้กัน ถ้าเจอศูนย์รายการ แปลว่าเลือกไบต์ผิดหรือมีไบต์ที่เปลี่ยนตามเวลา ถ้าเจอหลายสิบรายการ แปลว่า pattern สั้นเกินหรือ wildcard เยอะเกิน</p>
-    <p>ถ้าตำแหน่งที่เจอเปลี่ยนไปทุกครั้ง แต่จำนวนผลลัพธ์ยังเท่าเดิม ให้ใช้ <code>module+offset</code> แทน address เต็ม เพราะ address เต็มเปลี่ยนตาม ASLR แต่ระยะจาก base ของโมดูลคงที่</p>
+    <h2>Step 8: test it again</h2>
+    <p>Close the program, start it again and scan the same pattern. You want one hit, or at most two or three hits close together. Zero hits means a byte was wrong or a byte changes over time. Dozens of hits means the pattern is too short or has too many wildcards.</p>
+    <p>If the hit moves every time but the count stays the same, use <code>module+offset</code> instead of the full address. The full address follows ASLR, the distance from the module base does not.</p>
 
-    <h2>ข้อผิดพลาดที่เจอบ่อย</h2>
+    <h2>Common problems</h2>
     <table>
       <thead>
-        <tr><th>อาการ</th><th>สาเหตุ</th><th>แก้</th></tr>
+        <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
       </thead>
       <tbody>
-        <tr><td>สแกนแล้วเจอศูนย์</td><td>ไบต์ไม่ตรงเพราะมี wildcard ตกหล่น หรือสแกนผิดโปรเซส</td><td>ตรวจโปรเซสก่อน แล้วลดไบต์ท้ายออกทีละไบต์</td></tr>
-        <tr><td>เจอหลายร้อยรายการ</td><td>pattern สั้นเกิน ใช้ไบต์ทั่วไปเช่น <code>00 00 00 00</code></td><td>เติมไบต์ข้างเคียงให้ยาวขึ้น</td></tr>
-        <tr><td>ใช้ได้ครั้งเดียว</td><td>address เป็นแบบ absolute ที่ถูกแก้ตอนโหลด</td><td>แทน displacement ด้วย <code>??</code> และใช้ module+offset</td></tr>
-        <tr><td>ค่าไม่ตรงที่ควรเป็น</td><td>ใช้ address ของไบต์แรกแทน address ของ instruction</td><td>เปิด Memory Viewer ดูว่าไบต์แรกเริ่มที่ไหน</td></tr>
+        <tr><td>Zero hits</td><td>A wildcard is missing, or the scan ran on the wrong process</td><td>Check the process first, then drop trailing bytes one at a time</td></tr>
+        <tr><td>Hundreds of hits</td><td>The pattern is too short and uses common bytes such as <code>00 00 00 00</code></td><td>Add the neighbouring bytes</td></tr>
+        <tr><td>Works once, then fails</td><td>The address is absolute and gets fixed up at load</td><td>Replace the displacement with <code>??</code> and use module+offset</td></tr>
+        <tr><td>The value is wrong</td><td>You used the first byte address instead of the instruction address</td><td>Open the Memory Viewer and check where the bytes start</td></tr>
       </tbody>
     </table>
 
-    <h2>ทำไมต้องดูโค้ดประกอบ</h2>
-    <p>ไบต์อย่างเดียวบอกไม่ได้ว่าคำสั่งนั้นทำอะไร การเปิด IDA Free หรือ disassembler ในตัว Cheat Engine ดูจะบอกได้ว่าคำสั่งนั้นอ่าน struct ตัวไหน เขียนค่าอะไร และมีคำสั่งอื่นอ้างถึงหรือไม่ ความเข้าใจนี้ทำให้เลือกช่วงไบต์ได้แม่นขึ้นมาก</p>
-    <p>ถ้าอยากเข้าใจว่าไบต์ในไฟล์อยู่ตรงไหนของหน่วยความจำ อ่านต่อที่ <a href="pe-file-basics.html">โครงสร้างไฟล์ PE คืออะไร</a> และใช้ <a href="../tools/pe-rva-converter.html">PE RVA converter</a> แปลง RVA เป็น file offset เพื่อเปิดดูไบต์เดียวกันใน hex editor</p>
+    <h2>Why read the code as well</h2>
+    <p>Bytes alone do not tell you what the instruction does. IDA Free, or the disassembler inside Cheat Engine, tells you which struct it reads, what it writes, and whether other code points at it. That understanding makes the byte choice much more accurate.</p>
+    <p>To learn where a file byte sits in memory, read <a href="pe-file-basics.html">What is a PE file</a>, and use the <a href="../tools/pe-rva-converter.html">PE RVA converter</a> to turn an RVA into a file offset so you can open the same byte in a hex editor.</p>
 
-    <h2>สรุป</h2>
-    <p>AOB scan ให้ตำแหน่งของไบต์ ไม่ใช่ค่าของตัวแปร งานส่วนใหญ่อยู่ที่การเลือกไบต์ให้ดี: เอา opcode ที่คงที่ ใส่ <code>??</code> เฉพาะค่า displacement แล้วทดสอบซ้ำหลังรีสตาร์ต ถ้าผ่านสามข้อนี้ pattern จะใช้ได้ยาว</p>
-    <p>อ่านต่อ: <a href="find-aob-pattern.html">หา AOB pattern ด้วย Cheat Engine + IDA Free</a> · เครื่องมือ: <a href="../tools/aob-pattern-generator.html">AOB pattern generator</a></p>
+    <h2>Summary</h2>
+    <p>An AOB scan gives you the position of bytes, not the value of a variable. Most of the work is choosing bytes well: keep the stable opcode, wildcard only the displacement, and test again after a restart. If those three hold, the pattern lasts.</p>
+    <p>Next: <a href="find-aob-pattern.html">Find an AOB pattern with Cheat Engine and IDA Free</a> · Tool: <a href="../tools/aob-pattern-generator.html">AOB pattern generator</a></p>
   </div>
 
-  <p class="back"><a class="btn" href="../index.html">← กลับหน้าแรก</a> <a class="btn" href="../tools/aob-pattern-generator.html">เปิด AOB pattern generator →</a></p>
+  <p class="back"><a class="btn" href="../index.html">← Back to home</a><a class="btn" href="../tools/aob-pattern-generator.html">Open AOB pattern generator →</a><a class="btn" href="index.html">All guides →</a></p>
 </main>
 
 <footer class="site-footer">
   <span>STEMTV.exe</span>
-  <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+  <span class="muted"><a href="../privacy.html">Privacy</a> · © <span id="year">2026</span> STEMTV CH</span>
   <nav class="footer-nav" aria-label="site links">
+    <a href="../about.html">about</a>
+    <a href="../index.html#projects">projects</a>
     <a href="../tools/index.html">tools</a>
-    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../guides/index.html">guides</a>
+    <a href="../stemtv-exe.html">STEMTV.EXE</a>
+    <a href="../updates.html">updates</a>
+    <a href="../faq.html">FAQ</a>
     <a href="../guides/find-aob-pattern.html">AOB pattern</a>
     <a href="../guides/cheat-engine-aob-scan.html">AOB scan</a>
     <a href="../guides/pe-file-basics.html">PE basics</a>
     <a href="../guides/check-if-exe-packed.html">packed exe</a>
     <a href="../guides/ai-reverse-engineering-tools.html">AI RE tools</a>
     <a href="../guides/ghidra-mcp-setup.html">GhidraMCP setup</a>
-    <a href="../projects/stemtv-exe.html">STEMTV.exe project</a>
+    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../projects/stemtv-exe.html">stemtv-site</a>
     <a href="../projects/recovered-source.html">recovered_source</a>
     <a href="../projects/isle-menu.html">isle-menu</a>
     <a href="../projects/crackme-practice.html">crackme practice</a>

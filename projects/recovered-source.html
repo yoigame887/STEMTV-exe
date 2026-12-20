@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>recovered_source | STEMTV CH</title>
-<meta name="description" content="recovered_source คืองานศึกษาซอร์สโค้ดที่กู้คืนจากไบนารี เพื่อเรียนรู้โครงสร้างโปรแกรมและเทคนิคการ decompile | A study of source rebuilt from binaries.">
+<title>recovered_source project | STEMTV CH</title>
+<meta name="description" content="recovered_source is a study of source code rebuilt from binaries, to learn how a compiled program is structured and how decompiled code reads.">
 <meta name="author" content="STEMTV CH">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/projects/recovered-source.html">
@@ -14,13 +14,13 @@
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="STEMTV.exe">
-<meta property="og:title" content="recovered_source | STEMTV CH">
-<meta property="og:description" content="recovered_source คืองานศึกษาซอร์สโค้ดที่กู้คืนจากไบนารี เพื่อเรียนรู้โครงสร้างโปรแกรมและเทคนิคการ decompile | A study of source rebuilt from binaries.">
+<meta property="og:title" content="recovered_source project | STEMTV CH">
+<meta property="og:description" content="A study of source code rebuilt from binaries, focused on structure and logic.">
 <meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/projects/recovered-source.html">
 <meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="recovered_source | STEMTV CH">
-<meta name="twitter:description" content="recovered_source คืองานศึกษาซอร์สโค้ดที่กู้คืนจากไบนารี เพื่อเรียนรู้โครงสร้างโปรแกรมและเทคนิคการ decompile | A study of source rebuilt from binaries.">
+<meta name="twitter:title" content="recovered_source project | STEMTV CH">
+<meta name="twitter:description" content="A study of source code rebuilt from binaries, focused on structure and logic.">
 
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
@@ -28,11 +28,11 @@
   "@context": "https://schema.org",
   "@type": "CreativeWork",
   "name": "recovered_source",
-  "description": "งานศึกษาซอร์สโค้ดที่กู้คืนจากไบนารี เพื่อเรียนรู้โครงสร้างและตรรกะของโปรแกรม",
+  "description": "A study of source code rebuilt from binaries, to learn program structure and logic.",
   "url": "https://yoigame887.github.io/STEMTV-exe/projects/recovered-source.html",
   "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
   "keywords": "reverse engineering, disassembly, C++, code study",
-  "inLanguage": "th",
+  "inLanguage": "en",
   "isPartOf": { "@type": "WebSite", "name": "STEMTV.exe", "url": "https://yoigame887.github.io/STEMTV-exe/" }
 }
 </script>
@@ -44,20 +44,21 @@
 
 <header class="site-header">
   <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
-  <nav aria-label="เมนูหลัก">
-    <a href="../index.html#about">about</a>
+  <nav aria-label="Main menu">
+    <a href="../about.html">about</a>
     <a href="../index.html#projects">projects</a>
+    <a href="../tools/index.html">tools</a>
+    <a href="../guides/index.html">guides</a>
     <a href="../index.html#links">links</a>
   </nav>
 </header>
 
 <main id="top" class="project-page">
-  <p class="crumbs"><a href="../index.html">STEMTV.exe</a><span class="sep">/</span><span>projects</span><span class="sep">/</span><span class="current">recovered-source</span></p>
+  <p class="crumbs"><a href="../index.html">STEMTV.exe</a><span class="sep">/</span><a href="../index.html#projects">projects</a><span class="sep">/</span><span class="current">recovered-source</span></p>
 
   <p class="tag">// project</p>
   <h1 class="project-title">recovered_source</h1>
-  <p class="tagline">งานศึกษาซอร์สโค้ดที่กู้คืนจากไบนารี เพื่อให้เห็นโครงสร้างและตรรกะของโปรแกรม</p>
-  <p class="tagline muted">A study of source code rebuilt from binaries, to show how an executable is put together.</p>
+  <p class="tagline">A study of source code rebuilt from binaries, to show how an executable is put together.</p>
 
   <div class="project-meta">
     <span class="status wip">in progress</span>
@@ -70,34 +71,40 @@
   </div>
 
   <div class="window">
-    <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">recovered_source.txt</span></div>
+    <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">recovered-source.txt</span></div>
     <div class="window-body">
-      <p>งานนี้เป็นแบบฝึกหัดการอ่านไบนารี ไม่ใช่การเผยแพร่ผลงานของคนอื่น ผมแปลงข้อมูลไบนารีกลับเป็นโครงสร้างโค้ดที่อ่านได้ แล้วจดว่าฟังก์ชันแต่ละส่วนทำอะไร</p>
-      <p class="muted">This is a reading exercise on binaries, not a release of someone else's work. The task is to turn binary code back into readable structure and to record what each part does.</p>
+      <p>This is a reading exercise on binaries. The task is to turn machine code back into readable structure and to record what each part does.</p>
+      <p class="muted">The notes cover function boundaries, data layout, calling conventions and how the compiler shaped the code.</p>
       <ul class="facts">
-        <li><span class="k">ขอบเขต</span><span class="v">ศึกษาโครงสร้างและตรรกะ · structure and logic only</span></li>
-        <li><span class="k">สถานะ</span><span class="v">กำลังทำ · in progress</span></li>
-        <li><span class="k">เผยแพร่</span><span class="v">ไม่ออกโค้ดที่กู้คืน · recovered code is not published</span></li>
+        <li><span class="k">Scope</span><span class="v">Structure and logic only.</span></li>
+        <li><span class="k">Status</span><span class="v">In progress.</span></li>
+        <li><span class="k">Release</span><span class="v">Recovered code is not published.</span></li>
       </ul>
     </div>
   </div>
 
-  <p class="back"><a class="btn" href="../index.html">← กลับหน้าแรก</a></p>
+  <p class="back"><a class="btn" href="../guides/pe-file-basics.html">Read the PE file guide →</a><a class="btn" href="../index.html">← Back to home</a></p>
 </main>
 
 <footer class="site-footer">
   <span>STEMTV.exe</span>
-  <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+  <span class="muted"><a href="../privacy.html">Privacy</a> · © <span id="year">2026</span> STEMTV CH</span>
   <nav class="footer-nav" aria-label="site links">
+    <a href="../about.html">about</a>
+    <a href="../index.html#projects">projects</a>
     <a href="../tools/index.html">tools</a>
-    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../guides/index.html">guides</a>
+    <a href="../stemtv-exe.html">STEMTV.EXE</a>
+    <a href="../updates.html">updates</a>
+    <a href="../faq.html">FAQ</a>
     <a href="../guides/find-aob-pattern.html">AOB pattern</a>
     <a href="../guides/cheat-engine-aob-scan.html">AOB scan</a>
     <a href="../guides/pe-file-basics.html">PE basics</a>
     <a href="../guides/check-if-exe-packed.html">packed exe</a>
     <a href="../guides/ai-reverse-engineering-tools.html">AI RE tools</a>
     <a href="../guides/ghidra-mcp-setup.html">GhidraMCP setup</a>
-    <a href="../projects/stemtv-exe.html">STEMTV.exe project</a>
+    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../projects/stemtv-exe.html">stemtv-site</a>
     <a href="../projects/recovered-source.html">recovered_source</a>
     <a href="../projects/isle-menu.html">isle-menu</a>
     <a href="../projects/crackme-practice.html">crackme practice</a>

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>crackme practice | STEMTV CH</title>
-<meta name="description" content="crackme practice คือชุดโจทย์ฝึกแกะไบนารีตามระดับความยาก พร้อมบันทึกวิธีคิดและสิ่งที่ได้เรียนรู้ในแต่ละข้อ | Reverse engineering exercises by difficulty.">
+<title>crackme practice project | STEMTV CH</title>
+<meta name="description" content="crackme practice: reverse engineering exercises ordered by difficulty, each with a short note on what I found in the binary and how I solved it.">
 <meta name="author" content="STEMTV CH">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/projects/crackme-practice.html">
@@ -14,13 +14,13 @@
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="STEMTV.exe">
-<meta property="og:title" content="crackme practice | STEMTV CH">
-<meta property="og:description" content="crackme practice คือชุดโจทย์ฝึกแกะไบนารีตามระดับความยาก พร้อมบันทึกวิธีคิดและสิ่งที่ได้เรียนรู้ในแต่ละข้อ | Reverse engineering exercises by difficulty.">
+<meta property="og:title" content="crackme practice project | STEMTV CH">
+<meta property="og:description" content="Reverse engineering exercises ordered by difficulty, with notes on each solve.">
 <meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/projects/crackme-practice.html">
 <meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="crackme practice | STEMTV CH">
-<meta name="twitter:description" content="crackme practice คือชุดโจทย์ฝึกแกะไบนารีตามระดับความยาก พร้อมบันทึกวิธีคิดและสิ่งที่ได้เรียนรู้ในแต่ละข้อ | Reverse engineering exercises by difficulty.">
+<meta name="twitter:title" content="crackme practice project | STEMTV CH">
+<meta name="twitter:description" content="Reverse engineering exercises ordered by difficulty, with notes on each solve.">
 
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
@@ -28,11 +28,11 @@
   "@context": "https://schema.org",
   "@type": "CreativeWork",
   "name": "crackme practice",
-  "description": "ชุดโจทย์ฝึกแกะไบนารีตามระดับความยาก พร้อมบันทึกสิ่งที่ได้เรียนรู้",
+  "description": "A set of reverse engineering exercises ordered by difficulty, with notes on what each one taught.",
   "url": "https://yoigame887.github.io/STEMTV-exe/projects/crackme-practice.html",
   "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
   "keywords": "crackme, reverse engineering, debugging, practice",
-  "inLanguage": "th",
+  "inLanguage": "en",
   "isPartOf": { "@type": "WebSite", "name": "STEMTV.exe", "url": "https://yoigame887.github.io/STEMTV-exe/" }
 }
 </script>
@@ -44,20 +44,21 @@
 
 <header class="site-header">
   <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
-  <nav aria-label="เมนูหลัก">
-    <a href="../index.html#about">about</a>
+  <nav aria-label="Main menu">
+    <a href="../about.html">about</a>
     <a href="../index.html#projects">projects</a>
+    <a href="../tools/index.html">tools</a>
+    <a href="../guides/index.html">guides</a>
     <a href="../index.html#links">links</a>
   </nav>
 </header>
 
 <main id="top" class="project-page">
-  <p class="crumbs"><a href="../index.html">STEMTV.exe</a><span class="sep">/</span><span>projects</span><span class="sep">/</span><span class="current">crackme-practice</span></p>
+  <p class="crumbs"><a href="../index.html">STEMTV.exe</a><span class="sep">/</span><a href="../index.html#projects">projects</a><span class="sep">/</span><span class="current">crackme-practice</span></p>
 
   <p class="tag">// project</p>
   <h1 class="project-title">crackme practice</h1>
-  <p class="tagline">ชุดโจทย์ฝึกแกะไบนารีตามระดับความยาก เริ่มจากโจทย์ง่ายไปจนถึงงานที่ต้องใช้เวลา</p>
-  <p class="tagline muted">A set of reverse engineering exercises, from easy ones to tasks that take real time.</p>
+  <p class="tagline">A set of reverse engineering exercises, from easy ones to tasks that take real time.</p>
 
   <div class="project-meta">
     <span class="status wip">learning</span>
@@ -72,32 +73,38 @@
   <div class="window">
     <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">crackme-practice.txt</span></div>
     <div class="window-body">
-      <p>ผมใช้โจทย์เหล่านี้ฝึกอ่านแอสเซมบลีและใช้ดีบักเกอร์ ทุกข้อมีบันทึกสั้น ๆ ว่าเจออะไรและแก้อย่างไร เพื่อดูพัฒนาการของตัวเอง</p>
-      <p class="muted">I use these exercises to practise reading assembly and working with a debugger. Each one has a short note on what I found and how I solved it, so I can track my own progress.</p>
+      <p>I use these exercises to practise reading assembly and working with a debugger. Each one has a short note on what I found and how I solved it, so I can track my own progress.</p>
+      <p class="muted">Start with the packed and unpacked sample checks, then move on to key checks and self-modifying code.</p>
       <ul class="facts">
-        <li><span class="k">ระดับ</span><span class="v">ง่ายถึงยาก · easy to hard</span></li>
-        <li><span class="k">สถานะ</span><span class="v">ฝึกต่อเนื่อง · ongoing practice</span></li>
-        <li><span class="k">เผยแพร่</span><span class="v">ไม่แจกเฉลยเป็นชุด · solutions are not published as a set</span></li>
+        <li><span class="k">Level</span><span class="v">Easy to hard.</span></li>
+        <li><span class="k">Status</span><span class="v">Ongoing practice.</span></li>
+        <li><span class="k">Release</span><span class="v">Solutions are not published as a set.</span></li>
       </ul>
     </div>
   </div>
 
-  <p class="back"><a class="btn" href="../index.html">← กลับหน้าแรก</a></p>
+  <p class="back"><a class="btn" href="../guides/check-if-exe-packed.html">Read the packed exe guide →</a><a class="btn" href="../index.html">← Back to home</a></p>
 </main>
 
 <footer class="site-footer">
   <span>STEMTV.exe</span>
-  <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+  <span class="muted"><a href="../privacy.html">Privacy</a> · © <span id="year">2026</span> STEMTV CH</span>
   <nav class="footer-nav" aria-label="site links">
+    <a href="../about.html">about</a>
+    <a href="../index.html#projects">projects</a>
     <a href="../tools/index.html">tools</a>
-    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../guides/index.html">guides</a>
+    <a href="../stemtv-exe.html">STEMTV.EXE</a>
+    <a href="../updates.html">updates</a>
+    <a href="../faq.html">FAQ</a>
     <a href="../guides/find-aob-pattern.html">AOB pattern</a>
     <a href="../guides/cheat-engine-aob-scan.html">AOB scan</a>
     <a href="../guides/pe-file-basics.html">PE basics</a>
     <a href="../guides/check-if-exe-packed.html">packed exe</a>
     <a href="../guides/ai-reverse-engineering-tools.html">AI RE tools</a>
     <a href="../guides/ghidra-mcp-setup.html">GhidraMCP setup</a>
-    <a href="../projects/stemtv-exe.html">STEMTV.exe project</a>
+    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../projects/stemtv-exe.html">stemtv-site</a>
     <a href="../projects/recovered-source.html">recovered_source</a>
     <a href="../projects/isle-menu.html">isle-menu</a>
     <a href="../projects/crackme-practice.html">crackme practice</a>

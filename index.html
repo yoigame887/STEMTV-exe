@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STEMTV.exe | STEMTV CH</title>
-<meta name="description" content="STEMTV.exe พอร์ตโฟลิโอของ STEMTV CH รวมเครื่องมือ reverse engineering ฟรี 9 ตัวและไกด์ PE, AOB, Ghidra MCP ทำงานในเบราว์เซอร์ ไม่มีการอัปโหลดไฟล์">
+<title>STEMTV.exe | Reverse Engineering Tools and Projects</title>
+<meta name="description" content="STEMTV.exe is the site of STEMTV CH: free browser tools for reverse engineering, guides on PE files and AOB scanning, and notes on tools and projects.">
 <meta name="author" content="STEMTV CH">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/">
@@ -14,13 +14,13 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STEMTV.exe">
-<meta property="og:title" content="STEMTV.exe | STEMTV CH">
-<meta property="og:description" content="STEMTV.exe พอร์ตโฟลิโอของ STEMTV CH รวมเครื่องมือ reverse engineering ฟรี 9 ตัวและไกด์ PE, AOB, Ghidra MCP ทำงานในเบราว์เซอร์ ไม่มีการอัปโหลดไฟล์">
+<meta property="og:title" content="STEMTV.exe | Reverse Engineering Tools and Projects">
+<meta property="og:description" content="Free browser tools for reverse engineering, guides on PE files and AOB scanning, and notes on tools and projects by STEMTV CH.">
 <meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/">
 <meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="STEMTV.exe | STEMTV CH">
-<meta name="twitter:description" content="STEMTV.exe พอร์ตโฟลิโอของ STEMTV CH รวมเครื่องมือ reverse engineering ฟรี 9 ตัวและไกด์ PE, AOB, Ghidra MCP ทำงานในเบราว์เซอร์ ไม่มีการอัปโหลดไฟล์">
+<meta name="twitter:title" content="STEMTV.exe | Reverse Engineering Tools and Projects">
+<meta name="twitter:description" content="Free browser tools for reverse engineering, guides and project notes by STEMTV CH.">
 
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
@@ -30,7 +30,7 @@
   "name": "STEMTV CH",
   "alternateName": "STEMTV.exe",
   "url": "https://yoigame887.github.io/STEMTV-exe/",
-  "description": "นักพัฒนาและสาย reverse engineering สนใจ Windows, game engine และ security",
+  "description": "Developer and reverse engineer working on Windows internals, game engines and security research.",
   "sameAs": [
     "https://github.com/yoigame887",
     "https://gitlab.com/yoigame887-group/yoigame887-project"
@@ -45,8 +45,8 @@
   "name": "STEMTV.exe",
   "alternateName": "STEMTV CH",
   "url": "https://yoigame887.github.io/STEMTV-exe/",
-  "description": "Portfolio of STEMTV CH with free browser tools for reverse engineering, Windows internals and security research.",
-  "inLanguage": ["th", "en"],
+  "description": "Free browser tools for reverse engineering, Windows internals and security research, with guides and project notes.",
+  "inLanguage": "en",
   "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
   "publisher": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" }
 }
@@ -62,9 +62,9 @@
   "applicationSubCategory": "Reverse engineering and security utilities",
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript and the File API",
-  "inLanguage": ["th", "en"],
+  "inLanguage": "en",
   "isAccessibleForFree": true,
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "THB" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
   "hasPart": [
     { "@type": "WebApplication", "name": "AOB Pattern Generator", "url": "https://yoigame887.github.io/STEMTV-exe/tools/aob-pattern-generator.html" },
@@ -87,11 +87,11 @@
 
 <header class="site-header">
   <a class="brand" href="#top"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
-  <nav aria-label="เมนูหลัก">
-    <a href="#about">about</a>
+  <nav aria-label="Main menu">
+    <a href="about.html">about</a>
     <a href="#projects">projects</a>
     <a href="tools/index.html">tools</a>
-    <a href="#guides">guides</a>
+    <a href="guides/index.html">guides</a>
     <a href="#links">links</a>
   </nav>
 </header>
@@ -103,7 +103,7 @@
     <p class="tagline">reverse engineering, Windows internals, game engines, security research.</p>
     <p class="typed"><span id="typed"></span><span class="caret static"></span></p>
     <div class="hero-actions">
-      <a class="btn primary" href="#projects">ดูโปรเจกต์</a>
+      <a class="btn primary" href="#projects">View projects</a>
       <a class="btn" href="https://github.com/yoigame887" target="_blank" rel="noopener">GitHub</a>
     </div>
   </section>
@@ -113,8 +113,9 @@
     <div class="window">
       <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">about.txt</span></div>
       <div class="window-body">
-        <p>STEMTV CH เป็นนักพัฒนาและสาย reverse engineering สนใจ Windows, game engine และ security</p>
-        <p class="muted">Developer and reverse engineer. Focus on Windows internals, game engines and security research.</p>
+        <p>STEMTV CH is a developer and reverse engineer working on Windows internals, game engines and security research. This site holds the tools I use every day and the notes I write while working.</p>
+        <p class="muted">Everything here is built and run on my own machine. The browser tools are free, and no file you open ever leaves your computer.</p>
+        <p><a class="btn" href="about.html">More about me →</a></p>
       </div>
     </div>
   </section>
@@ -122,135 +123,154 @@
   <section id="projects" class="section">
     <h2>projects</h2>
     <div class="cards">
+      <a class="card" href="stemtv-exe.html">
+        <h3>STEMTV.EXE</h3>
+        <p>ESP and menu program for The Isle Evrima, with configurable features and an injector.</p>
+        <span class="meta">game tool · windows</span>
+        <span class="card-more">Open program page →</span>
+      </a>
       <a class="card" href="projects/stemtv-exe.html">
-        <h3>STEMTV.exe</h3>
-        <p>หน้าเว็บนี้ และชุดเครื่องมือส่วนตัวที่ใช้ในงานประจำวัน</p>
+        <h3>stemtv-site</h3>
+        <p>This website and the small set of tools I use every day.</p>
         <span class="meta">web · tooling</span>
-        <span class="card-more">เปิดหน้าโปรเจกต์ →</span>
+        <span class="card-more">Open project page →</span>
       </a>
       <a class="card" href="projects/recovered-source.html">
         <h3>recovered_source</h3>
-        <p>งานศึกษาซอร์สโค้ดที่กู้คืนจากไบนารี</p>
+        <p>A study of source code rebuilt from binaries.</p>
         <span class="meta">reverse engineering</span>
-        <span class="card-more">เปิดหน้าโปรเจกต์ →</span>
+        <span class="card-more">Open project page →</span>
       </a>
       <a class="card" href="projects/isle-menu.html">
         <h3>isle-menu</h3>
-        <p>เมนูส่วนตัวสำหรับทดสอบบนเครื่องของตัวเอง</p>
+        <p>A private test menu that runs on my own machine.</p>
         <span class="meta">game engine</span>
-        <span class="card-more">เปิดหน้าโปรเจกต์ →</span>
+        <span class="card-more">Open project page →</span>
       </a>
       <a class="card" href="projects/crackme-practice.html">
         <h3>crackme practice</h3>
-        <p>ชุดโจทย์ฝึกแกะไบนารีตามระดับความยาก</p>
+        <p>Reverse engineering exercises, ordered by difficulty.</p>
         <span class="meta">practice</span>
-        <span class="card-more">เปิดหน้าโปรเจกต์ →</span>
+        <span class="card-more">Open project page →</span>
       </a>
     </div>
   </section>
 
   <section id="tools" class="section">
     <h2>tools</h2>
-    <p class="muted" style="margin:-6px 0 18px;font-size:14px">เครื่องมือ RE และ security ที่ใช้ฟรีในเบราว์เซอร์ ทำงานในเครื่อง ไม่มีการอัปโหลด</p>
+    <p class="muted" style="margin:-6px 0 18px;font-size:14px">Free reverse engineering and security tools that run in the browser. Nothing is uploaded.</p>
     <div class="cards">
       <a class="card" href="tools/aob-pattern-generator.html">
         <h3>aob pattern generator</h3>
-        <p>แปลง hex เป็น AOB signature พร้อม wildcard ??</p>
+        <p>Turn hex bytes into an AOB signature with wildcards.</p>
         <span class="meta">signature</span>
-        <span class="card-more">เปิดเครื่องมือ →</span>
+        <span class="card-more">Open tool →</span>
       </a>
       <a class="card" href="tools/pe-header-viewer.html">
         <h3>pe header viewer</h3>
-        <p>อ่าน header ของ .exe / .dll พร้อมตาราง section</p>
+        <p>Read the header of a .exe or .dll and its section table.</p>
         <span class="meta">windows / PE</span>
-        <span class="card-more">เปิดเครื่องมือ →</span>
+        <span class="card-more">Open tool →</span>
       </a>
       <a class="card" href="tools/pe-rva-converter.html">
         <h3>pe rva converter</h3>
-        <p>แปลง RVA เป็น file offset และกลับกันจาก section header</p>
+        <p>Convert between RVA and file offset using the real section headers.</p>
         <span class="meta">windows / PE</span>
-        <span class="card-more">เปิดเครื่องมือ →</span>
+        <span class="card-more">Open tool →</span>
       </a>
       <a class="card" href="tools/xor-encoder.html">
         <h3>xor encoder</h3>
-        <p>XOR ข้อความหรือไฟล์ด้วยคีย์ hex หรือ ascii</p>
+        <p>XOR text or a whole file with a hex or ASCII key.</p>
         <span class="meta">crypto / encoding</span>
-        <span class="card-more">เปิดเครื่องมือ →</span>
+        <span class="card-more">Open tool →</span>
       </a>
       <a class="card" href="tools/hash-encode.html">
         <h3>hash &amp; encode</h3>
-        <p>SHA-1/256/512, base64, hex, URL และ XOR</p>
+        <p>SHA-1/256/512, base64, hex, URL encoding and XOR.</p>
         <span class="meta">crypto / encoding</span>
-        <span class="card-more">เปิดเครื่องมือ →</span>
+        <span class="card-more">Open tool →</span>
       </a>
       <a class="card" href="tools/strings-extractor.html">
         <h3>strings extractor</h3>
-        <p>ดึงข้อความ ASCII และ UTF-16LE จากไฟล์</p>
+        <p>Pull ASCII and UTF-16LE strings out of a file.</p>
         <span class="meta">analysis</span>
-        <span class="card-more">เปิดเครื่องมือ →</span>
+        <span class="card-more">Open tool →</span>
       </a>
       <a class="card" href="tools/file-entropy.html">
         <h3>file entropy calculator</h3>
-        <p>วัด entropy ทั้งไฟล์ ต่อ section และต่อบล็อก พร้อมกราฟ</p>
+        <p>Shannon entropy for the whole file, per section and per block, with a chart.</p>
         <span class="meta">analysis / PE</span>
-        <span class="card-more">เปิดเครื่องมือ →</span>
+        <span class="card-more">Open tool →</span>
       </a>
       <a class="card" href="tools/base64-hex.html">
         <h3>base64 / hex converter</h3>
-        <p>แปลงข้อความ Base64 และ Hex ไปกลับได้ทั้งสามทาง</p>
+        <p>Convert between UTF-8 text, Base64 and hex in all directions.</p>
         <span class="meta">encoding</span>
-        <span class="card-more">เปิดเครื่องมือ →</span>
+        <span class="card-more">Open tool →</span>
       </a>
       <a class="card" href="tools/mcp-config-generator.html">
         <h3>mcp config generator</h3>
-        <p>สร้าง config ของ MCP server ให้ Claude Code, Codex และ Cursor</p>
+        <p>Build an MCP server config for Claude Code, Codex and Cursor.</p>
         <span class="meta">ai / tooling</span>
-        <span class="card-more">เปิดเครื่องมือ →</span>
+        <span class="card-more">Open tool →</span>
       </a>
     </div>
-    <p style="margin:18px 0 0"><a class="btn" href="tools/index.html">ดู tools ทั้งหมด →</a></p>
+    <p style="margin:18px 0 0"><a class="btn" href="tools/index.html">View all tools →</a></p>
   </section>
 
   <section id="guides" class="section">
     <h2>guides</h2>
-    <p class="muted" style="margin:-6px 0 18px;font-size:14px">บทความภาษาไทยเรื่อง reverse engineering และโครงสร้างไฟล์ อ่านฟรี ไม่ต้องสมัคร</p>
+    <p class="muted" style="margin:-6px 0 18px;font-size:14px">Free step-by-step guides on reverse engineering, PE files and AI tooling. No sign-up.</p>
     <div class="cards">
       <a class="card" href="guides/find-aob-pattern.html">
-        <h3>หา AOB pattern ด้วย Cheat Engine + IDA Free</h3>
-        <p>ตั้งแต่หา address, ดู instruction, เลือกไบต์ที่มั่นคง ไปจนถึงทดสอบ signature</p>
-        <span class="meta">guide</span>
-        <span class="card-more">อ่านบทความ →</span>
+        <h3>Find an AOB pattern with Cheat Engine and IDA Free</h3>
+        <p>Find an address, read the instruction, pick stable bytes, test the signature.</p>
+        <span class="meta">guide · cheat engine</span>
+        <span class="card-more">Read guide →</span>
       </a>
       <a class="card" href="guides/pe-file-basics.html">
-        <h3>โครงสร้างไฟล์ PE คืออะไร</h3>
-        <p>DOS header, NT headers, sections และเหตุผลที่ RVA ไม่เท่ากับ file offset</p>
-        <span class="meta">guide</span>
-        <span class="card-more">อ่านบทความ →</span>
+        <h3>What is a PE file</h3>
+        <p>DOS header, NT headers, sections, and why an RVA is not a file offset.</p>
+        <span class="meta">guide · PE and binaries</span>
+        <span class="card-more">Read guide →</span>
       </a>
       <a class="card" href="guides/cheat-engine-aob-scan.html">
-        <h3>สแกน AOB ใน Cheat Engine ทีละขั้น</h3>
-        <p>Array of Bytes scan, เลือกผลลัพธ์, ตรวจไบต์รอบข้าง จนได้ wildcard pattern ที่ทดสอบซ้ำได้</p>
-        <span class="meta">guide</span>
-        <span class="card-more">อ่านบทความ →</span>
+        <h3>Scan AOB in Cheat Engine, step by step</h3>
+        <p>Array of Bytes scan, picking results, checking neighbours, building a wildcard pattern.</p>
+        <span class="meta">guide · cheat engine</span>
+        <span class="card-more">Read guide →</span>
       </a>
       <a class="card" href="guides/check-if-exe-packed.html">
-        <h3>ดูว่า .exe ถูก pack หรือไม่</h3>
-        <p>entropy ต่อ section, ชื่อ section แปลก, import น้อย และ strings ที่หายไป</p>
-        <span class="meta">guide</span>
-        <span class="card-more">อ่านบทความ →</span>
+        <h3>Is this .exe packed?</h3>
+        <p>Entropy per section, odd section names, few imports and missing strings.</p>
+        <span class="meta">guide · PE and binaries</span>
+        <span class="card-more">Read guide →</span>
       </a>
       <a class="card" href="guides/ai-reverse-engineering-tools.html">
         <h3>AI reverse engineering tools compared</h3>
-        <p>เทียบ 8 เครื่องมือ RE ที่ต่อกับ LLM: host tool, transport, เวอร์ชัน, license และจุดเด่น</p>
-        <span class="meta">guide · english</span>
-        <span class="card-more">อ่านบทความ →</span>
+        <p>Eight RE tools that connect to an LLM: host tool, transport, version, license.</p>
+        <span class="meta">guide · AI tooling</span>
+        <span class="card-more">Read guide →</span>
       </a>
       <a class="card" href="guides/ghidra-mcp-setup.html">
         <h3>GhidraMCP setup with Claude Code</h3>
-        <p>ติดตั้งบน Windows ทีละขั้น ตั้งแต่ Ghidra, extension, bridge จนถึง first call และวิธีแก้ error</p>
-        <span class="meta">guide · english</span>
-        <span class="card-more">อ่านบทความ →</span>
+        <p>Install on Windows step by step, from Ghidra and the extension to the first call.</p>
+        <span class="meta">guide · AI tooling</span>
+        <span class="card-more">Read guide →</span>
       </a>
+    </div>
+    <p style="margin:18px 0 0"><a class="btn" href="guides/index.html">View all guides →</a></p>
+  </section>
+
+  <section id="stemtv" class="section">
+    <h2>STEMTV.EXE</h2>
+    <div class="window">
+      <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">stemtv.exe</span></div>
+      <div class="window-body">
+        <p>STEMTV.EXE is a Windows program for The Isle Evrima with an ESP overlay and an in-game menu. It is my own tool and it runs only on my machine.</p>
+        <p class="muted">Windows 10 or 11, 64-bit. Start the tool, reach the game menu, then inject.</p>
+        <p><a class="btn primary" href="stemtv-exe.html">Open the program page →</a> <a class="btn" href="faq.html">Read the FAQ →</a></p>
+      </div>
     </div>
   </section>
 
@@ -259,23 +279,30 @@
     <ul class="links">
       <li><a href="https://github.com/yoigame887" target="_blank" rel="noopener"><span class="k">github</span><span class="v">github.com/yoigame887</span></a></li>
       <li><a href="https://gitlab.com/yoigame887-group/yoigame887-project" target="_blank" rel="noopener"><span class="k">gitlab</span><span class="v">gitlab.com/yoigame887-group/yoigame887-project</span></a></li>
+      <li><a href="https://github.com/yoigame887/STEMTV-exe/issues" target="_blank" rel="noopener"><span class="k">contact</span><span class="v">github.com/yoigame887/STEMTV-exe/issues</span></a></li>
     </ul>
   </section>
 </main>
 
 <footer class="site-footer">
   <span>STEMTV.exe</span>
-  <span class="muted"><a href="privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+  <span class="muted"><a href="privacy.html">Privacy</a> · © <span id="year">2026</span> STEMTV CH</span>
   <nav class="footer-nav" aria-label="site links">
+    <a href="about.html">about</a>
+    <a href="index.html#projects">projects</a>
     <a href="tools/index.html">tools</a>
-    <a href="tools/base64-hex.html">base64/hex</a>
+    <a href="guides/index.html">guides</a>
+    <a href="stemtv-exe.html">STEMTV.EXE</a>
+    <a href="updates.html">updates</a>
+    <a href="faq.html">FAQ</a>
     <a href="guides/find-aob-pattern.html">AOB pattern</a>
     <a href="guides/cheat-engine-aob-scan.html">AOB scan</a>
     <a href="guides/pe-file-basics.html">PE basics</a>
     <a href="guides/check-if-exe-packed.html">packed exe</a>
     <a href="guides/ai-reverse-engineering-tools.html">AI RE tools</a>
     <a href="guides/ghidra-mcp-setup.html">GhidraMCP setup</a>
-    <a href="projects/stemtv-exe.html">STEMTV.exe project</a>
+    <a href="tools/base64-hex.html">base64/hex</a>
+    <a href="projects/stemtv-exe.html">stemtv-site</a>
     <a href="projects/recovered-source.html">recovered_source</a>
     <a href="projects/isle-menu.html">isle-menu</a>
     <a href="projects/crackme-practice.html">crackme practice</a>

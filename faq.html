@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ about the tools and STEMTV.EXE | STEMTV.exe</title>
+<meta name="description" content="Answers about the free browser tools, file privacy, AOB patterns, PE entropy, which games STEMTV.EXE supports, and who owns the files you analyse.">
+<meta name="author" content="STEMTV CH">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/faq.html">
+<meta name="theme-color" content="#0b0f0d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STEMTV.exe">
+<meta property="og:title" content="FAQ about the tools and STEMTV.EXE | STEMTV.exe">
+<meta property="og:description" content="Free tools, file privacy, AOB patterns, entropy, game support and ownership questions, answered.">
+<meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/faq.html">
+<meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FAQ about the tools and STEMTV.EXE | STEMTV.exe">
+<meta name="twitter:description" content="Free tools, file privacy, AOB patterns, entropy, game support and ownership questions, answered.">
+
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "name": "FAQ | STEMTV.exe",
+  "url": "https://yoigame887.github.io/STEMTV-exe/faq.html",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are the tools free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All nine tools are free and need no account. There is no paid tier and no feature is locked."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you keep the files I open?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A file you pick is read in the browser tab and processed in memory. It is never sent to a server and never stored."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the tools work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Once the page has loaded, all processing happens in the tab. Only the first load needs the network."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use an AOB pattern in Cheat Engine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Build the pattern with the AOB pattern generator, copy the bytes with the ?? wildcards, then paste them into the Cheat Engine value box with Scan Type set to Array of Bytes and press First Scan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is an AOB pattern?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An AOB pattern is a short run of machine code bytes that marks a spot in a program. Bytes that change are replaced with ?? so the pattern still matches after the program updates or moves in memory."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does high entropy mean the file is packed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Packed or encrypted data looks close to random, so its Shannon entropy sits near 7.2 to 8.0 out of 8. Normal compiler output usually sits lower, around 5 to 6.5, and carries readable strings and imports."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which games does STEMTV.EXE support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Isle Evrima, on Windows 10 and 11, 64-bit only. Other games are not supported, and offsets are tied to the game build they were read from."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is using these tools legal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "These are general file analysis tools, the same kind used in malware triage, debugging and study. You are responsible for having the right to work on the file or program you load, and for the rules that apply to the software you run."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an account or a login?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The site is static. There is no sign-up, no login and no user database."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which browsers work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chrome, Edge, Firefox and Safari, current versions. The file tools need the File API, and the copy buttons need a secure page, which this site is."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the tools on macOS or Linux?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The browser tools are platform independent. The PE tools still read Windows executables, so you can analyse a .exe from any operating system."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I report a bug or ask a question?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open an issue at github.com/yoigame887/STEMTV-exe/issues. That page is the only contact channel for this site."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "STEMTV.exe", "item": "https://yoigame887.github.io/STEMTV-exe/" },
+    { "@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://yoigame887.github.io/STEMTV-exe/faq.html" }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8870098751318400"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
+  <nav aria-label="Main menu">
+    <a href="about.html">about</a>
+    <a href="index.html#projects">projects</a>
+    <a href="tools/index.html">tools</a>
+    <a href="guides/index.html">guides</a>
+    <a href="index.html#links">links</a>
+  </nav>
+</header>
+
+<main id="top" class="project-page">
+  <p class="crumbs"><a href="index.html">STEMTV.exe</a><span class="sep">/</span><span class="current">FAQ</span></p>
+
+  <p class="tag">// FAQ</p>
+  <h1 class="project-title">Questions and answers</h1>
+  <p class="tagline">Short answers about the tools, the files you open, and STEMTV.EXE.</p>
+
+  <div class="window" style="margin-top:24px">
+    <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">faq.txt</span></div>
+    <div class="window-body">
+
+      <h2>Are the tools free?</h2>
+      <p>Yes. All nine tools are free and need no account. There is no paid tier and no feature is locked.</p>
+
+      <h2>Do you keep the files I open?</h2>
+      <p>No. A file you pick is read in the browser tab and processed in memory. It is never sent to a server and never stored.</p>
+
+      <h2>Do the tools work offline?</h2>
+      <p>Yes. Once the page has loaded, all processing happens in the tab. Only the first load needs the network.</p>
+
+      <h2>How do I use an AOB pattern in Cheat Engine?</h2>
+      <p>Build the pattern with the <a href="tools/aob-pattern-generator.html">AOB pattern generator</a>, copy the bytes with the ?? wildcards, then paste them into the Cheat Engine value box with Scan Type set to Array of Bytes and press First Scan.</p>
+
+      <h2>What is an AOB pattern?</h2>
+      <p>An AOB pattern is a short run of machine code bytes that marks a spot in a program. Bytes that change are replaced with ?? so the pattern still matches after the program updates or moves in memory. The <a href="guides/find-aob-pattern.html">AOB pattern guide</a> shows the full method.</p>
+
+      <h2>Why does high entropy mean the file is packed?</h2>
+      <p>Packed or encrypted data looks close to random, so its Shannon entropy sits near 7.2 to 8.0 out of 8. Normal compiler output usually sits lower, around 5 to 6.5, and carries readable strings and imports. The <a href="guides/check-if-exe-packed.html">packed exe guide</a> lists the other signals, because entropy alone can mislead.</p>
+
+      <h2>Which games does STEMTV.EXE support?</h2>
+      <p>The Isle Evrima, on Windows 10 and 11, 64-bit only. Other games are not supported, and offsets are tied to the game build they were read from. Details are on the <a href="stemtv-exe.html">STEMTV.EXE page</a>.</p>
+
+      <h2>Is using these tools legal?</h2>
+      <p>These are general file analysis tools, the same kind used in malware triage, debugging and study. You are responsible for having the right to work on the file or program you load, and for the rules that apply to the software you run.</p>
+
+      <h2>Do I need an account or a login?</h2>
+      <p>No. The site is static. There is no sign-up, no login and no user database.</p>
+
+      <h2>Which browsers work?</h2>
+      <p>Chrome, Edge, Firefox and Safari, current versions. The file tools need the File API, and the copy buttons need a secure page, which this site is.</p>
+
+      <h2>Can I use the tools on macOS or Linux?</h2>
+      <p>Yes. The browser tools are platform independent. The PE tools still read Windows executables, so you can analyse a .exe from any operating system.</p>
+
+      <h2>How do I report a bug or ask a question?</h2>
+      <p>Open an issue at <a href="https://github.com/yoigame887/STEMTV-exe/issues" target="_blank" rel="noopener">github.com/yoigame887/STEMTV-exe/issues</a>. That page is the only contact channel for this site.</p>
+
+    </div>
+  </div>
+
+  <p class="back"><a class="btn primary" href="stemtv-exe.html">STEMTV.EXE page →</a><a class="btn" href="tools/index.html">Open the tools →</a><a class="btn" href="index.html">← Back to home</a></p>
+</main>
+
+<footer class="site-footer">
+  <span>STEMTV.exe</span>
+  <span class="muted"><a href="privacy.html">Privacy</a> · © <span id="year">2026</span> STEMTV CH</span>
+  <nav class="footer-nav" aria-label="site links">
+    <a href="about.html">about</a>
+    <a href="index.html#projects">projects</a>
+    <a href="tools/index.html">tools</a>
+    <a href="guides/index.html">guides</a>
+    <a href="stemtv-exe.html">STEMTV.EXE</a>
+    <a href="updates.html">updates</a>
+    <a href="faq.html">FAQ</a>
+    <a href="guides/find-aob-pattern.html">AOB pattern</a>
+    <a href="guides/cheat-engine-aob-scan.html">AOB scan</a>
+    <a href="guides/pe-file-basics.html">PE basics</a>
+    <a href="guides/check-if-exe-packed.html">packed exe</a>
+    <a href="guides/ai-reverse-engineering-tools.html">AI RE tools</a>
+    <a href="guides/ghidra-mcp-setup.html">GhidraMCP setup</a>
+    <a href="tools/base64-hex.html">base64/hex</a>
+    <a href="projects/stemtv-exe.html">stemtv-site</a>
+    <a href="projects/recovered-source.html">recovered_source</a>
+    <a href="projects/isle-menu.html">isle-menu</a>
+    <a href="projects/crackme-practice.html">crackme practice</a>
+    <a href="privacy.html">privacy</a>
+  </nav>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>

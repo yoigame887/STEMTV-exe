@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free RE & security tools in the browser | STEMTV.exe</title>
-<meta name="description" content="รวมเครื่องมือ reverse engineering และ security ฟรีในเบราว์เซอร์: AOB pattern, PE header, RVA converter, XOR, hash, file entropy, strings, Base64 และ MCP config">
+<meta name="description" content="Nine free reverse engineering and security tools in the browser: AOB pattern, PE header, RVA converter, XOR, hash, file entropy, strings, Base64 and MCP config.">
 <meta name="author" content="STEMTV CH">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/tools/">
@@ -15,12 +15,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STEMTV.exe">
 <meta property="og:title" content="Free RE & security tools in the browser | STEMTV.exe">
-<meta property="og:description" content="รวมเครื่องมือ reverse engineering และ security ฟรีในเบราว์เซอร์: AOB pattern, PE header, RVA converter, XOR, hash, file entropy, strings, Base64 และ MCP config">
+<meta property="og:description" content="Nine free reverse engineering and security tools that run in the browser. Nothing is uploaded.">
 <meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/tools/">
 <meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free RE & security tools in the browser | STEMTV.exe">
-<meta name="twitter:description" content="รวมเครื่องมือ reverse engineering และ security ฟรีในเบราว์เซอร์: AOB pattern, PE header, RVA converter, XOR, hash, file entropy, strings, Base64 และ MCP config">
+<meta name="twitter:description" content="Nine free reverse engineering and security tools that run in the browser. Nothing is uploaded.">
 
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
@@ -28,9 +28,9 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "tools | STEMTV.exe",
-  "description": "รวมเครื่องมือ reverse engineering และ security ที่ใช้ฟรีในเบราว์เซอร์ ทำงานฝั่ง client ทั้งหมด",
+  "description": "Free reverse engineering and security tools that run fully client-side in the browser.",
   "url": "https://yoigame887.github.io/STEMTV-exe/tools/",
-  "inLanguage": "th",
+  "inLanguage": "en",
   "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
   "isPartOf": { "@type": "WebSite", "name": "STEMTV.exe", "url": "https://yoigame887.github.io/STEMTV-exe/" }
 }
@@ -51,12 +51,6 @@
       "position": 2,
       "name": "tools",
       "item": "https://yoigame887.github.io/STEMTV-exe/tools/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Free RE and security tools",
-      "item": "https://yoigame887.github.io/STEMTV-exe/tools/"
     }
   ]
 }
@@ -69,10 +63,11 @@
 
 <header class="site-header">
   <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
-  <nav aria-label="เมนูหลัก">
-    <a href="../index.html#about">about</a>
+  <nav aria-label="Main menu">
+    <a href="../about.html">about</a>
     <a href="../index.html#projects">projects</a>
-    <a href="index.html">tools</a>
+    <a href="../tools/index.html">tools</a>
+    <a href="../guides/index.html">guides</a>
     <a href="../index.html#links">links</a>
   </nav>
 </header>
@@ -82,8 +77,7 @@
 
   <p class="tag">// tools</p>
   <h1 class="project-title">tools</h1>
-  <p class="tagline">เครื่องมือเล็ก ๆ ที่ผมใช้บ่อยในงานแกะไบนารีและงาน security ใช้ฟรีบนเบราว์เซอร์</p>
-  <p class="tagline muted">Small reverse engineering and security helpers. Free, in the browser, nothing uploaded.</p>
+  <p class="tagline">Small helpers I use in binary work and security work. Free, in the browser, nothing uploaded.</p>
 
   <div class="project-meta">
     <span class="status live">free</span>
@@ -98,89 +92,95 @@
   <div class="cards">
     <a class="card" href="aob-pattern-generator.html">
       <h3>aob pattern generator</h3>
-      <p>แปลง hex เป็น AOB signature พร้อม wildcard ?? เลือกช่วงไบต์ที่ไม่แน่นอนได้ คัดลอกไปใช้ต่อได้เลย</p>
+      <p>Turn hex bytes into an AOB signature with wildcards. Pick the bytes that change, then copy the pattern.</p>
       <span class="meta">signature</span>
-      <span class="card-more">เปิดเครื่องมือ →</span>
+      <span class="card-more">Open tool →</span>
     </a>
     <a class="card" href="pe-header-viewer.html">
       <h3>pe header viewer</h3>
-      <p>เลือกไฟล์ .exe หรือ .dll แล้วอ่าน DOS/NT header, entry point, ขนาด image และตาราง section</p>
+      <p>Pick a .exe or .dll and read the DOS and NT headers, entry point, image size and section table.</p>
       <span class="meta">windows / PE</span>
-      <span class="card-more">เปิดเครื่องมือ →</span>
+      <span class="card-more">Open tool →</span>
     </a>
     <a class="card" href="hash-encode.html">
       <h3>hash &amp; encode</h3>
-      <p>แฮช SHA-1/256/512 ของข้อความและไฟล์, base64, hex, URL encode/decode และ XOR ด้วยคีย์ hex</p>
+      <p>SHA-1/256/512 hashes of text and files, base64, hex, URL encode and decode, and XOR with a hex key.</p>
       <span class="meta">crypto / encoding</span>
-      <span class="card-more">เปิดเครื่องมือ →</span>
+      <span class="card-more">Open tool →</span>
     </a>
     <a class="card" href="pe-rva-converter.html">
       <h3>pe rva converter</h3>
-      <p>แปลง RVA เป็น file offset และกลับกันจาก section header ของไฟล์ PE พร้อม image base และตาราง section</p>
+      <p>Convert between RVA and file offset using the real section headers, with image base and section table.</p>
       <span class="meta">windows / PE</span>
-      <span class="card-more">เปิดเครื่องมือ →</span>
+      <span class="card-more">Open tool →</span>
     </a>
     <a class="card" href="xor-encoder.html">
       <h3>xor encoder</h3>
-      <p>XOR ข้อความหรือไฟล์ทั้งไฟล์ด้วยคีย์ hex หรือ ascii แสดงผลเป็น hex และ printable ดาวน์โหลดผลได้</p>
+      <p>XOR text or a whole file with a hex or ASCII key. Shows hex and printable output, and saves the result.</p>
       <span class="meta">crypto / encoding</span>
-      <span class="card-more">เปิดเครื่องมือ →</span>
+      <span class="card-more">Open tool →</span>
     </a>
     <a class="card" href="strings-extractor.html">
       <h3>strings extractor</h3>
-      <p>ดึงสตริง ASCII และ UTF-16LE จากไฟล์ในเครื่อง กรองคำ และดาวน์โหลดผลเป็น .txt</p>
+      <p>Pull ASCII and UTF-16LE strings out of a file, filter by word, and download the result as .txt.</p>
       <span class="meta">analysis</span>
-      <span class="card-more">เปิดเครื่องมือ →</span>
+      <span class="card-more">Open tool →</span>
     </a>
     <a class="card" href="file-entropy.html">
       <h3>file entropy calculator</h3>
-      <p>วัด Shannon entropy ของไฟล์ทั้งไฟล์ ต่อ section และต่อบล็อก พร้อมกราฟแท่งและข้อสรุปว่า packed หรือไม่</p>
+      <p>Shannon entropy for the whole file, per section and per block, with a bar chart and a packed-or-not verdict.</p>
       <span class="meta">analysis / PE</span>
-      <span class="card-more">เปิดเครื่องมือ →</span>
+      <span class="card-more">Open tool →</span>
     </a>
     <a class="card" href="base64-hex.html">
       <h3>base64 / hex converter</h3>
-      <p>แปลงข้อความ UTF-8, Base64 และ Hex ไปกลับได้ทั้งสามทาง พร้อมตรวจรูปแบบผิดและปุ่มคัดลอก</p>
+      <p>Convert between UTF-8 text, Base64 and hex in all directions, with format checks and copy buttons.</p>
       <span class="meta">encoding</span>
-      <span class="card-more">เปิดเครื่องมือ →</span>
+      <span class="card-more">Open tool →</span>
     </a>
     <a class="card" href="mcp-config-generator.html">
       <h3>mcp config generator</h3>
-      <p>สร้าง MCP server config สำหรับ Claude Code, Claude Desktop, Codex และ Cursor จากฟอร์ม พร้อม validation และปุ่มคัดลอก</p>
+      <p>Build an MCP server config for Claude Code, Claude Desktop, Codex and Cursor, with validation and copy.</p>
       <span class="meta">ai / tooling</span>
-      <span class="card-more">เปิดเครื่องมือ →</span>
+      <span class="card-more">Open tool →</span>
     </a>
   </div>
 
   <div class="window" style="margin-top:26px">
     <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">readme.txt</span></div>
     <div class="window-body">
-      <p>ทุกเครื่องมือทำงานในเบราว์เซอร์ของคุณคนเดียว ไฟล์ที่เลือกไม่ถูกส่งไปที่ไหน เว็บไม่ได้ตั้งคุกกี้เองและไม่มี analytics (ถ้ามีโฆษณาในอนาคตจะใช้คุกกี้ของ Google ตาม <a href="../privacy.html">นโยบายความเป็นส่วนตัว</a>)</p>
-      <p class="muted">Everything runs client-side. Your files never leave the machine. See <a href="../privacy.html">privacy</a>.</p>
+      <p>Every tool runs in your browser alone. A file you pick is never sent anywhere. The site sets no first-party cookies and runs no analytics. If ads run later, they use Google cookies as described in the <a href="../privacy.html">privacy policy</a>.</p>
+      <p class="muted">Need the method behind a tool? Start with the <a href="../guides/index.html">guides</a> or read the <a href="../faq.html">FAQ</a>.</p>
       <ul class="facts">
-        <li><span class="k">ค่าใช้จ่าย</span><span class="v">ฟรี ไม่ต้องสมัคร · free, no sign-up</span></li>
-        <li><span class="k">การเชื่อมต่อ</span><span class="v">ทำงานแบบออฟไลน์ได้หลังโหลดหน้า · works offline once loaded</span></li>
-        <li><span class="k">ใช้กับ</span><span class="v">ไฟล์และข้อมูลของคุณเอง · your own files and data</span></li>
+        <li><span class="k">Cost</span><span class="v">Free, no sign-up.</span></li>
+        <li><span class="k">Connection</span><span class="v">Works offline once the page is loaded.</span></li>
+        <li><span class="k">Use</span><span class="v">Your own files and data.</span></li>
       </ul>
     </div>
   </div>
 
-  <p class="back"><a class="btn" href="../index.html">← กลับหน้าแรก</a></p>
+  <p class="back"><a class="btn primary" href="../guides/index.html">Browse all guides →</a><a class="btn" href="../index.html">← Back to home</a></p>
 </main>
 
 <footer class="site-footer">
   <span>STEMTV.exe</span>
-  <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+  <span class="muted"><a href="../privacy.html">Privacy</a> · © <span id="year">2026</span> STEMTV CH</span>
   <nav class="footer-nav" aria-label="site links">
+    <a href="../about.html">about</a>
+    <a href="../index.html#projects">projects</a>
     <a href="../tools/index.html">tools</a>
-    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../guides/index.html">guides</a>
+    <a href="../stemtv-exe.html">STEMTV.EXE</a>
+    <a href="../updates.html">updates</a>
+    <a href="../faq.html">FAQ</a>
     <a href="../guides/find-aob-pattern.html">AOB pattern</a>
     <a href="../guides/cheat-engine-aob-scan.html">AOB scan</a>
     <a href="../guides/pe-file-basics.html">PE basics</a>
     <a href="../guides/check-if-exe-packed.html">packed exe</a>
     <a href="../guides/ai-reverse-engineering-tools.html">AI RE tools</a>
     <a href="../guides/ghidra-mcp-setup.html">GhidraMCP setup</a>
-    <a href="../projects/stemtv-exe.html">STEMTV.exe project</a>
+    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../projects/stemtv-exe.html">stemtv-site</a>
     <a href="../projects/recovered-source.html">recovered_source</a>
     <a href="../projects/isle-menu.html">isle-menu</a>
     <a href="../projects/crackme-practice.html">crackme practice</a>

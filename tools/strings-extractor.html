@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Strings Extractor | ดึงข้อความ ASCII และ UTF-16LE</title>
-<meta name="description" content="ดึงสตริง ASCII และ UTF-16LE จากไฟล์ในเครื่อง กำหนดความยาวขั้นต่ำ กรองคำ และดาวน์โหลดผลเป็น .txt ไฟล์ไม่ถูกอัปโหลด ทำงานในเบราว์เซอร์">
+<title>Strings Extractor for ASCII and UTF-16LE | STEMTV.exe</title>
+<meta name="description" content="Pull ASCII and UTF-16LE strings out of a file on your machine, set the minimum length, filter by word and download the result as .txt.">
 <meta name="author" content="STEMTV CH">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/tools/strings-extractor.html">
@@ -14,13 +14,13 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STEMTV.exe">
-<meta property="og:title" content="Strings Extractor | ดึงข้อความ ASCII และ UTF-16LE">
-<meta property="og:description" content="ดึงสตริง ASCII และ UTF-16LE จากไฟล์ในเครื่อง กำหนดความยาวขั้นต่ำ กรองคำ และดาวน์โหลดผลเป็น .txt ไฟล์ไม่ถูกอัปโหลด ทำงานในเบราว์เซอร์">
+<meta property="og:title" content="Strings Extractor for ASCII and UTF-16LE">
+<meta property="og:description" content="Pull ASCII and UTF-16LE strings out of a file on your machine, set the minimum length, filter by word and download the result as .txt.">
 <meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/tools/strings-extractor.html">
 <meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Strings Extractor | ดึงข้อความ ASCII และ UTF-16LE">
-<meta name="twitter:description" content="ดึงสตริง ASCII และ UTF-16LE จากไฟล์ในเครื่อง กำหนดความยาวขั้นต่ำ กรองคำ และดาวน์โหลดผลเป็น .txt ไฟล์ไม่ถูกอัปโหลด ทำงานในเบราว์เซอร์">
+<meta name="twitter:title" content="Strings Extractor for ASCII and UTF-16LE">
+<meta name="twitter:description" content="Pull ASCII and UTF-16LE strings out of a file on your machine, set the minimum length, filter by word and download the result as .txt.">
 
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
@@ -28,12 +28,12 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Strings Extractor",
-  "description": "ดึงสตริง ASCII และ UTF-16LE จากไฟล์ กำหนดความยาวขั้นต่ำ กรองและดาวน์โหลดผลลัพธ์",
+  "description": "Pull ASCII and UTF-16LE strings out of a file, set a minimum length, filter and download the result.",
   "url": "https://yoigame887.github.io/STEMTV-exe/tools/strings-extractor.html",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
-  "browserRequirements": "ต้องใช้ JavaScript และ File API",
-  "inLanguage": "th",
+  "browserRequirements": "Requires JavaScript and the File API",
+  "inLanguage": "en",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "THB" },
   "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
@@ -48,10 +48,11 @@
 
 <header class="site-header">
   <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
-  <nav aria-label="เมนูหลัก">
-    <a href="../index.html#about">about</a>
+  <nav aria-label="Main menu">
+    <a href="../about.html">about</a>
     <a href="../index.html#projects">projects</a>
-    <a href="index.html">tools</a>
+    <a href="../tools/index.html">tools</a>
+    <a href="../guides/index.html">guides</a>
     <a href="../index.html#links">links</a>
   </nav>
 </header>
@@ -61,66 +62,72 @@
 
   <p class="tag">// tools</p>
   <h1 class="project-title">Strings Extractor</h1>
-  <p class="tagline">เลือกไฟล์ แล้วดึงข้อความที่ซ่อนอยู่ ไม่ต้องติดตั้งอะไร</p>
+  <p class="tagline">Pick a file and pull out the text inside it. Nothing to install.</p>
   <p class="tagline muted">Pull printable strings out of a file, right here.</p>
 
-  <p class="tool-note">เครื่องมือจะไล่ไบต์ทั้งไฟล์หาเฉพาะไบต์ที่พิมพ์ได้ (ASCII 0x20-0x7E) และสตริงแบบ UTF-16LE ไฟล์ใหญ่อาจใช้เวลาสักครู่ ไฟล์ไม่ถูกส่งออกจากเครื่อง</p>
+  <p class="tool-note">The tool walks every byte and keeps printable ones (ASCII 0x20-0x7E) and UTF-16LE strings. A large file can take a moment. The file never leaves your machine.</p>
 
   <div class="window tool">
     <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">strings-extractor</span></div>
     <div class="window-body">
 
       <div class="field">
-        <label for="s-file">ไฟล์ที่ต้องการดึงข้อความ</label>
-        <input id="s-file" type="file" aria-label="เลือกไฟล์ที่ต้องการดึงข้อความ">
+        <label for="s-file">File to read</label>
+        <input id="s-file" type="file" aria-label="choose a file to read strings from">
       </div>
 
       <div class="row" style="margin-bottom:12px">
         <div class="field">
-          <label for="s-min">ความยาวขั้นต่ำ (ตัวอักษร)</label>
-          <input id="s-min" type="number" min="1" max="64" step="1" value="4" aria-label="ความยาวขั้นต่ำของสตริง">
+          <label for="s-min">Minimum length (characters)</label>
+          <input id="s-min" type="number" min="1" max="64" step="1" value="4" aria-label="minimum string length">
         </div>
         <div class="field">
-          <label for="s-enc">ชนิดสตริง</label>
-          <select id="s-enc" aria-label="ชนิดสตริงที่ต้องการ">
-            <option value="both">ทั้ง ASCII และ UTF-16LE</option>
-            <option value="ascii">ASCII เท่านั้น</option>
-            <option value="utf16">UTF-16LE เท่านั้น</option>
+          <label for="s-enc">String type</label>
+          <select id="s-enc" aria-label="string type">
+            <option value="both">Both ASCII and UTF-16LE</option>
+            <option value="ascii">ASCII only</option>
+            <option value="utf16">UTF-16LE only</option>
           </select>
         </div>
         <div class="field">
-          <label for="s-filter">กรองข้อความ (ไม่สนตัวพิมพ์เล็กใหญ่)</label>
-          <input id="s-filter" type="text" placeholder="เช่น http, error, dll" aria-label="คำที่ต้องการกรอง">
+          <label for="s-filter">Filter text (case does not matter)</label>
+          <input id="s-filter" type="text" placeholder="e.g. http, error, dll" aria-label="word to filter">
         </div>
       </div>
 
       <div class="actions">
-        <button class="btn primary" type="button" id="s-go">ดึงข้อความ</button>
-        <button class="btn" type="button" id="s-copy">คัดลอกผลลัพธ์</button>
-        <button class="btn" type="button" id="s-download">ดาวน์โหลด .txt</button>
+        <button class="btn primary" type="button" id="s-go">Extract strings</button>
+        <button class="btn" type="button" id="s-copy">Copy result</button>
+        <button class="btn" type="button" id="s-download">Download .txt</button>
       </div>
 
-      <p class="tool-status" id="s-status" role="status" aria-live="polite">ยังไม่ได้เลือกไฟล์</p>
-      <pre class="out-text" id="s-out" aria-label="ผลลัพธ์สตริงที่ดึงได้" style="max-height:420px"></pre>
+      <p class="tool-status" id="s-status" role="status" aria-live="polite">No file chosen yet</p>
+      <pre class="out-text" id="s-out" aria-label="extracted strings" style="max-height:420px"></pre>
     </div>
   </div>
 
-  <p class="back"><a class="btn" href="index.html">← กลับไปหน้า tools</a></p>
+  <p class="back"><a class="btn" href="index.html">← Back to tools</a></p>
 </main>
 
 <footer class="site-footer">
   <span>STEMTV.exe</span>
-  <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+  <span class="muted"><a href="../privacy.html">Privacy</a> · © <span id="year">2026</span> STEMTV CH</span>
   <nav class="footer-nav" aria-label="site links">
+    <a href="../about.html">about</a>
+    <a href="../index.html#projects">projects</a>
     <a href="../tools/index.html">tools</a>
-    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../guides/index.html">guides</a>
+    <a href="../stemtv-exe.html">STEMTV.EXE</a>
+    <a href="../updates.html">updates</a>
+    <a href="../faq.html">FAQ</a>
     <a href="../guides/find-aob-pattern.html">AOB pattern</a>
     <a href="../guides/cheat-engine-aob-scan.html">AOB scan</a>
     <a href="../guides/pe-file-basics.html">PE basics</a>
     <a href="../guides/check-if-exe-packed.html">packed exe</a>
     <a href="../guides/ai-reverse-engineering-tools.html">AI RE tools</a>
     <a href="../guides/ghidra-mcp-setup.html">GhidraMCP setup</a>
-    <a href="../projects/stemtv-exe.html">STEMTV.exe project</a>
+    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../projects/stemtv-exe.html">stemtv-site</a>
     <a href="../projects/recovered-source.html">recovered_source</a>
     <a href="../projects/isle-menu.html">isle-menu</a>
     <a href="../projects/crackme-practice.html">crackme practice</a>
@@ -184,8 +191,8 @@ function formatHits(hits) {
 }
 
 function copyText(text, statusEl, okMsg) {
-  function done() { statusEl.textContent = okMsg || 'คัดลอกแล้ว'; statusEl.className = 'tool-status'; }
-  function fail() { statusEl.textContent = 'คัดลอกไม่ได้ ให้เลือกข้อความแล้วกด Ctrl+C'; statusEl.className = 'tool-status err'; }
+  function done() { statusEl.textContent = okMsg || 'copied'; statusEl.className = 'tool-status'; }
+  function fail() { statusEl.textContent = 'copy failed, select the text and press Ctrl+C'; statusEl.className = 'tool-status err'; }
   function fallback() {
     var ta = document.createElement('textarea');
     ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
@@ -213,15 +220,15 @@ function bootStrings() {
     var hits = extractStrings(bytes, encInput.value, minInput.value);
     var shown = filterHits(hits, filterInput.value);
     var text = formatHits(shown);
-    out.textContent = text || '(ไม่พบสตริงที่ตรงเงื่อนไข)';
+    out.textContent = text || '(no string matched)';
     status.className = 'tool-status';
     status.textContent = foundLine(shown.length, hits.length);
   }
 
   function foundLine(shown, total) {
-    var s = 'พบ ' + shown + ' สตริง';
-    if (shown !== total) s += ' (จากทั้งหมด ' + total + ')';
-    return s + ' · ไฟล์ ' + bytes.length.toLocaleString('en-US') + ' ไบต์';
+    var s = 'found ' + shown + ' strings';
+    if (shown !== total) s += ' (of ' + total + ')';
+    return s + ' · file ' + bytes.length.toLocaleString('en-US') + ' bytes';
   }
 
   fileInput.addEventListener('change', function () {
@@ -229,9 +236,9 @@ function bootStrings() {
     if (!f) return;
     fileName = f.name.replace(/\.[^.]+$/, '') + '-strings.txt';
     status.className = 'tool-status';
-    status.textContent = 'กำลังอ่าน ' + f.name + ' ...';
+    status.textContent = 'reading ' + f.name + ' ...';
     var reader = new FileReader();
-    reader.onerror = function () { status.className = 'tool-status err'; status.textContent = 'อ่านไฟล์ไม่สำเร็จ'; };
+    reader.onerror = function () { status.className = 'tool-status err'; status.textContent = 'could not read the file'; };
     reader.onload = function () {
       bytes = new Uint8Array(reader.result);
       render();
@@ -240,7 +247,7 @@ function bootStrings() {
   });
 
   document.getElementById('s-go').addEventListener('click', function () {
-    if (!bytes) { status.className = 'tool-status err'; status.textContent = 'เลือกไฟล์ก่อน'; return; }
+    if (!bytes) { status.className = 'tool-status err'; status.textContent = 'choose a file first'; return; }
     render();
   });
 
@@ -249,12 +256,12 @@ function bootStrings() {
   filterInput.addEventListener('input', render);
 
   document.getElementById('s-copy').addEventListener('click', function () {
-    if (!bytes || !out.textContent) { status.className = 'tool-status err'; status.textContent = 'ยังไม่มีผลลัพธ์'; return; }
-    copyText(out.textContent, status, 'คัดลอกผลลัพธ์แล้ว');
+    if (!bytes || !out.textContent) { status.className = 'tool-status err'; status.textContent = 'no result yet'; return; }
+    copyText(out.textContent, status, 'result copied');
   });
 
   document.getElementById('s-download').addEventListener('click', function () {
-    if (!bytes || !out.textContent) { status.className = 'tool-status err'; status.textContent = 'ยังไม่มีผลลัพธ์'; return; }
+    if (!bytes || !out.textContent) { status.className = 'tool-status err'; status.textContent = 'no result yet'; return; }
     var blob = new Blob([out.textContent + '\n'], { type: 'text/plain;charset=utf-8' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
@@ -265,7 +272,7 @@ function bootStrings() {
     document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     status.className = 'tool-status';
-    status.textContent = 'ดาวน์โหลด ' + fileName + ' แล้ว';
+    status.textContent = 'downloaded ' + fileName;
   });
 }
 

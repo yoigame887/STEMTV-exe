@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hash &amp; Encode: SHA-256, base64, hex, URL, XOR | STEMTV.exe</title>
-<meta name="description" content="คำนวณแฮช SHA-1, SHA-256, SHA-512 ของข้อความและไฟล์ พร้อม base64, hex, URL encode/decode และ XOR ด้วยคีย์ hex ทำงานในเบราว์เซอร์ ไม่มีการอัปโหลด">
+<title>Hash &amp; Encode: SHA-256, base64, hex, XOR</title>
+<meta name="description" content="SHA-1, SHA-256 and SHA-512 hashes for text and files, plus base64, hex, URL encode and decode, and XOR with a hex key. Nothing is uploaded.">
 <meta name="author" content="STEMTV CH">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/tools/hash-encode.html">
@@ -15,12 +15,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STEMTV.exe">
 <meta property="og:title" content="Hash & Encode | SHA-256, base64, hex, URL, XOR | STEMTV.exe">
-<meta property="og:description" content="คำนวณแฮช SHA-1, SHA-256, SHA-512 ของข้อความและไฟล์ พร้อม base64, hex, URL encode/decode และ XOR ด้วยคีย์ hex ทำงานในเบราว์เซอร์ ไม่มีการอัปโหลด">
+<meta property="og:description" content="SHA-1, SHA-256 and SHA-512 hashes for text and files, plus base64, hex, URL encode and decode, and XOR with a hex key. Nothing is uploaded.">
 <meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/tools/hash-encode.html">
 <meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hash & Encode | SHA-256, base64, hex, URL, XOR | STEMTV.exe">
-<meta name="twitter:description" content="คำนวณแฮช SHA-1, SHA-256, SHA-512 ของข้อความและไฟล์ พร้อม base64, hex, URL encode/decode และ XOR ด้วยคีย์ hex ทำงานในเบราว์เซอร์ ไม่มีการอัปโหลด">
+<meta name="twitter:description" content="SHA-1, SHA-256 and SHA-512 hashes for text and files, plus base64, hex, URL encode and decode, and XOR with a hex key. Nothing is uploaded.">
 
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
@@ -28,12 +28,12 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Hash & Encode",
-  "description": "คำนวณ SHA-1, SHA-256, SHA-512 ของข้อความและไฟล์ พร้อม base64, hex, URL encode/decode และ XOR",
+  "description": "SHA-1, SHA-256 and SHA-512 hashes for text and files, plus base64, hex, URL encode and decode, and XOR.",
   "url": "https://yoigame887.github.io/STEMTV-exe/tools/hash-encode.html",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
-  "browserRequirements": "ต้องใช้ JavaScript และ Web Crypto",
-  "inLanguage": "th",
+  "browserRequirements": "Requires JavaScript and Web Crypto",
+  "inLanguage": "en",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "THB" },
   "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
@@ -48,10 +48,11 @@
 
 <header class="site-header">
   <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
-  <nav aria-label="เมนูหลัก">
-    <a href="../index.html#about">about</a>
+  <nav aria-label="Main menu">
+    <a href="../about.html">about</a>
     <a href="../index.html#projects">projects</a>
-    <a href="index.html">tools</a>
+    <a href="../tools/index.html">tools</a>
+    <a href="../guides/index.html">guides</a>
     <a href="../index.html#links">links</a>
   </nav>
 </header>
@@ -61,28 +62,28 @@
 
   <p class="tag">// tools</p>
   <h1 class="project-title">Hash &amp; Encode</h1>
-  <p class="tagline">เช็กแฮชไฟล์ แปลง base64, hex, URL และ XOR ด้วยคีย์ hex ในหน้าเดียว</p>
+  <p class="tagline">Check a file hash and convert base64, hex and URL, plus XOR with a hex key, on one page.</p>
   <p class="tagline muted">Hashes and encodings for text and files, all in one page.</p>
 
-  <p class="tool-note">แฮชใช้ Web Crypto ของเบราว์เซอร์ คำนวณในเครื่อง ไฟล์ไม่ถูกส่งออก และทุกผลลัพธ์มีปุ่มคัดลอก</p>
+  <p class="tool-note">Hashing uses the browser Web Crypto API and runs on your machine. The file is never sent out, and every result has a copy button.</p>
 
   <div class="window tool">
     <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">hash</span></div>
     <div class="window-body">
       <div class="field">
-        <label for="h-text">ข้อความ</label>
-        <textarea id="h-text" spellcheck="false" aria-label="ข้อความที่ต้องการแฮช">abc</textarea>
+        <label for="h-text">Text</label>
+        <textarea id="h-text" spellcheck="false" aria-label="text to hash">abc</textarea>
       </div>
       <div class="actions">
-        <button class="btn primary" type="button" id="h-text-go">แฮชข้อความ</button>
-        <button class="btn" type="button" id="h-text-copy">คัดลอกผลลัพธ์</button>
+        <button class="btn primary" type="button" id="h-text-go">Hash text</button>
+        <button class="btn" type="button" id="h-text-copy">Copy result</button>
       </div>
       <div class="field">
-        <label for="h-file">หรือเลือกไฟล์เพื่อคำนวณแฮช (ไม่มีการอัปโหลด)</label>
-        <input id="h-file" type="file" aria-label="เลือกไฟล์เพื่อคำนวณแฮช">
+        <label for="h-file">Or pick a file to hash (no upload)</label>
+        <input id="h-file" type="file" aria-label="choose a file to hash">
       </div>
       <p class="tool-status" id="h-status" role="status" aria-live="polite"></p>
-      <pre class="out-text" id="h-out" aria-label="ผลลัพธ์แฮช"></pre>
+      <pre class="out-text" id="h-out" aria-label="hash result"></pre>
     </div>
   </div>
 
@@ -90,8 +91,8 @@
     <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">base64 / hex / url</span></div>
     <div class="window-body">
       <div class="field">
-        <label for="e-src">ข้อมูลต้นทาง</label>
-        <textarea id="e-src" spellcheck="false" aria-label="ข้อมูลต้นทางสำหรับ encode หรือ decode">hello STEMTV</textarea>
+        <label for="e-src">Source data</label>
+        <textarea id="e-src" spellcheck="false" aria-label="source data to encode or decode">hello STEMTV</textarea>
       </div>
       <div class="actions">
         <button class="btn" type="button" data-mode="b64e">base64 encode</button>
@@ -100,10 +101,10 @@
         <button class="btn" type="button" data-mode="hexd">hex decode</button>
         <button class="btn" type="button" data-mode="urle">URL encode</button>
         <button class="btn" type="button" data-mode="urld">URL decode</button>
-        <button class="btn" type="button" id="e-copy">คัดลอกผลลัพธ์</button>
+        <button class="btn" type="button" id="e-copy">Copy result</button>
       </div>
       <p class="tool-status" id="e-status" role="status" aria-live="polite"></p>
-      <pre class="out-text" id="e-out" aria-label="ผลลัพธ์ encode หรือ decode"></pre>
+      <pre class="out-text" id="e-out" aria-label="encode or decode result"></pre>
     </div>
   </div>
 
@@ -112,40 +113,46 @@
     <div class="window-body">
       <div class="row" style="margin-bottom:12px">
         <div class="field">
-          <label for="x-src">ข้อความ</label>
-          <input id="x-src" type="text" value="STEMTV.exe" aria-label="ข้อความสำหรับ XOR">
+          <label for="x-src">Text</label>
+          <input id="x-src" type="text" value="STEMTV.exe" aria-label="text for XOR">
         </div>
         <div class="field">
-          <label for="x-key">คีย์ (hex เช่น 4B6579)</label>
-          <input id="x-key" type="text" value="4B6579" aria-label="คีย์ hex">
+          <label for="x-key">Key (hex, e.g. 4B6579)</label>
+          <input id="x-key" type="text" value="4B6579" aria-label="hex key">
         </div>
       </div>
       <div class="actions">
         <button class="btn primary" type="button" id="x-go">XOR</button>
-        <button class="btn" type="button" id="x-copy">คัดลอกผลลัพธ์</button>
-        <button class="btn" type="button" id="x-back">เอา hex กลับเป็นข้อความ</button>
+        <button class="btn" type="button" id="x-copy">Copy result</button>
+        <button class="btn" type="button" id="x-back">Turn the hex back into text</button>
       </div>
       <p class="tool-status" id="x-status" role="status" aria-live="polite"></p>
-      <pre class="out-text" id="x-out" aria-label="ผลลัพธ์ XOR"></pre>
+      <pre class="out-text" id="x-out" aria-label="XOR result"></pre>
     </div>
   </div>
 
-  <p class="back"><a class="btn" href="index.html">← กลับไปหน้า tools</a></p>
+  <p class="back"><a class="btn" href="index.html">← Back to tools</a></p>
 </main>
 
 <footer class="site-footer">
   <span>STEMTV.exe</span>
-  <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+  <span class="muted"><a href="../privacy.html">Privacy</a> · © <span id="year">2026</span> STEMTV CH</span>
   <nav class="footer-nav" aria-label="site links">
+    <a href="../about.html">about</a>
+    <a href="../index.html#projects">projects</a>
     <a href="../tools/index.html">tools</a>
-    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../guides/index.html">guides</a>
+    <a href="../stemtv-exe.html">STEMTV.EXE</a>
+    <a href="../updates.html">updates</a>
+    <a href="../faq.html">FAQ</a>
     <a href="../guides/find-aob-pattern.html">AOB pattern</a>
     <a href="../guides/cheat-engine-aob-scan.html">AOB scan</a>
     <a href="../guides/pe-file-basics.html">PE basics</a>
     <a href="../guides/check-if-exe-packed.html">packed exe</a>
     <a href="../guides/ai-reverse-engineering-tools.html">AI RE tools</a>
     <a href="../guides/ghidra-mcp-setup.html">GhidraMCP setup</a>
-    <a href="../projects/stemtv-exe.html">STEMTV.exe project</a>
+    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../projects/stemtv-exe.html">stemtv-site</a>
     <a href="../projects/recovered-source.html">recovered_source</a>
     <a href="../projects/isle-menu.html">isle-menu</a>
     <a href="../projects/crackme-practice.html">crackme practice</a>
@@ -164,10 +171,10 @@ function toHex(bytes) {
 function fromHex(str) {
   var raw = String(str).trim();
   if (raw && !/^(?:0x)?[0-9a-fA-F]{2}(?:[\s,]*(?:0x)?[0-9a-fA-F]{2})*$/.test(raw)) {
-    throw new Error('ข้อความนี้ไม่ใช่ hex (ต้องเป็นคู่อย่าง 48 8B 05 หรือ 488B05)');
+    throw new Error('this text is not hex (use pairs such as 48 8B 05 or 488B05)');
   }
   var s = raw.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
-  if (s.length % 2) throw new Error('hex ต้องมีจำนวนตัวอักษรเป็นเลขคู่');
+  if (s.length % 2) throw new Error('hex needs an even number of digits');
   var out = new Uint8Array(s.length / 2);
   for (var i = 0; i < out.length; i++) out[i] = parseInt(s.substr(i * 2, 2), 16);
   return out;
@@ -187,7 +194,7 @@ function fromBase64(str) {
 }
 
 function xorBytes(bytes, key) {
-  if (!key.length) throw new Error('คีย์ว่าง');
+  if (!key.length) throw new Error('the key is empty');
   var out = new Uint8Array(bytes.length);
   for (var i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ key[i % key.length];
   return out;
@@ -197,7 +204,7 @@ function utf8Bytes(text) { return new TextEncoder().encode(text); }
 function utf8String(bytes) { return new TextDecoder('utf-8').decode(bytes); }
 
 async function hashBytes(algo, bytes) {
-  if (!globalThis.crypto || !crypto.subtle) throw new Error('เบราว์เซอร์นี้ไม่ให้ใช้ Web Crypto ต้องเปิดหน้าผ่าน https หรือ localhost');
+  if (!globalThis.crypto || !crypto.subtle) throw new Error('this browser blocks Web Crypto. Open the page over https or on localhost.');
   var buf = await crypto.subtle.digest(algo, bytes);
   return toHex(new Uint8Array(buf));
 }
@@ -219,13 +226,13 @@ function encodeDecode(mode, text) {
     case 'hexd': return utf8String(fromHex(text));
     case 'urle': return encodeURIComponent(text);
     case 'urld': return decodeURIComponent(text);
-    default: throw new Error('ไม่รู้จักโหมด ' + mode);
+    default: throw new Error('unknown mode ' + mode);
   }
 }
 
 function copyText(text, statusEl, okMsg) {
-  function done() { statusEl.textContent = okMsg || 'คัดลอกแล้ว'; statusEl.className = 'tool-status'; }
-  function fail() { statusEl.textContent = 'คัดลอกไม่ได้ ให้เลือกข้อความแล้วกด Ctrl+C'; statusEl.className = 'tool-status err'; }
+  function done() { statusEl.textContent = okMsg || 'copied'; statusEl.className = 'tool-status'; }
+  function fail() { statusEl.textContent = 'copy failed, select the text and press Ctrl+C'; statusEl.className = 'tool-status err'; }
   function fallback() {
     var ta = document.createElement('textarea');
     ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
@@ -252,25 +259,25 @@ function bootHash() {
     hashText(text.value).then(function (r) {
       show(r);
       status.className = 'tool-status';
-      status.textContent = 'แฮชข้อความ ' + utf8Bytes(text.value).length + ' ไบต์';
+      status.textContent = 'hashed text: ' + utf8Bytes(text.value).length + ' bytes';
     }).catch(function (e) {
       status.className = 'tool-status err';
-      status.textContent = 'ผิดพลาด: ' + e.message;
+      status.textContent = 'error: ' + e.message;
     });
   });
 
   document.getElementById('h-text-copy').addEventListener('click', function () {
-    if (!out.textContent) { status.textContent = 'ยังไม่มีผลลัพธ์'; status.className = 'tool-status err'; return; }
-    copyText(out.textContent, status, 'คัดลอกผลลัพธ์แล้ว');
+    if (!out.textContent) { status.textContent = 'no result yet'; status.className = 'tool-status err'; return; }
+    copyText(out.textContent, status, 'result copied');
   });
 
   fileInput.addEventListener('change', function () {
     var f = fileInput.files && fileInput.files[0];
     if (!f) return;
     status.className = 'tool-status';
-    status.textContent = 'กำลังอ่าน ' + f.name + ' ...';
+    status.textContent = 'reading ' + f.name + ' ...';
     var reader = new FileReader();
-    reader.onerror = function () { status.className = 'tool-status err'; status.textContent = 'อ่านไฟล์ไม่สำเร็จ'; };
+    reader.onerror = function () { status.className = 'tool-status err'; status.textContent = 'could not read the file'; };
     reader.onload = function () {
       var bytes = new Uint8Array(reader.result);
       var jobs = ['SHA-1', 'SHA-256', 'SHA-512'].map(function (a) {
@@ -281,10 +288,10 @@ function bootHash() {
         pairs.forEach(function (p) { obj[p[0]] = p[1]; });
         show(obj);
         status.className = 'tool-status';
-        status.textContent = f.name + ' · ' + bytes.length.toLocaleString('en-US') + ' ไบต์';
+        status.textContent = f.name + ' · ' + bytes.length.toLocaleString('en-US') + ' bytes';
       }).catch(function (e) {
         status.className = 'tool-status err';
-        status.textContent = 'ผิดพลาด: ' + e.message;
+        status.textContent = 'error: ' + e.message;
       });
     };
     reader.readAsArrayBuffer(f);
@@ -299,18 +306,18 @@ function bootHash() {
       try {
         eOut.textContent = encodeDecode(btn.getAttribute('data-mode'), src.value);
         eStatus.className = 'tool-status';
-        eStatus.textContent = btn.textContent + ' แล้ว';
+        eStatus.textContent = btn.textContent + ' done';
       } catch (e) {
         eOut.textContent = '';
         eStatus.className = 'tool-status err';
-        eStatus.textContent = 'ผิดพลาด: ' + e.message;
+        eStatus.textContent = 'error: ' + e.message;
       }
     });
   });
 
   document.getElementById('e-copy').addEventListener('click', function () {
-    if (!eOut.textContent) { eStatus.textContent = 'ยังไม่มีผลลัพธ์'; eStatus.className = 'tool-status err'; return; }
-    copyText(eOut.textContent, eStatus, 'คัดลอกผลลัพธ์แล้ว');
+    if (!eOut.textContent) { eStatus.textContent = 'no result yet'; eStatus.className = 'tool-status err'; return; }
+    copyText(eOut.textContent, eStatus, 'result copied');
   });
 
   var xSrc = document.getElementById('x-src');
@@ -323,27 +330,27 @@ function bootHash() {
       var res = xorBytes(utf8Bytes(xSrc.value), fromHex(xKey.value));
       xOut.textContent = toHex(res);
       xStatus.className = 'tool-status';
-      xStatus.textContent = res.length + ' ไบต์';
+      xStatus.textContent = res.length + ' bytes';
     } catch (e) {
       xOut.textContent = '';
       xStatus.className = 'tool-status err';
-      xStatus.textContent = 'ผิดพลาด: ' + e.message;
+      xStatus.textContent = 'error: ' + e.message;
     }
   }
 
   document.getElementById('x-go').addEventListener('click', runXor);
   document.getElementById('x-copy').addEventListener('click', function () {
-    if (!xOut.textContent) { xStatus.textContent = 'ยังไม่มีผลลัพธ์'; xStatus.className = 'tool-status err'; return; }
-    copyText(xOut.textContent, xStatus, 'คัดลอกผลลัพธ์แล้ว');
+    if (!xOut.textContent) { xStatus.textContent = 'no result yet'; xStatus.className = 'tool-status err'; return; }
+    copyText(xOut.textContent, xStatus, 'result copied');
   });
   document.getElementById('x-back').addEventListener('click', function () {
     try {
       xSrc.value = utf8String(xorBytes(fromHex(xOut.textContent), fromHex(xKey.value)));
       xStatus.className = 'tool-status';
-      xStatus.textContent = 'แปลงกลับเป็นข้อความแล้ว';
+      xStatus.textContent = 'converted back to text';
     } catch (e) {
       xStatus.className = 'tool-status err';
-      xStatus.textContent = 'ผิดพลาด: ' + e.message;
+      xStatus.textContent = 'error: ' + e.message;
     }
   });
   runXor();

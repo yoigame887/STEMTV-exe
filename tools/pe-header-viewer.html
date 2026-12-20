@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PE Header Viewer | อ่าน header ของ .exe .dll</title>
-<meta name="description" content="เลือกไฟล์ .exe หรือ .dll ในเครื่อง แล้วอ่าน DOS header, NT header, machine, entry point, ขนาด image และตาราง section ไฟล์ไม่ถูกอัปโหลด">
+<title>PE Header Viewer for .exe and .dll files | STEMTV.exe</title>
+<meta name="description" content="Pick a .exe or .dll from your machine and read its DOS header, NT header, machine, entry point, image size and section table. The file is not uploaded.">
 <meta name="author" content="STEMTV CH">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/tools/pe-header-viewer.html">
@@ -14,13 +14,13 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STEMTV.exe">
-<meta property="og:title" content="PE Header Viewer | อ่าน header ของ .exe .dll">
-<meta property="og:description" content="เลือกไฟล์ .exe หรือ .dll ในเครื่อง แล้วอ่าน DOS header, NT header, machine, entry point, ขนาด image และตาราง section ไฟล์ไม่ถูกอัปโหลด">
+<meta property="og:title" content="PE Header Viewer for .exe and .dll files">
+<meta property="og:description" content="Pick a .exe or .dll from your machine and read its DOS header, NT header, machine, entry point, image size and section table. The file is not uploaded.">
 <meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/tools/pe-header-viewer.html">
 <meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PE Header Viewer | อ่าน header ของ .exe .dll">
-<meta name="twitter:description" content="เลือกไฟล์ .exe หรือ .dll ในเครื่อง แล้วอ่าน DOS header, NT header, machine, entry point, ขนาด image และตาราง section ไฟล์ไม่ถูกอัปโหลด">
+<meta name="twitter:title" content="PE Header Viewer for .exe and .dll files">
+<meta name="twitter:description" content="Pick a .exe or .dll from your machine and read its DOS header, NT header, machine, entry point, image size and section table. The file is not uploaded.">
 
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
@@ -28,12 +28,12 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "PE Header Viewer",
-  "description": "อ่าน DOS header, NT header, entry point, image size และตาราง section ของไฟล์ PE ในเครื่อง",
+  "description": "Read the DOS header, NT header, entry point, image size and section table of a PE file on your machine.",
   "url": "https://yoigame887.github.io/STEMTV-exe/tools/pe-header-viewer.html",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
-  "browserRequirements": "ต้องใช้ JavaScript และ File API",
-  "inLanguage": "th",
+  "browserRequirements": "Requires JavaScript and the File API",
+  "inLanguage": "en",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "THB" },
   "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
@@ -48,10 +48,11 @@
 
 <header class="site-header">
   <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
-  <nav aria-label="เมนูหลัก">
-    <a href="../index.html#about">about</a>
+  <nav aria-label="Main menu">
+    <a href="../about.html">about</a>
     <a href="../index.html#projects">projects</a>
-    <a href="index.html">tools</a>
+    <a href="../tools/index.html">tools</a>
+    <a href="../guides/index.html">guides</a>
     <a href="../index.html#links">links</a>
   </nav>
 </header>
@@ -61,21 +62,21 @@
 
   <p class="tag">// tools</p>
   <h1 class="project-title">PE Header Viewer</h1>
-  <p class="tagline">เลือกไฟล์ .exe หรือ .dll แล้วดู header แบบเร็ว ๆ ไม่ต้องเปิดโปรแกรมอื่น</p>
+  <p class="tagline">Pick a .exe or .dll and read the header in seconds, without opening another program.</p>
   <p class="tagline muted">Read the DOS and NT headers of a PE file without leaving the browser.</p>
 
-  <p class="tool-note">ไฟล์ถูกอ่านในหน่วยความจำของเบราว์เซอร์ด้วย FileReader เท่านั้น ไม่มีการอัปโหลดขึ้นเซิร์ฟเวอร์ ลองได้กับไฟล์ของ Windows เช่น C:\Windows\System32\notepad.exe</p>
+  <p class="tool-note">The file is read in browser memory with FileReader only, with no upload to any server. A Windows file such as C:\Windows\System32\notepad.exe works well as a test.</p>
 
   <div class="window tool">
     <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">pe-header-viewer</span></div>
     <div class="window-body">
 
       <div class="field">
-        <label for="pe-file">ไฟล์ .exe / .dll / .sys</label>
-        <input id="pe-file" type="file" aria-label="เลือกไฟล์ PE จากเครื่อง" accept=".exe,.dll,.sys,.ocx,.scr,application/octet-stream">
+        <label for="pe-file">.exe / .dll / .sys file</label>
+        <input id="pe-file" type="file" aria-label="choose a PE file from your machine" accept=".exe,.dll,.sys,.ocx,.scr,application/octet-stream">
       </div>
 
-      <p class="tool-status" id="pe-status" role="status" aria-live="polite">ยังไม่ได้เลือกไฟล์</p>
+      <p class="tool-status" id="pe-status" role="status" aria-live="polite">No file chosen yet</p>
 
       <div id="pe-result" hidden>
         <ul class="kv" id="pe-summary"></ul>
@@ -102,31 +103,37 @@
   <div class="window" style="margin-top:18px">
     <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">pe-notes.txt</span></div>
     <div class="window-body">
-      <p>ค่าที่อ่านได้คือค่าดิบใน header ไม่ได้โหลดหรือรันไฟล์ ค่า RVA ยังไม่ได้แปลงเป็นตำแหน่งในไฟล์</p>
+      <p>The values shown are raw header fields. The file is not loaded or run, and RVAs are not yet converted to file positions.</p>
       <p class="muted">Values are read straight from the header. Nothing is loaded, mapped or executed.</p>
       <ul class="facts">
-        <li><span class="k">รองรับ</span><span class="v">PE32 และ PE32+ · x86, x64, ARM64</span></li>
-        <li><span class="k">ความเป็นส่วนตัว</span><span class="v">ไฟล์อยู่ในแท็บนี้เท่านั้น · file stays in this tab</span></li>
+        <li><span class="k">Supports</span><span class="v">PE32 and PE32+ · x86, x64, ARM64</span></li>
+        <li><span class="k">Privacy</span><span class="v">The file stays in this tab.</span></li>
       </ul>
     </div>
   </div>
 
-  <p class="back"><a class="btn" href="index.html">← กลับไปหน้า tools</a></p>
+  <p class="back"><a class="btn" href="index.html">← Back to tools</a></p>
 </main>
 
 <footer class="site-footer">
   <span>STEMTV.exe</span>
-  <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+  <span class="muted"><a href="../privacy.html">Privacy</a> · © <span id="year">2026</span> STEMTV CH</span>
   <nav class="footer-nav" aria-label="site links">
+    <a href="../about.html">about</a>
+    <a href="../index.html#projects">projects</a>
     <a href="../tools/index.html">tools</a>
-    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../guides/index.html">guides</a>
+    <a href="../stemtv-exe.html">STEMTV.EXE</a>
+    <a href="../updates.html">updates</a>
+    <a href="../faq.html">FAQ</a>
     <a href="../guides/find-aob-pattern.html">AOB pattern</a>
     <a href="../guides/cheat-engine-aob-scan.html">AOB scan</a>
     <a href="../guides/pe-file-basics.html">PE basics</a>
     <a href="../guides/check-if-exe-packed.html">packed exe</a>
     <a href="../guides/ai-reverse-engineering-tools.html">AI RE tools</a>
     <a href="../guides/ghidra-mcp-setup.html">GhidraMCP setup</a>
-    <a href="../projects/stemtv-exe.html">STEMTV.exe project</a>
+    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../projects/stemtv-exe.html">stemtv-site</a>
     <a href="../projects/recovered-source.html">recovered_source</a>
     <a href="../projects/isle-menu.html">isle-menu</a>
     <a href="../projects/crackme-practice.html">crackme practice</a>
@@ -195,12 +202,12 @@ function hex(n, pad) {
 
 function parsePE(d) {
   var size = d.length;
-  if (size < 0x40) throw new Error('ไฟล์เล็กเกินไปสำหรับ PE');
-  if (u8(d, 0) !== 0x4d || u8(d, 1) !== 0x5a) throw new Error('ไม่พบ MZ header ไฟล์นี้ไม่ใช่ PE');
+  if (size < 0x40) throw new Error('file is too small to be a PE');
+  if (u8(d, 0) !== 0x4d || u8(d, 1) !== 0x5a) throw new Error('no MZ header: this file is not a PE');
   var lfanew = u32(d, 0x3c);
-  if (lfanew + 24 > size) throw new Error('e_lfanew ชี้เกินขนาดไฟล์');
+  if (lfanew + 24 > size) throw new Error('e_lfanew points past the end of the file');
   if (!(u8(d, lfanew) === 0x50 && u8(d, lfanew + 1) === 0x45 && u8(d, lfanew + 2) === 0 && u8(d, lfanew + 3) === 0)) {
-    throw new Error('ไม่พบลายเซ็น PE ที่ e_lfanew');
+    throw new Error('no PE signature at e_lfanew');
   }
 
   var machine = u16(d, lfanew + 4);
@@ -209,10 +216,10 @@ function parsePE(d) {
   var optSize = u16(d, lfanew + 20);
   var characteristics = u16(d, lfanew + 22);
   var opt = lfanew + 24;
-  if (opt + 2 > size) throw new Error('optional header สั้นเกินไป');
+  if (opt + 2 > size) throw new Error('optional header is too short');
   var magic = u16(d, opt);
   var pe32plus = magic === 0x20b;
-  if (magic !== 0x10b && magic !== 0x20b) throw new Error('magic ของ optional header ไม่รู้จัก: ' + hex(magic, 4));
+  if (magic !== 0x10b && magic !== 0x20b) throw new Error('unknown optional header magic: ' + hex(magic, 4));
 
   var entry = u32(d, opt + 16);
   var imageBase = pe32plus ? u64(d, opt + 24) : u32(d, opt + 28);
@@ -261,20 +268,20 @@ function describePE(p, fileName) {
   var rows = [];
   function add(k, v) { rows.push([k, v]); }
   var dll = (p.characteristics & 0x2000) !== 0;
-  add('ไฟล์', fileName);
-  add('ขนาดไฟล์', p.fileSize.toLocaleString('en-US') + ' bytes');
-  add('DOS (MZ) header', 'พบ, e_lfanew = ' + hex(p.lfanew, 4));
+  add('file', fileName);
+  add('file size', p.fileSize.toLocaleString('en-US') + ' bytes');
+  add('DOS (MZ) header', 'found, e_lfanew = ' + hex(p.lfanew, 4));
   add('NT signature', 'PE\\0\\0');
-  add('รูปแบบ', p.pe32plus ? 'PE32+ (64-bit)' : 'PE32 (32-bit)');
-  add('machine', hex(p.machine, 4) + ' · ' + (PE_MACHINE[p.machine] || 'ไม่รู้จัก'));
+  add('format', p.pe32plus ? 'PE32+ (64-bit)' : 'PE32 (32-bit)');
+  add('machine', hex(p.machine, 4) + ' · ' + (PE_MACHINE[p.machine] || 'unknown'));
   add('types', dll ? 'DLL' : 'EXE');
   add('number of sections', String(p.nsec));
   add('entry point (RVA)', hex(p.entry));
   add('image base', '0x' + p.imageBase.toString(16).toUpperCase());
   add('size of image', hex(p.sizeOfImage) + ' (' + p.sizeOfImage.toLocaleString('en-US') + ' bytes)');
   add('size of headers', hex(p.sizeOfHeaders));
-  add('checksum', p.checksum ? hex(p.checksum) : 'ไม่ได้ตั้ง');
-  add('subsystem', p.subsystem + ' · ' + (PE_SUBSYSTEM[p.subsystem] || 'ไม่รู้จัก'));
+  add('checksum', p.checksum ? hex(p.checksum) : 'not set');
+  add('subsystem', p.subsystem + ' · ' + (PE_SUBSYSTEM[p.subsystem] || 'unknown'));
   add('characteristics', hex(p.characteristics, 4) + ((p.characteristics & 0x0002) ? ' · executable' : ' · not executable'));
   add('time date stamp', p.timestamp ? new Date(p.timestamp * 1000).toISOString().replace('.000Z', 'Z') : '0');
   return rows;
@@ -291,11 +298,11 @@ function bootPe() {
     var file = input.files && input.files[0];
     if (!file) return;
     status.className = 'tool-status';
-    status.textContent = 'กำลังอ่าน ' + file.name + ' ...';
+    status.textContent = 'reading ' + file.name + ' ...';
     var reader = new FileReader();
     reader.onerror = function () {
       status.className = 'tool-status err';
-      status.textContent = 'อ่านไฟล์ไม่สำเร็จ';
+      status.textContent = 'could not read the file';
       result.hidden = true;
     };
     reader.onload = function () {
@@ -315,7 +322,7 @@ function bootPe() {
         pe.sections.forEach(function (s) {
           var tr = document.createElement('tr');
           [
-            { t: s.name || '(ไม่มีชื่อ)', cls: 'nm' },
+            { t: s.name || '(no name)', cls: 'nm' },
             { t: hex(s.vsize), cls: '' },
             { t: hex(s.vaddr), cls: '' },
             { t: hex(s.rawsize), cls: '' },
@@ -331,11 +338,11 @@ function bootPe() {
         });
         result.hidden = false;
         status.className = 'tool-status';
-        status.textContent = 'อ่าน header สำเร็จ: ' + pe.sections.length + ' section';
+        status.textContent = 'header read: ' + pe.sections.length + ' sections';
       } catch (e) {
         result.hidden = true;
         status.className = 'tool-status err';
-        status.textContent = 'อ่านไม่ได้: ' + e.message;
+        status.textContent = 'cannot read: ' + e.message;
       }
     };
     reader.readAsArrayBuffer(file);

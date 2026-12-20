@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PE RVA Converter | แปลง RVA เป็น file offset</title>
-<meta name="description" content="เลือกไฟล์ .exe หรือ .dll แล้วแปลง RVA เป็น file offset และกลับกันจาก section header จริง แสดง image base และตาราง section ทำงานในเบราว์เซอร์">
+<title>PE RVA to file offset converter | STEMTV.exe</title>
+<meta name="description" content="Pick a .exe or .dll and convert an RVA to a file offset and back, using the real section headers, with image base and the section table.">
 <meta name="author" content="STEMTV CH">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/tools/pe-rva-converter.html">
@@ -14,13 +14,13 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STEMTV.exe">
-<meta property="og:title" content="PE RVA Converter | แปลง RVA เป็น file offset">
-<meta property="og:description" content="เลือกไฟล์ .exe หรือ .dll แล้วแปลง RVA เป็น file offset และกลับกันจาก section header จริง แสดง image base และตาราง section ทำงานในเบราว์เซอร์">
+<meta property="og:title" content="PE RVA to file offset converter">
+<meta property="og:description" content="Pick a .exe or .dll and convert an RVA to a file offset and back, using the real section headers, with image base and the section table.">
 <meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/tools/pe-rva-converter.html">
 <meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PE RVA Converter | แปลง RVA เป็น file offset">
-<meta name="twitter:description" content="เลือกไฟล์ .exe หรือ .dll แล้วแปลง RVA เป็น file offset และกลับกันจาก section header จริง แสดง image base และตาราง section ทำงานในเบราว์เซอร์">
+<meta name="twitter:title" content="PE RVA to file offset converter">
+<meta name="twitter:description" content="Pick a .exe or .dll and convert an RVA to a file offset and back, using the real section headers, with image base and the section table.">
 
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
@@ -28,12 +28,12 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "PE RVA Converter",
-  "description": "แปลง RVA เป็น file offset และแปลง file offset กลับเป็น RVA ของไฟล์ PE จาก section header ในเครื่อง",
+  "description": "Convert an RVA to a file offset and back for a PE file, using the section headers, on your own machine.",
   "url": "https://yoigame887.github.io/STEMTV-exe/tools/pe-rva-converter.html",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
-  "browserRequirements": "ต้องใช้ JavaScript และ File API",
-  "inLanguage": "th",
+  "browserRequirements": "Requires JavaScript and the File API",
+  "inLanguage": "en",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "THB" },
   "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
@@ -48,10 +48,11 @@
 
 <header class="site-header">
   <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
-  <nav aria-label="เมนูหลัก">
-    <a href="../index.html#about">about</a>
+  <nav aria-label="Main menu">
+    <a href="../about.html">about</a>
     <a href="../index.html#projects">projects</a>
-    <a href="index.html">tools</a>
+    <a href="../tools/index.html">tools</a>
+    <a href="../guides/index.html">guides</a>
     <a href="../index.html#links">links</a>
   </nav>
 </header>
@@ -61,27 +62,27 @@
 
   <p class="tag">// tools</p>
   <h1 class="project-title">PE RVA Converter</h1>
-  <p class="tagline">ที่อยู่ใน debugger เป็น RVA แต่ใน hex editor เป็น file offset — แปลงไปกลับได้จาก section header ของไฟล์จริง</p>
+  <p class="tagline">A debugger shows an RVA, a hex editor shows a file offset. Convert both ways using the real section headers.</p>
   <p class="tagline muted">Convert between RVA and file offset using the section table of a PE file.</p>
 
-  <p class="tool-note">เลือกไฟล์ .exe หรือ .dll ในเครื่องก่อน หน้าเว็บจะอ่าน DOS/NT header และ section header เอง แล้วคำนวณให้ ไฟล์ไม่ถูกอัปโหลด ทุกอย่างอยู่ในแท็บนี้</p>
+  <p class="tool-note">Pick a .exe or .dll from your machine. The page reads the DOS and NT headers and the section table itself, then does the maths. Nothing is uploaded; everything stays in this tab.</p>
 
   <div class="window tool">
     <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">pe-rva-converter</span></div>
     <div class="window-body">
 
       <div class="field">
-        <label for="rva-file">ไฟล์ .exe / .dll / .sys</label>
-        <input id="rva-file" type="file" aria-label="เลือกไฟล์ PE จากเครื่อง" accept=".exe,.dll,.sys,.ocx,.scr,application/octet-stream">
+        <label for="rva-file">.exe / .dll / .sys file</label>
+        <input id="rva-file" type="file" aria-label="choose a PE file from your machine" accept=".exe,.dll,.sys,.ocx,.scr,application/octet-stream">
       </div>
 
-      <p class="tool-status" id="rva-status" role="status" aria-live="polite">ยังไม่ได้เลือกไฟล์</p>
+      <p class="tool-status" id="rva-status" role="status" aria-live="polite">No file chosen yet</p>
 
       <div id="rva-info" hidden>
         <ul class="kv" id="rva-summary"></ul>
 
         <h2 style="margin:22px 0 4px">sections</h2>
-        <p class="tool-note" style="margin:0 0 6px">กดที่แถวเพื่อใส่ RVA เริ่มต้นของ section ลงช่องแปลง</p>
+        <p class="tool-note" style="margin:0 0 6px">Click a row to put that section start RVA in the converter</p>
         <div class="table-wrap">
           <table class="sections" id="rva-sections">
             <thead>
@@ -99,23 +100,23 @@
 
         <div class="row" style="margin-top:20px">
           <div class="field">
-            <label for="rva-in">RVA (hex หรือ decimal)</label>
-            <input id="rva-in" type="text" value="0x1000" spellcheck="false" aria-label="ค่า RVA ที่ต้องการแปลง">
+            <label for="rva-in">RVA (hex or decimal)</label>
+            <input id="rva-in" type="text" value="0x1000" spellcheck="false" aria-label="RVA to convert">
           </div>
           <div class="field">
-            <label for="off-in">file offset (hex หรือ decimal)</label>
-            <input id="off-in" type="text" value="0x400" spellcheck="false" aria-label="ค่า file offset ที่ต้องการแปลง">
+            <label for="off-in">file offset (hex or decimal)</label>
+            <input id="off-in" type="text" value="0x400" spellcheck="false" aria-label="file offset to convert">
           </div>
         </div>
 
         <div class="actions">
           <button class="btn primary" type="button" id="rva-go">RVA → file offset</button>
           <button class="btn" type="button" id="off-go">file offset → RVA</button>
-          <button class="btn" type="button" id="rva-copy">คัดลอกผลลัพธ์</button>
+          <button class="btn" type="button" id="rva-copy">Copy result</button>
         </div>
 
         <p class="tool-status" id="conv-status" role="status" aria-live="polite"></p>
-        <pre class="out-text" id="conv-out" aria-label="ผลลัพธ์การแปลง"></pre>
+        <pre class="out-text" id="conv-out" aria-label="conversion result"></pre>
       </div>
     </div>
   </div>
@@ -123,33 +124,39 @@
   <div class="window" style="margin-top:18px">
     <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">how-it-works.txt</span></div>
     <div class="window-body">
-      <p>RVA คือระยะจาก image base ตอนไฟล์ถูกโหลดเข้า memory ส่วน file offset คือตำแหน่งจริงในไฟล์บนดิสก์ ค่าไม่เท่ากันเพราะแต่ละ section ถูกจัดวางคนละแบบ (SectionAlignment กับ FileAlignment) สูตรคือ <code>offset = raw offset + (RVA − virtual addr)</code></p>
+      <p>An RVA is a distance from the image base once the file is loaded into memory. A file offset is the real position on disk. The two differ because sections are laid out with different alignment (SectionAlignment in memory, FileAlignment in the file). The formulas are: <code>offset = raw offset + (RVA − virtual addr)</code></p>
       <p class="muted">Values come from the section table. Nothing is loaded, mapped or executed.</p>
       <ul class="facts">
-        <li><span class="k">รองรับ</span><span class="v">PE32 และ PE32+ · x86, x64, ARM64</span></li>
-        <li><span class="k">คำนวณ VA</span><span class="v">แสดง absolute address = image base + RVA ด้วย</span></li>
-        <li><span class="k">ความเป็นส่วนตัว</span><span class="v">ไฟล์อยู่ในแท็บนี้เท่านั้น · file stays in this tab</span></li>
+        <li><span class="k">Supports</span><span class="v">PE32 and PE32+ · x86, x64, ARM64</span></li>
+        <li><span class="k">VA output</span><span class="v">Shows the absolute address, image base + RVA</span></li>
+        <li><span class="k">Privacy</span><span class="v">The file stays in this tab.</span></li>
       </ul>
-      <p class="muted" style="margin-top:12px">อ่านเพิ่ม: <a href="../guides/pe-file-basics.html">โครงสร้างไฟล์ PE คืออะไร</a> · เครื่องมือที่เกี่ยวข้อง: <a href="pe-header-viewer.html">pe header viewer</a></p>
+      <p class="muted" style="margin-top:12px">Read more: <a href="../guides/pe-file-basics.html">What is a PE file</a> · Related tools: <a href="pe-header-viewer.html">pe header viewer</a></p>
     </div>
   </div>
 
-  <p class="back"><a class="btn" href="index.html">← กลับไปหน้า tools</a></p>
+  <p class="back"><a class="btn" href="index.html">← Back to tools</a></p>
 </main>
 
 <footer class="site-footer">
   <span>STEMTV.exe</span>
-  <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+  <span class="muted"><a href="../privacy.html">Privacy</a> · © <span id="year">2026</span> STEMTV CH</span>
   <nav class="footer-nav" aria-label="site links">
+    <a href="../about.html">about</a>
+    <a href="../index.html#projects">projects</a>
     <a href="../tools/index.html">tools</a>
-    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../guides/index.html">guides</a>
+    <a href="../stemtv-exe.html">STEMTV.EXE</a>
+    <a href="../updates.html">updates</a>
+    <a href="../faq.html">FAQ</a>
     <a href="../guides/find-aob-pattern.html">AOB pattern</a>
     <a href="../guides/cheat-engine-aob-scan.html">AOB scan</a>
     <a href="../guides/pe-file-basics.html">PE basics</a>
     <a href="../guides/check-if-exe-packed.html">packed exe</a>
     <a href="../guides/ai-reverse-engineering-tools.html">AI RE tools</a>
     <a href="../guides/ghidra-mcp-setup.html">GhidraMCP setup</a>
-    <a href="../projects/stemtv-exe.html">STEMTV.exe project</a>
+    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../projects/stemtv-exe.html">stemtv-site</a>
     <a href="../projects/recovered-source.html">recovered_source</a>
     <a href="../projects/isle-menu.html">isle-menu</a>
     <a href="../projects/crackme-practice.html">crackme practice</a>
@@ -184,21 +191,21 @@ function bigHex(n) { return '0x' + n.toString(16).toUpperCase(); }
 
 function parsePE(d) {
   var size = d.length;
-  if (size < 0x40) throw new Error('ไฟล์เล็กเกินไปสำหรับ PE');
-  if (u8(d, 0) !== 0x4d || u8(d, 1) !== 0x5a) throw new Error('ไม่พบ MZ header ไฟล์นี้ไม่ใช่ PE');
+  if (size < 0x40) throw new Error('file is too small to be a PE');
+  if (u8(d, 0) !== 0x4d || u8(d, 1) !== 0x5a) throw new Error('no MZ header: this file is not a PE');
   var lfanew = u32(d, 0x3c);
-  if (lfanew + 24 > size) throw new Error('e_lfanew ชี้เกินขนาดไฟล์');
+  if (lfanew + 24 > size) throw new Error('e_lfanew points past the end of the file');
   if (!(u8(d, lfanew) === 0x50 && u8(d, lfanew + 1) === 0x45 && u8(d, lfanew + 2) === 0 && u8(d, lfanew + 3) === 0)) {
-    throw new Error('ไม่พบลายเซ็น PE ที่ e_lfanew');
+    throw new Error('no PE signature at e_lfanew');
   }
 
   var nsec = u16(d, lfanew + 6);
   var optSize = u16(d, lfanew + 20);
   var opt = lfanew + 24;
-  if (opt + 2 > size) throw new Error('optional header สั้นเกินไป');
+  if (opt + 2 > size) throw new Error('optional header is too short');
   var magic = u16(d, opt);
   var pe32plus = magic === 0x20b;
-  if (magic !== 0x10b && magic !== 0x20b) throw new Error('magic ของ optional header ไม่รู้จัก: ' + hex(magic, 4));
+  if (magic !== 0x10b && magic !== 0x20b) throw new Error('unknown optional header magic: ' + hex(magic, 4));
 
   var entry = u32(d, opt + 16);
   var imageBase = pe32plus ? u64(d, opt + 24) : u32(d, opt + 28);
@@ -213,7 +220,7 @@ function parsePE(d) {
     var o = table + i * 40;
     if (o + 40 > size) break;
     sections.push({
-      name: readName(d, o, 8) || '(ไม่มีชื่อ)',
+      name: readName(d, o, 8) || '(no name)',
       vsize: u32(d, o + 8),
       vaddr: u32(d, o + 12),
       rawsize: u32(d, o + 16),
@@ -249,35 +256,35 @@ function parseNum(text) {
 }
 
 function rvaToOffset(pe, rva) {
-  if (rva < 0) return { error: 'RVA ติดลบไม่ได้' };
-  if (rva < pe.sizeOfHeaders) return { off: rva, sec: '(headers)', note: 'อยู่ในส่วน header ของไฟล์' };
+  if (rva < 0) return { error: 'RVA cannot be negative' };
+  if (rva < pe.sizeOfHeaders) return { off: rva, sec: '(headers)', note: 'inside the file headers' };
   for (var i = 0; i < pe.sections.length; i++) {
     var s = pe.sections[i];
     var span = Math.max(s.vsize, s.rawsize);
     if (rva >= s.vaddr && rva < s.vaddr + span) {
       var delta = rva - s.vaddr;
       if (delta >= s.rawsize) {
-        return { error: 'RVA นี้อยู่ในช่วง virtual ของ ' + s.name + ' แต่ไม่มีข้อมูลจริงในไฟล์ (ขนาด raw ' + hex(s.rawsize) + ')' };
+        return { error: 'this RVA is inside the virtual range of ' + s.name + ' but has no file data (raw size ' + hex(s.rawsize) + ')' };
       }
       var off = s.rawptr + delta;
-      if (off >= pe.fileSize) return { error: 'ตำแหน่งที่คำนวณได้เกินขนาดไฟล์' };
+      if (off >= pe.fileSize) return { error: 'the computed position is past the end of the file' };
       return { off: off, sec: s.name };
     }
   }
-  return { error: 'RVA นี้อยู่นอก section ทั้งหมด (อาจเกิน size of image ' + hex(pe.sizeOfImage) + ')' };
+  return { error: 'this RVA is outside every section (image size ' + hex(pe.sizeOfImage) + ')' };
 }
 
 function offsetToRva(pe, off) {
-  if (off < 0) return { error: 'file offset ติดลบไม่ได้' };
-  if (off >= pe.fileSize) return { error: 'file offset เกินขนาดไฟล์ (' + pe.fileSize.toLocaleString('en-US') + ' ไบต์)' };
-  if (off < pe.sizeOfHeaders) return { rva: off, sec: '(headers)', note: 'อยู่ในส่วน header ของไฟล์' };
+  if (off < 0) return { error: 'file offset cannot be negative' };
+  if (off >= pe.fileSize) return { error: 'file offset is past the end of the file (' + pe.fileSize.toLocaleString('en-US') + ' bytes)' };
+  if (off < pe.sizeOfHeaders) return { rva: off, sec: '(headers)', note: 'inside the file headers' };
   for (var i = 0; i < pe.sections.length; i++) {
     var s = pe.sections[i];
     if (off >= s.rawptr && off < s.rawptr + s.rawsize) {
       return { rva: s.vaddr + (off - s.rawptr), sec: s.name };
     }
   }
-  return { error: 'ตำแหน่งนี้อยู่ในช่องว่างระหว่าง section (ไม่ได้อยู่ในข้อมูลของ section ใด)' };
+  return { error: 'this position falls in a gap between sections' };
 }
 
 function bootRva() {
@@ -300,8 +307,8 @@ function bootRva() {
   }
 
   function copyText(text, statusEl, okMsg) {
-    function done() { statusEl.textContent = okMsg || 'คัดลอกแล้ว'; statusEl.className = 'tool-status'; }
-    function failCopy() { statusEl.textContent = 'คัดลอกไม่ได้ ให้เลือกข้อความแล้วกด Ctrl+C'; statusEl.className = 'tool-status err'; }
+    function done() { statusEl.textContent = okMsg || 'copied'; statusEl.className = 'tool-status'; }
+    function failCopy() { statusEl.textContent = 'copy failed, select the text and press Ctrl+C'; statusEl.className = 'tool-status err'; }
     function fallback() {
       var ta = document.createElement('textarea');
       ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
@@ -317,22 +324,22 @@ function bootRva() {
     var file = fileInput.files && fileInput.files[0];
     if (!file) return;
     status.className = 'tool-status';
-    status.textContent = 'กำลังอ่าน ' + file.name + ' ...';
+    status.textContent = 'reading ' + file.name + ' ...';
     var reader = new FileReader();
-    reader.onerror = function () { fail('อ่านไฟล์ไม่สำเร็จ'); };
+    reader.onerror = function () { fail('could not read the file'); };
     reader.onload = function () {
       try {
         pe = parsePE(new Uint8Array(reader.result));
         var rows = [
-          ['ไฟล์', file.name],
-          ['ขนาดไฟล์', pe.fileSize.toLocaleString('en-US') + ' bytes'],
-          ['รูปแบบ', pe.pe32plus ? 'PE32+ (64-bit)' : 'PE32 (32-bit)'],
+          ['file', file.name],
+          ['file size', pe.fileSize.toLocaleString('en-US') + ' bytes'],
+          ['format', pe.pe32plus ? 'PE32+ (64-bit)' : 'PE32 (32-bit)'],
           ['image base', bigHex(pe.imageBase)],
           ['entry point (RVA)', hex(pe.entry) + '  ·  VA ' + bigHex(pe.imageBase + pe.entry)],
           ['size of image', hex(pe.sizeOfImage)],
           ['size of headers', hex(pe.sizeOfHeaders)],
           ['alignment', 'section ' + hex(pe.sectionAlign) + ' · file ' + hex(pe.fileAlign)],
-          ['จำนวน section', String(pe.sections.length)]
+          ['sections', String(pe.sections.length)]
         ];
         summary.textContent = '';
         rows.forEach(function (r) {
@@ -346,7 +353,7 @@ function bootRva() {
         pe.sections.forEach(function (s) {
           var tr = document.createElement('tr');
           tr.style.cursor = 'pointer';
-          tr.title = 'ใส่ RVA ' + hex(s.vaddr);
+          tr.title = 'use RVA ' + hex(s.vaddr);
           tr.addEventListener('click', function () {
             rvaIn.value = hex(s.vaddr);
             document.getElementById('rva-go').click();
@@ -367,28 +374,28 @@ function bootRva() {
         });
         info.hidden = false;
         status.className = 'tool-status';
-        status.textContent = 'อ่าน header สำเร็จ: ' + pe.sections.length + ' section';
+        status.textContent = 'header read: ' + pe.sections.length + ' sections';
       } catch (e) {
-        fail('อ่านไม่ได้: ' + e.message);
+        fail('cannot read: ' + e.message);
       }
     };
     reader.readAsArrayBuffer(file);
   });
 
   function requirePE() {
-    if (!pe) { convStatus.className = 'tool-status err'; convStatus.textContent = 'เลือกไฟล์ PE ก่อน'; return false; }
+    if (!pe) { convStatus.className = 'tool-status err'; convStatus.textContent = 'choose a PE file first'; return false; }
     return true;
   }
 
   document.getElementById('rva-go').addEventListener('click', function () {
     if (!requirePE()) return;
     var rva = parseNum(rvaIn.value);
-    if (!isFinite(rva)) { convStatus.className = 'tool-status err'; convStatus.textContent = 'อ่านค่า RVA ไม่ได้ (ลอง 0x1000 หรือ 4096)'; return; }
+    if (!isFinite(rva)) { convStatus.className = 'tool-status err'; convStatus.textContent = 'cannot read the RVA (try 0x1000 or 4096)'; return; }
     var r = rvaToOffset(pe, rva);
     if (r.error) {
       convStatus.className = 'tool-status err';
       convStatus.textContent = r.error;
-      out.textContent = 'RVA ' + hex(rva) + ' → ไม่พบตำแหน่งในไฟล์';
+      out.textContent = 'RVA ' + hex(rva) + ' → no position in the file';
       return;
     }
     var va = pe.imageBase + rva;
@@ -397,18 +404,18 @@ function bootRva() {
       'VA: ' + ('0x' + va.toString(16).toUpperCase()) + '  (image base + RVA)' +
       (r.note ? '\n' + r.note : '');
     convStatus.className = 'tool-status';
-    convStatus.textContent = 'แปลงแล้ว: ' + r.sec;
+    convStatus.textContent = 'converted: ' + r.sec;
   });
 
   document.getElementById('off-go').addEventListener('click', function () {
     if (!requirePE()) return;
     var off = parseNum(offIn.value);
-    if (!isFinite(off)) { convStatus.className = 'tool-status err'; convStatus.textContent = 'อ่านค่า file offset ไม่ได้ (ลอง 0x400 หรือ 1024)'; return; }
+    if (!isFinite(off)) { convStatus.className = 'tool-status err'; convStatus.textContent = 'cannot read the file offset (try 0x400 or 1024)'; return; }
     var r = offsetToRva(pe, off);
     if (r.error) {
       convStatus.className = 'tool-status err';
       convStatus.textContent = r.error;
-      out.textContent = 'file offset ' + hex(off) + ' → ไม่พบ RVA';
+      out.textContent = 'file offset ' + hex(off) + ' → no RVA';
       return;
     }
     out.textContent = 'file offset ' + hex(off) + '  →  RVA ' + hex(r.rva) + '\n' +
@@ -416,12 +423,12 @@ function bootRva() {
       'VA: ' + ('0x' + (pe.imageBase + r.rva).toString(16).toUpperCase()) + '  (image base + RVA)' +
       (r.note ? '\n' + r.note : '');
     convStatus.className = 'tool-status';
-    convStatus.textContent = 'แปลงแล้ว: ' + r.sec;
+    convStatus.textContent = 'converted: ' + r.sec;
   });
 
   document.getElementById('rva-copy').addEventListener('click', function () {
-    if (!out.textContent) { convStatus.className = 'tool-status err'; convStatus.textContent = 'ยังไม่มีผลลัพธ์'; return; }
-    copyText(out.textContent, convStatus, 'คัดลอกผลลัพธ์แล้ว');
+    if (!out.textContent) { convStatus.className = 'tool-status err'; convStatus.textContent = 'no result yet'; return; }
+    copyText(out.textContent, convStatus, 'result copied');
   });
 
   rvaIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('rva-go').click(); });

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>โครงสร้างไฟล์ PE: DOS header, NT header, RVA</title>
-<meta name="description" content="อธิบายโครงสร้างไฟล์ PE: DOS header, e_lfanew, NT headers, optional header, section table และความต่างระหว่าง RVA กับ file offset พร้อมตัวอย่างคำนวณ">
+<title>What is a PE file: DOS header, NT headers, RVA | STEMTV.exe</title>
+<meta name="description" content="How a Windows PE file is built: DOS header, e_lfanew, NT headers, optional header, section table, and why an RVA is not a file offset, with a worked example.">
 <meta name="author" content="STEMTV CH">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/guides/pe-file-basics.html">
@@ -14,23 +14,23 @@
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="STEMTV.exe">
-<meta property="og:title" content="โครงสร้างไฟล์ PE: DOS header, NT header, RVA">
-<meta property="og:description" content="อธิบายโครงสร้างไฟล์ PE: DOS header, e_lfanew, NT headers, optional header, section table และความต่างระหว่าง RVA กับ file offset พร้อมตัวอย่างคำนวณ">
+<meta property="og:title" content="What is a PE file: DOS header, NT headers, RVA">
+<meta property="og:description" content="DOS header, e_lfanew, NT headers, section table, and why an RVA is not a file offset.">
 <meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/guides/pe-file-basics.html">
 <meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="โครงสร้างไฟล์ PE: DOS header, NT header, RVA">
-<meta name="twitter:description" content="อธิบายโครงสร้างไฟล์ PE: DOS header, e_lfanew, NT headers, optional header, section table และความต่างระหว่าง RVA กับ file offset พร้อมตัวอย่างคำนวณ">
+<meta name="twitter:title" content="What is a PE file: DOS header, NT headers, RVA">
+<meta name="twitter:description" content="DOS header, e_lfanew, NT headers, section table, and why an RVA is not a file offset.">
 
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "โครงสร้างไฟล์ PE คืออะไร: DOS header, NT headers, sections และ RVA",
-  "description": "อธิบายโครงสร้างไฟล์ PE ตั้งแต่ DOS header, e_lfanew, NT headers, optional header, section table ไปจนถึงความต่างระหว่าง RVA กับ file offset",
+  "headline": "What is a PE file: DOS header, NT headers, sections and RVA",
+  "description": "How a Windows PE file is built, from the DOS header and e_lfanew through the NT headers and section table, and the difference between an RVA and a file offset.",
   "url": "https://yoigame887.github.io/STEMTV-exe/guides/pe-file-basics.html",
-  "inLanguage": "th",
+  "inLanguage": "en",
   "datePublished": "2026-12-20",
   "dateModified": "2026-12-20",
   "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
@@ -54,12 +54,12 @@
       "@type": "ListItem",
       "position": 2,
       "name": "guides",
-      "item": "https://yoigame887.github.io/STEMTV-exe/"
+      "item": "https://yoigame887.github.io/STEMTV-exe/guides/"
     },
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "โครงสร้างไฟล์ PE",
+      "name": "What is a PE file",
       "item": "https://yoigame887.github.io/STEMTV-exe/guides/pe-file-basics.html"
     }
   ]
@@ -73,146 +73,153 @@
 
 <header class="site-header">
   <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
-  <nav aria-label="เมนูหลัก">
-    <a href="../index.html#about">about</a>
+  <nav aria-label="Main menu">
+    <a href="../about.html">about</a>
     <a href="../index.html#projects">projects</a>
     <a href="../tools/index.html">tools</a>
+    <a href="../guides/index.html">guides</a>
     <a href="../index.html#links">links</a>
   </nav>
 </header>
 
 <main id="top" class="project-page">
-  <p class="crumbs"><a href="../index.html">STEMTV.exe</a><span class="sep">/</span><a href="../index.html#guides">guides</a><span class="sep">/</span><span class="current">pe-file-basics</span></p>
+  <p class="crumbs"><a href="../index.html">STEMTV.exe</a><span class="sep">/</span><a href="index.html">guides</a><span class="sep">/</span><span class="current">pe-file-basics</span></p>
 
   <p class="tag">// guides</p>
-  <h1 class="project-title">โครงสร้างไฟล์ PE คืออะไร</h1>
-  <p class="tagline">ตั้งแต่ไบต์แรก MZ ไปจนถึงตาราง section และเหตุผลที่ RVA ไม่เท่ากับ file offset</p>
+  <h1 class="project-title">What is a PE file</h1>
+  <p class="tagline">From the first MZ byte to the section table, and why an RVA is not a file offset.</p>
 
-  <p class="article-meta">2026-12-20 · ประมาณ 10 นาที · โดย STEMTV CH</p>
+  <p class="article-meta">2026-12-20 · about 11 minutes · by STEMTV CH</p>
 
   <div class="article-body">
-    <p class="article-note">บทความนี้ใช้ความรู้จากไฟล์ .exe และ .dll ของ Windows เท่านั้น ไม่ได้สอนการแก้ไขหรือแพตช์ซอฟต์แวร์ของผู้อื่น</p>
+    <p class="article-note">This article uses knowledge of Windows .exe and .dll files only. It does not cover editing or patching anyone else's software.</p>
 
-    <h2>PE คืออะไร</h2>
-    <p>PE (Portable Executable) คือรูปแบบไฟล์ที่ Windows ใช้กับโปรแกรม .exe, ไลบรารี .dll, ไดรเวอร์ .sys และไฟล์ .obj ระหว่างคอมไพล์ รูปแบบนี้สืบทอดโครงสร้างมาจาก COFF ที่ใช้ในระบบ Unix รุ่นเก่า ผสมกับส่วนที่ Microsoft เพิ่มเข้ามา</p>
-    <p>ไฟล์ PE ไม่ได้เป็นแค่โค้ดเครื่องที่เรียงต่อกัน แต่เป็นเหมือนแผนที่ให้ตัวโหลด (loader) ของ Windows รู้ว่าต้องวางอะไรไว้ที่ตำแหน่งไหนในหน่วยความจำ ต้องแก้ address ตรงไหน และต้องโหลดไลบรารีอะไรเพิ่ม</p>
+    <h2>What PE means</h2>
+    <p>PE (Portable Executable) is the file format Windows uses for .exe programs, .dll libraries, .sys drivers and .obj files during compilation. The structure comes from COFF, which older Unix systems used, with parts added by Microsoft.</p>
+    <p>A PE file is not just machine code in a row. It is a map that tells the Windows loader what to place where in memory, which addresses to fix up, and which libraries to load.</p>
 
-    <h2>DOS header และ e_lfanew</h2>
-    <p>ไฟล์ PE เริ่มด้วยไบต์ <code>4D 5A</code> ซึ่งแปลว่า <code>MZ</code> ย่อจาก Mark Zbikowski วิศวกรของ MS-DOS ส่วนนี้คือ DOS header ขนาด 64 ไบต์ มีไว้เพื่อให้โปรแกรมรุ่นเก่าที่ไม่รู้จัก PE ยังอ่านไฟล์ได้และขึ้นข้อความ "This program cannot be run in DOS mode"</p>
-    <p>ช่องที่สำคัญที่สุดอยู่ใน header นี้คือ <code>e_lfanew</code> ที่ offset <code>0x3C</code> ขนาด 4 ไบต์ เป็นตำแหน่งที่บอกว่า NT header เริ่มที่ไหนในไฟล์ ค่านี้ไม่คงที่ เพราะช่องว่างระหว่าง DOS header กับ NT header มี DOS stub อยู่ และความยาว stub เปลี่ยนได้</p>
+    <h2>DOS header and e_lfanew</h2>
+    <p>A PE file starts with the bytes <code>4D 5A</code>, which read as <code>MZ</code>, after Mark Zbikowski, an MS-DOS engineer. That is the DOS header: 64 bytes that let old programs read the file and print "This program cannot be run in DOS mode".</p>
+    <p>The most important field in it is <code>e_lfanew</code> at offset <code>0x3C</code>, four bytes wide. It holds the file position where the NT header starts. The value is not fixed, because the space between the DOS header and the NT header holds a DOS stub, and that stub can change size.</p>
 
     <pre><code>0x00  4D 5A                ; "MZ"
-0x3C  xx xx xx xx          ; e_lfanew → ตำแหน่ง NT header</code></pre>
+0x3C  xx xx xx xx          ; e_lfanew → position of the NT header</code></pre>
 
     <h2>NT headers</h2>
-    <p>ที่ตำแหน่ง <code>e_lfanew</code> จะเจอ signature <code>50 45 00 00</code> หรือ "PE\0\0" ตามด้วยส่วนย่อยอีกสองส่วน</p>
+    <p>At the <code>e_lfanew</code> position sits the signature <code>50 45 00 00</code>, or "PE\0\0", followed by two parts.</p>
 
-    <h3>File header (20 ไบต์)</h3>
+    <h3>File header (20 bytes)</h3>
     <ul>
-      <li><strong>Machine</strong> — สถาปัตยกรรม เช่น <code>0x14C</code> คือ x86, <code>0x8664</code> คือ x64, <code>0xAA64</code> คือ ARM64</li>
-      <li><strong>NumberOfSections</strong> — จำนวน section ในตาราง section</li>
-      <li><strong>TimeDateStamp</strong> — เวลาคอมไพล์แบบ Unix time</li>
-      <li><strong>Characteristics</strong> — บอกว่าเป็นไฟล์รันได้ หรือเป็น DLL</li>
+      <li><strong>Machine</strong> — the architecture, e.g. <code>0x14C</code> is x86, <code>0x8664</code> is x64, <code>0xAA64</code> is ARM64</li>
+      <li><strong>NumberOfSections</strong> — how many entries the section table has</li>
+      <li><strong>TimeDateStamp</strong> — compile time as Unix time</li>
+      <li><strong>Characteristics</strong> — marks the file as executable or as a DLL</li>
     </ul>
 
     <h3>Optional header</h3>
-    <p>ชื่อว่า optional แต่ไฟล์ที่รันได้ต้องมีเสมอ จุดแรกที่ต้องดูคือ magic สองไบต์: <code>0x10B</code> คือ PE32 (32 บิต) และ <code>0x20B</code> คือ PE32+ (64 บิต) ค่าที่สำคัญถัดมา:</p>
+    <p>The name says optional, but every runnable file has it. The first field to check is the two-byte magic: <code>0x10B</code> is PE32 (32-bit) and <code>0x20B</code> is PE32+ (64-bit). The fields that matter:</p>
     <ul>
-      <li><strong>AddressOfEntryPoint</strong> — RVA ของจุดเริ่มต้นโค้ด</li>
-      <li><strong>ImageBase</strong> — address ที่ไฟล์อยากถูกโหลด (PE32 ใช้ 4 ไบต์, PE32+ ใช้ 8 ไบต์)</li>
-      <li><strong>SectionAlignment / FileAlignment</strong> — การจัดแนวในหน่วยความจำและในไฟล์</li>
-      <li><strong>SizeOfImage</strong> — ขนาดทั้งหมดเมื่อโหลดเข้า memory</li>
-      <li><strong>SizeOfHeaders</strong> — ขนาด header ทั้งหมดเมื่อปัดขึ้นตาม FileAlignment</li>
-      <li><strong>Subsystem</strong> — GUI, console, driver ฯลฯ</li>
-      <li><strong>NumberOfRvaAndSizes</strong> — จำนวน data directory ตามมา</li>
+      <li><strong>AddressOfEntryPoint</strong> — the RVA where the code starts</li>
+      <li><strong>ImageBase</strong> — the address the file would like to load at (4 bytes in PE32, 8 bytes in PE32+)</li>
+      <li><strong>SectionAlignment / FileAlignment</strong> — the alignment in memory and in the file</li>
+      <li><strong>SizeOfImage</strong> — the full size once loaded into memory</li>
+      <li><strong>SizeOfHeaders</strong> — the size of all headers, rounded up to FileAlignment</li>
+      <li><strong>Subsystem</strong> — GUI, console, driver and so on</li>
+      <li><strong>NumberOfRvaAndSizes</strong> — how many data directory entries follow</li>
     </ul>
-    <p>ถัดจากนั้นเป็น data directory 16 รายการ แต่ละรายการมี RVA กับขนาด ใช้ชี้ตาราง import, export, resource, relocation, exception และอื่น ๆ</p>
+    <p>Next come the 16 data directory entries. Each holds an RVA and a size, and points at the import, export, resource, relocation, exception tables and the rest.</p>
 
     <h2>Section table</h2>
-    <p>ต่อจาก optional header คือตาราง section แต่ละรายการยาว 40 ไบต์ มีชื่อ 8 ไบต์ และค่าตัวเลขที่ต้องจำ:</p>
+    <p>After the optional header comes the section table. Each entry is 40 bytes, starts with an 8-byte name, and holds these numbers:</p>
 
     <table>
       <thead>
-        <tr><th>ช่อง</th><th>ความหมาย</th></tr>
+        <tr><th>Field</th><th>Meaning</th></tr>
       </thead>
       <tbody>
-        <tr><td>VirtualSize</td><td>ขนาดจริงของข้อมูลในหน่วยความจำ (ก่อนปัดขึ้น)</td></tr>
-        <tr><td>VirtualAddress</td><td>RVA ที่ section นี้จะไปอยู่</td></tr>
-        <tr><td>SizeOfRawData</td><td>ขนาดข้อมูลในไฟล์ (ปัดขึ้นตาม FileAlignment)</td></tr>
-        <tr><td>PointerToRawData</td><td>ตำแหน่งข้อมูลในไฟล์</td></tr>
-        <tr><td>Characteristics</td><td>สิทธิ์อ่าน/เขียน/รัน และชนิดข้อมูล</td></tr>
+        <tr><td>VirtualSize</td><td>Real size of the data in memory, before rounding up</td></tr>
+        <tr><td>VirtualAddress</td><td>The RVA where this section lands</td></tr>
+        <tr><td>SizeOfRawData</td><td>Size of the data in the file, rounded up to FileAlignment</td></tr>
+        <tr><td>PointerToRawData</td><td>Position of the data in the file</td></tr>
+        <tr><td>Characteristics</td><td>Read, write, execute rights and the data type</td></tr>
       </tbody>
     </table>
 
-    <p>section ที่พบบ่อย:</p>
+    <p>The common sections:</p>
     <ul>
-      <li><code>.text</code> — โค้ดเครื่อง (อ่านและรันได้)</li>
-      <li><code>.rdata</code> — ข้อมูลอ่านอย่างเดียว เช่น ตาราง import, สตริงค่าคงที่</li>
-      <li><code>.data</code> — ตัวแปรที่ถูกเขียนค่าเริ่มต้นไว้</li>
-      <li><code>.rsrc</code> — resource เช่น ไอคอน เมนู เวอร์ชัน</li>
-      <li><code>.reloc</code> — ตาราง relocation ใช้ตอนโหลดที่ address อื่น</li>
-      <li><code>.pdata</code> — ข้อมูล exception สำหรับ x64</li>
+      <li><code>.text</code> — machine code (readable and runnable)</li>
+      <li><code>.rdata</code> — read-only data: the import table, constant strings</li>
+      <li><code>.data</code> — variables with initial values</li>
+      <li><code>.rsrc</code> — resources such as icons, menus and version info</li>
+      <li><code>.reloc</code> — the relocation table, used when the file loads elsewhere</li>
+      <li><code>.pdata</code> — exception data for x64</li>
     </ul>
 
-    <h2>RVA กับ file offset ต่างกันอย่างไร</h2>
-    <p>ในหน่วยความจำ ทุก section ถูกจัดให้เริ่มที่ตำแหน่งที่หารด้วย SectionAlignment ลงตัว (ปกติ <code>0x1000</code>) เพื่อให้ตรงกับหน้าหน่วยความจำ แต่ในไฟล์ การจัดวางใช้ FileAlignment (ปกติ <code>0x200</code>) เพื่อประหยัดพื้นที่ เพราะไม่ต้องเว้นช่องว่างขนาดใหญ่</p>
-    <p>ผลคือตำแหน่งของไบต์เดียวกันคนละค่าในสองบริบท:</p>
+    <h2>RVA and file offset are different things</h2>
+    <p>In memory, every section starts at a position divisible by SectionAlignment, usually <code>0x1000</code>, so it lines up with a memory page. In the file, layout uses FileAlignment, usually <code>0x200</code>, to save space, because there is no need for large gaps.</p>
+    <p>The result is that the same byte has two different positions, one per context:</p>
 
-    <pre><code>0x1000  DOS header (64 ไบต์) + DOS stub
+    <pre><code>0x1000  DOS header (64 bytes) + DOS stub
 0x1080  NT headers
 0x11A0  section table
 ...
-0x0180  point to raw data ของ .text (ในไฟล์)
-0x1000  virtual address ของ .text (ในหน่วยความจำ)</code></pre>
+0x0180  raw data of .text (in the file)
+0x1000  virtual address of .text (in memory)</code></pre>
 
-    <p>สูตรแปลงมีสองทาง:</p>
+    <p>There are two conversion formulas:</p>
 
     <pre><code>file offset = PointerToRawData + (RVA - VirtualAddress)
 RVA         = VirtualAddress + (file offset - PointerToRawData)</code></pre>
 
-    <p>ตัวอย่าง: section <code>.text</code> มี VirtualAddress <code>0x1000</code>, PointerToRawData <code>0x400</code> ถ้า RVA คือ <code>0x1234</code> แล้ว:</p>
+    <p>Example: the <code>.text</code> section has VirtualAddress <code>0x1000</code> and PointerToRawData <code>0x400</code>. For RVA <code>0x1234</code>:</p>
 
     <pre><code>file offset = 0x400 + (0x1234 - 0x1000) = 0x634</code></pre>
 
-    <p>สังเกตว่าความต่างไม่คงที่ ถ้าเปลี่ยน section ความต่างก็เปลี่ยน ต้องคำนวณทีละ section เสมอ</p>
+    <p>Note that the difference is not constant. Change the section and the difference changes, so always compute per section.</p>
 
-    <h3>กรณีที่ต้องระวัง</h3>
+    <h3>Cases to watch</h3>
     <ul>
-      <li><strong>RVA ที่อยู่ใน header</strong> — ค่า RVA ที่น้อยกว่า SizeOfHeaders เท่ากับ file offset ตรง ๆ</li>
-      <li><strong>ช่วง virtual ที่ไม่มีข้อมูลในไฟล์</strong> — ถ้า <code>VirtualSize</code> ใหญ่กว่า <code>SizeOfRawData</code> ไบต์ส่วนเกินมีค่าเป็นศูนย์ตอนโหลด ไม่มีในไฟล์ จะแปลงเป็น offset ไม่ได้</li>
-      <li><strong>ช่องว่างระหว่าง section</strong> — ช่วงที่ไม่มี section ใดครอบอยู่ ไม่ใช่ข้อมูลของใคร</li>
-      <li><strong>Image base</strong> — address เต็ม (VA) = ImageBase + RVA แต่ถ้า ASLR เปิดใช้ ค่า ImageBase ตอนรันจริงอาจไม่เท่ากับใน header</li>
+      <li><strong>RVA inside the headers</strong> — an RVA below SizeOfHeaders equals the file offset directly.</li>
+      <li><strong>Virtual range with no file data</strong> — if <code>VirtualSize</code> is larger than <code>SizeOfRawData</code>, the extra bytes read as zero at load and do not exist in the file, so they have no offset.</li>
+      <li><strong>Gaps between sections</strong> — a range covered by no section belongs to nobody.</li>
+      <li><strong>Image base</strong> — the full address (VA) is ImageBase + RVA, but with ASLR on, the ImageBase at run time can differ from the one in the header.</li>
     </ul>
 
-    <h2>Import table โดยย่อ</h2>
-    <p>ไฟล์ .exe ไม่ได้มีโค้ดของฟังก์ชัน Windows อยู่ในตัว แต่มีตาราง import บอกชื่อ DLL และชื่อฟังก์ชันที่ต้องการ ตอนโหลด ตัวโหลดจะหาที่อยู่จริงของฟังก์ชัน แล้วเขียนลงใน Import Address Table (IAT) ใน <code>.rdata</code> หรือ <code>.data</code></p>
-    <p>data directory รายการที่ 1 ชี้ไปยังตาราง import ผ่าน RVA ไม่ใช่ file offset นี่คือจุดที่คนอ่าน PE ครั้งแรกมักสับสน และเป็นเหตุผลที่ต้องแปลงก่อนเปิดใน hex editor ทุกครั้ง</p>
+    <h2>The import table in short</h2>
+    <p>A .exe does not contain the code of Windows functions. It has an import table that lists the DLL names and function names it needs. At load time the loader finds the real addresses and writes them into the Import Address Table (IAT) in <code>.rdata</code> or <code>.data</code>.</p>
+    <p>Data directory entry 1 points at the import table through an RVA, not a file offset. That is the first trap when reading a PE file, and the reason to convert before opening the file in a hex editor.</p>
 
-    <h2>ลองอ่านไฟล์จริง</h2>
-    <p>เปิดหน้า <a href="../tools/pe-header-viewer.html">PE header viewer</a> เลือกไฟล์จาก <code>C:\Windows\System32\notepad.exe</code> จะเห็น machine, entry point, image base และตาราง section ทั้งหมด จากนั้นเอา RVA จากตารางไปแปลงในหน้า <a href="../tools/pe-rva-converter.html">PE RVA converter</a> เพื่อได้ file offset ไปเปิดใน hex editor ต่อ</p>
-    <p>ถ้าต้องการดูไบต์รอบ ๆ จุดนั้นแบบเร็ว ๆ ให้คัดลอกช่วง hex มาวางใน <a href="../tools/strings-extractor.html">strings extractor</a> หรือ <a href="../tools/aob-pattern-generator.html">AOB pattern generator</a> ตามงานที่ทำ</p>
+    <h2>Try it on a real file</h2>
+    <p>Open the <a href="../tools/pe-header-viewer.html">PE header viewer</a> and pick <code>C:\Windows\System32\notepad.exe</code>. You see the machine, entry point, image base and the full section table. Take an RVA from the table into the <a href="../tools/pe-rva-converter.html">PE RVA converter</a> to get the file offset, then open that offset in a hex editor.</p>
+    <p>To look at the bytes around that point quickly, paste the hex range into the <a href="../tools/strings-extractor.html">strings extractor</a> or the <a href="../tools/aob-pattern-generator.html">AOB pattern generator</a>, whichever fits the job.</p>
 
-    <h2>สรุป</h2>
-    <p>ไฟล์ PE คือแผนที่สามชั้น: DOS header ที่ชี้ไปยัง NT header, NT header ที่บอกว่าต้องโหลดอย่างไร, และ section table ที่บอกว่าไบต์อยู่ที่ไหนทั้งในไฟล์และในหน่วยความจำ เมื่อเข้าใจว่า RVA คือระยะจาก image base และ file offset คือตำแหน่งจริงบนดิสก์ การอ่านไฟล์ไบนารีจะง่ายขึ้นมาก</p>
-    <p>ถ้าต้องการนำความรู้นี้ไปใช้สร้างลายเซ็นโค้ด ต่อที่ <a href="find-aob-pattern.html">วิธีหา AOB pattern ด้วย Cheat Engine และ IDA Free</a></p>
+    <h2>Summary</h2>
+    <p>A PE file is a three-layer map: the DOS header pointing at the NT header, the NT header saying how to load the file, and the section table saying where the bytes are, both in the file and in memory. Once you hold that an RVA is a distance from the image base and a file offset is a position on disk, reading a binary gets a lot easier.</p>
+    <p>To use this for code signatures, continue with <a href="find-aob-pattern.html">Find an AOB pattern with Cheat Engine and IDA Free</a>.</p>
   </div>
 
-  <p class="back"><a class="btn" href="../index.html">← กลับหน้าแรก</a> <a class="btn" href="../tools/pe-header-viewer.html">เปิด PE header viewer →</a></p>
+  <p class="back"><a class="btn" href="../index.html">← Back to home</a><a class="btn" href="../tools/pe-header-viewer.html">Open PE header viewer →</a><a class="btn" href="index.html">All guides →</a></p>
 </main>
 
 <footer class="site-footer">
   <span>STEMTV.exe</span>
-  <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+  <span class="muted"><a href="../privacy.html">Privacy</a> · © <span id="year">2026</span> STEMTV CH</span>
   <nav class="footer-nav" aria-label="site links">
+    <a href="../about.html">about</a>
+    <a href="../index.html#projects">projects</a>
     <a href="../tools/index.html">tools</a>
-    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../guides/index.html">guides</a>
+    <a href="../stemtv-exe.html">STEMTV.EXE</a>
+    <a href="../updates.html">updates</a>
+    <a href="../faq.html">FAQ</a>
     <a href="../guides/find-aob-pattern.html">AOB pattern</a>
     <a href="../guides/cheat-engine-aob-scan.html">AOB scan</a>
     <a href="../guides/pe-file-basics.html">PE basics</a>
     <a href="../guides/check-if-exe-packed.html">packed exe</a>
     <a href="../guides/ai-reverse-engineering-tools.html">AI RE tools</a>
     <a href="../guides/ghidra-mcp-setup.html">GhidraMCP setup</a>
-    <a href="../projects/stemtv-exe.html">STEMTV.exe project</a>
+    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../projects/stemtv-exe.html">stemtv-site</a>
     <a href="../projects/recovered-source.html">recovered_source</a>
     <a href="../projects/isle-menu.html">isle-menu</a>
     <a href="../projects/crackme-practice.html">crackme practice</a>

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>หา AOB pattern ด้วย Cheat Engine และ IDA Free</title>
-<meta name="description" content="หา AOB pattern ทีละขั้น ตั้งแต่สแกน address ใน Cheat Engine ดู instruction ใน IDA Free สร้าง signature ด้วย wildcard ทดสอบซ้ำ และข้อผิดพลาดที่พบบ่อย">
+<title>Find an AOB pattern with Cheat Engine and IDA Free</title>
+<meta name="description" content="Find an AOB pattern step by step: scan an address in Cheat Engine, read the instruction in IDA Free, pick stable bytes, add wildcards and test it again.">
 <meta name="author" content="STEMTV CH">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/guides/find-aob-pattern.html">
@@ -14,23 +14,23 @@
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="STEMTV.exe">
-<meta property="og:title" content="หา AOB pattern ด้วย Cheat Engine และ IDA Free">
-<meta property="og:description" content="หา AOB pattern ทีละขั้น ตั้งแต่สแกน address ใน Cheat Engine ดู instruction ใน IDA Free สร้าง signature ด้วย wildcard ทดสอบซ้ำ และข้อผิดพลาดที่พบบ่อย">
+<meta property="og:title" content="Find an AOB pattern with Cheat Engine and IDA Free">
+<meta property="og:description" content="Scan an address, read the instruction, pick stable bytes, add wildcards and test the signature again.">
 <meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/guides/find-aob-pattern.html">
 <meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="หา AOB pattern ด้วย Cheat Engine และ IDA Free">
-<meta name="twitter:description" content="หา AOB pattern ทีละขั้น ตั้งแต่สแกน address ใน Cheat Engine ดู instruction ใน IDA Free สร้าง signature ด้วย wildcard ทดสอบซ้ำ และข้อผิดพลาดที่พบบ่อย">
+<meta name="twitter:title" content="Find an AOB pattern with Cheat Engine and IDA Free">
+<meta name="twitter:description" content="Scan an address, read the instruction, pick stable bytes, add wildcards and test the signature again.">
 
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "วิธีหา AOB pattern ด้วย Cheat Engine และ IDA Free",
-  "description": "สอนหา AOB pattern ทีละขั้น ตั้งแต่สแกน address ใน Cheat Engine ดู instruction ใน IDA Free สร้าง signature ด้วย wildcard และทดสอบซ้ำหลังรีสตาร์ต",
+  "headline": "Find an AOB pattern with Cheat Engine and IDA Free",
+  "description": "Find an AOB pattern step by step: scan an address in Cheat Engine, read the instruction in IDA Free, build a signature with wildcards and test it after a restart.",
   "url": "https://yoigame887.github.io/STEMTV-exe/guides/find-aob-pattern.html",
-  "inLanguage": "th",
+  "inLanguage": "en",
   "datePublished": "2026-12-20",
   "dateModified": "2026-12-20",
   "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
@@ -54,12 +54,12 @@
       "@type": "ListItem",
       "position": 2,
       "name": "guides",
-      "item": "https://yoigame887.github.io/STEMTV-exe/"
+      "item": "https://yoigame887.github.io/STEMTV-exe/guides/"
     },
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "หา AOB pattern",
+      "name": "Find an AOB pattern",
       "item": "https://yoigame887.github.io/STEMTV-exe/guides/find-aob-pattern.html"
     }
   ]
@@ -73,113 +73,120 @@
 
 <header class="site-header">
   <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
-  <nav aria-label="เมนูหลัก">
-    <a href="../index.html#about">about</a>
+  <nav aria-label="Main menu">
+    <a href="../about.html">about</a>
     <a href="../index.html#projects">projects</a>
     <a href="../tools/index.html">tools</a>
+    <a href="../guides/index.html">guides</a>
     <a href="../index.html#links">links</a>
   </nav>
 </header>
 
 <main id="top" class="project-page">
-  <p class="crumbs"><a href="../index.html">STEMTV.exe</a><span class="sep">/</span><a href="../index.html#guides">guides</a><span class="sep">/</span><span class="current">find-aob-pattern</span></p>
+  <p class="crumbs"><a href="../index.html">STEMTV.exe</a><span class="sep">/</span><a href="index.html">guides</a><span class="sep">/</span><span class="current">find-aob-pattern</span></p>
 
   <p class="tag">// guides</p>
-  <h1 class="project-title">วิธีหา AOB pattern ด้วย Cheat Engine และ IDA Free</h1>
-  <p class="tagline">จาก address ที่เปลี่ยนทุกครั้งที่เปิดเกม ไปเป็น signature ที่ใช้ซ้ำได้</p>
+  <h1 class="project-title">Find an AOB pattern with Cheat Engine and IDA Free</h1>
+  <p class="tagline">From an address that changes every launch to a signature you can reuse.</p>
 
-  <p class="article-meta">2026-12-20 · ประมาณ 10 นาที · โดย STEMTV CH</p>
+  <p class="article-meta">2026-12-20 · about 14 minutes · by STEMTV CH</p>
 
   <div class="article-body">
-    <p class="article-note">บทความนี้เขียนเพื่อการเรียนรู้: ใช้กับโปรแกรมทดสอบหรือเกม single player บนเครื่องของคุณเอง และทำตามข้อกำหนดของเกมนั้น ถ้าเป็นเกมออนไลน์ การแก้หน่วยความจำมักผิดข้อตกลงการใช้งาน</p>
+    <p class="article-note">This guide is written for learning. Use it on a test program or a single-player game on your own machine, and follow the rules of that program. On an online game, editing memory usually breaks the terms of use.</p>
 
-    <h2>AOB pattern คืออะไร</h2>
-    <p>ตอนคุณหา address ของค่าหนึ่งใน Cheat Engine แล้วปิดเกม เปิดใหม่ address นั้นมักเปลี่ยน เพราะระบบปฏิบัติการจองหน่วยความจำคนละที่ในแต่ละครั้ง ตัวเลือกที่นิยมคือค้นหาโค้ดที่อ่านหรือเขียนค่านั้น แล้วจดไบต์รอบ ๆ โค้ดเป็นลายเซ็น (signature) ที่เรียกว่า AOB pattern หรือ array of bytes</p>
-    <p>ลายเซ็นคือชุดไบต์จริงในไฟล์กับเครื่องหมาย <code>??</code> แทนไบต์ที่ค่าไม่แน่นอน เช่นค่า offset ของ pointer หรือ immediate ที่เปลี่ยนตาม build โปรแกรมค้นหาจะไล่อ่านหน่วยความจำทั้งโปรเซสแล้วรายงานทุกตำแหน่งที่ไบต์ตรงกับลายเซ็น ถ้าลายเซ็นเลือกดี จะเจอจุดเดียวเสมอ ไม่ว่าจะเปิดโปรแกรมกี่ครั้ง</p>
+    <h2>What an AOB pattern is</h2>
+    <p>When you find the address of a value in Cheat Engine and then restart the game, that address usually moves. The operating system reserves memory in a different place each run. The usual fix is to find the code that reads or writes that value, then note the bytes around the code as a signature: an AOB pattern, an array of bytes.</p>
+    <p>A signature is a set of real bytes from the file plus the marker <code>??</code> for bytes whose value is not fixed, such as a pointer offset or an immediate that changes with the build. A scanner walks the whole process and reports every place where the bytes match. A good signature hits exactly one place, no matter how often you restart the program.</p>
 
-    <h2>เครื่องมือที่ต้องใช้</h2>
+    <h2>Tools you need</h2>
     <ul>
-      <li>Cheat Engine เวอร์ชันล่าสุด — ใช้สแกนค่า ดูMemory Viewer และฟังก์ชัน Find out what accesses this address</li>
-      <li>IDA Free — ใช้อ่าน instruction แบบละเอียดและดูว่าไบต์ไหนเป็น operand ที่ควรเป็น wildcard</li>
-      <li>โปรแกรมทดสอบของคุณเอง หรือเกม single player ที่อนุญาต</li>
-      <li>หน้า <a href="../tools/aob-pattern-generator.html">AOB pattern generator</a> ของเว็บนี้ สำหรับใส่ wildcard และคัดลอกผลเร็ว ๆ</li>
+      <li>Cheat Engine, current version. It scans values, shows the Memory Viewer, and has the <em>Find out what accesses this address</em> function.</li>
+      <li>IDA Free. It shows instructions in detail and tells you which bytes are operands that should become wildcards.</li>
+      <li>Your own test program, or a single-player game that allows it.</li>
+      <li>The <a href="../tools/aob-pattern-generator.html">AOB pattern generator</a> on this site, for placing wildcards and copying the result fast.</li>
     </ul>
 
-    <h2>ขั้นที่ 1: หา address ที่สนใจ</h2>
-    <p>เปิดโปรแกรมเป้าหมายก่อน แล้วเปิด Cheat Engine แนบ (Attach) เข้ากับโปรเซสนั้น เลือก Value Type ให้ตรงกับค่า เช่น 4 Bytes สำหรับจำนวนเต็ม หรือ Float สำหรับค่าทศนิยม แล้วพิมพ์ค่าที่เห็นบนจอลงช่อง Value และกด First Scan</p>
-    <p>กลับไปที่โปรแกรม เปลี่ยนค่าให้ต่างจากเดิมเล็กน้อย กลับมาใส่ค่าใหม่ แล้วกด Next Scan ทำซ้ำจนเหลือผลลัพธ์ไม่กี่รายการ อย่าลืมกด Select All แล้ว Add Address List เพื่อเก็บรายการที่เหลือไว้ ไม่ต้องเหลือรายการเดียวก็ได้ สิ่งที่ต้องการคือ address ที่ชี้ไปยังค่าจริง ไม่ใช่ค่าที่บังเอิญเท่ากัน</p>
-    <p>ถ้าค่าที่หาอยู่ในโครงสร้างที่ซับซ้อน ให้ตรวจซ้ำด้วยการแก้ค่าจาก Address List แล้วดูว่าโปรแกรมเปลี่ยนตามหรือไม่ ถ้าเปลี่ยนตาม แปลว่า address ถูก</p>
+    <h2>Step 1: find the address you care about</h2>
+    <p>Start the target program first, then start Cheat Engine and attach it to that process. Pick a Value Type that matches the value, for example 4 Bytes for an integer or Float for a decimal value. Type the value you see on screen into the Value box and press First Scan.</p>
+    <p>Go back to the program, change the value a little, type the new value and press Next Scan. Repeat until only a few results are left. Use Select All and Add Address List to keep the remaining addresses. You do not need a single result; what you want is an address that points at the real value, not one that happens to hold the same number.</p>
+    <p>If the value sits inside a complex structure, check it again: change the value from the Address List and watch the program. If the program follows the change, the address is correct.</p>
 
-    <h2>ขั้นที่ 2: ดูว่าโค้ดใดเข้าถึง address นี้</h2>
-    <p>คลิกขวาที่ address ใน Address List แล้วเลือก <em>Find out what accesses this address</em> หรือกด F5 เมื่อหน้าต่างใหม่เปิด ให้กลับไปที่โปรแกรมและทำกิจกรรมที่ทำให้ค่านั้นถูกอ่านหรือเขียน เช่น เดินหนึ่งก้าว หรือเปิดเมนู หน้าต่างจะขึ้นรายการ instruction ที่เข้าถึง address พร้อมจำนวนครั้ง</p>
-    <p>รายการที่มีจำนวนครั้งมากและเกิดตอนเราทำกิจกรรมนั้น คือผู้ต้องสงสัยอันดับแรก ดับเบิลคลิกที่บรรทัดนั้นเพื่อเปิด Memory Viewer ที่ตำแหน่งโค้ด จะเห็นทั้ง instruction และไบต์ hex ทางขวา</p>
-    <p>ระวังความต่างระหว่างสองโลก: ใน Memory Viewer ตัวเลขที่เห็นเป็น address เต็ม (absolute) ที่เปลี่ยนทุกครั้งที่เปิดโปรแกรม แต่ไบต์ของ instruction ยังเหมือนเดิม นั่นคือเหตุผลที่เราจดไบต์ ไม่จด address</p>
+    <h2>Step 2: find the code that reaches that address</h2>
+    <p>Right-click the address in the Address List and choose <em>Find out what accesses this address</em>, or press F5. When the new window opens, go back to the program and do the action that reads or writes the value, such as taking one step or opening a menu. The window lists the instructions that reached the address, with a hit count for each.</p>
+    <p>The line with many hits that fired during your action is the first suspect. Double-click it to open the Memory Viewer at that code. You see the instruction and the hex bytes on the right.</p>
+    <p>Watch out for the difference between the two views. In the Memory Viewer the numbers shown are absolute addresses, and they change on every launch. The bytes of the instruction do not change. That is why you record bytes and not addresses.</p>
 
-    <h2>ขั้นที่ 3: เปิดโค้ดเดียวกันใน IDA Free</h2>
-    <p>เปิดไฟล์ .exe ใน IDA Free ปล่อยให้วิเคราะห์เสร็จ แล้วกด G (Jump to address) ใส่ RVA ของ instruction ที่เห็นใน Cheat Engine RVA คือ address เต็มลบ image base ซึ่ง Cheat Engine แสดงไว้ใน Memory Viewer ด้านบน หรือดูได้จากหน้า <a href="../tools/pe-rva-converter.html">PE RVA converter</a> ถ้าต้องแปลงเป็น file offset เพื่อไปเปิดใน hex editor</p>
-    <p>ใน IDA จะเห็นบริบทของโค้ดชัดกว่า เช่น ชื่อฟังก์ชันใกล้เคียง, ตาราง switch, หรือโครงสร้าง if ที่อ้างถึงค่าของเรา การรู้บริบทช่วยเลือกช่วงไบต์ที่ดี เพราะไบต์ที่อยู่ต้นฟังก์ชันมักไม่ซ้ำที่อื่น</p>
+    <h2>Step 3: open the same code in IDA Free</h2>
+    <p>Open the .exe in IDA Free and let the analysis finish. Press G (Jump to address) and enter the RVA of the instruction you saw in Cheat Engine. The RVA is the absolute address minus the image base, which Cheat Engine shows at the top of the Memory Viewer, or you can get it from the <a href="../tools/pe-rva-converter.html">PE RVA converter</a> when you need a file offset for a hex editor.</p>
+    <p>IDA shows the context: the nearby function name, a switch table, or an if structure that refers to your value. That context helps you pick a byte range, because bytes at the start of a function are usually not repeated elsewhere.</p>
 
-    <h2>ขั้นที่ 4: เลือกช่วงไบต์และใส่ wildcard</h2>
-    <p>หลักการคือเลือกไบต์ที่ <strong>ไม่เปลี่ยน</strong> ระหว่างเปิดโปรแกรมใหม่ และ <strong>ไม่ซ้ำ</strong> กับที่อื่นในโปรเซส ส่วนไบต์ที่เปลี่ยนให้แทนด้วย <code>??</code> ตัวอย่างจาก Cheat Engine:</p>
+    <h2>Step 4: choose a byte range and add wildcards</h2>
+    <p>The rule is to keep bytes that <strong>do not change</strong> between launches and <strong>do not repeat</strong> elsewhere in the process. Replace the bytes that change with <code>??</code>. Example from Cheat Engine:</p>
 
     <pre><code>48 8B 05 11 22 33 44    mov rax, [rip+44332211h]</code></pre>
 
-    <p>ตรงนี้ <code>48 8B 05</code> เป็น opcode ที่คงที่ แต่ <code>11 22 33 44</code> เป็น offset ของ pointer ที่เปลี่ยนทุก build จึงควรเป็น wildcard:</p>
+    <p>Here <code>48 8B 05</code> is a stable opcode, but <code>11 22 33 44</code> is the pointer offset, which changes with every build. It becomes a wildcard:</p>
 
     <pre><code>48 8B 05 ?? ?? ?? ??</code></pre>
 
-    <p>ไบต์ที่มักเปลี่ยนและควรเป็น wildcard:</p>
+    <p>Bytes that usually change, and should be wildcards:</p>
     <ul>
-      <li>operand ของ <code>call</code> และ <code>jmp</code> แบบ relative (5 ไบต์ขึ้นไป) เพราะขึ้นกับตำแหน่งฟังก์ชัน</li>
-      <li>offset ของ <code>[rip+...]</code> และ <code>[reg+disp32]</code></li>
-      <li>ค่า immediate ที่ผูกกับ build เช่น ขนาดบัฟเฟอร์หรือเลขเวอร์ชัน</li>
-      <li>ไบต์ที่มาจาก relocation ตอนโหลด</li>
+      <li>the operand of a relative <code>call</code> or <code>jmp</code> (5 bytes or more), because it depends on the function position</li>
+      <li>the offset in <code>[rip+...]</code> and <code>[reg+disp32]</code></li>
+      <li>immediates tied to the build, such as buffer sizes or version numbers</li>
+      <li>bytes that come from a relocation at load time</li>
     </ul>
 
-    <p>ไบต์ที่มักใช้ได้เลย: opcode ของ instruction, รหัส register ใน ModRM, และไบต์ของ instruction ที่อยู่ข้าง ๆ เช่น <code>89 45 F8</code> (mov [rbp-8], eax)</p>
+    <p>Bytes that usually work as they are: instruction opcodes, register codes inside ModRM, and bytes of the neighbouring instruction, such as <code>89 45 F8</code> (mov [rbp-8], eax).</p>
 
-    <p>วิธีที่เร็วที่สุดคือวาง hex ทั้งช่วงใน <a href="../tools/aob-pattern-generator.html">AOB pattern generator</a> กำหนดตำแหน่งไบต์แรกที่เป็น wildcard และจำนวนไบต์ แล้วเลือก รูปแบบผลลัพธ์แบบเว้นวรรคหรือติดกันตามโปรแกรมที่ใช้</p>
+    <p>The fastest way is to paste the whole hex range into the <a href="../tools/aob-pattern-generator.html">AOB pattern generator</a>, set the position of the first wildcard byte and the count, then pick spaced or compact output to match the program you use.</p>
 
-    <h2>ขั้นที่ 5: ทดสอบลายเซ็น</h2>
-    <p>ทดสอบใน Cheat Engine ก่อน: เปิด Memory Viewer กด Ctrl+F ใส่ลายเซ็น เลือกค่าเริ่มต้นเป็น <code>??</code> wildcard แล้วค้นหาในย่าน memory ที่เป็นโค้ด</p>
-    <p>เป้าหมายคือ <strong>เจอตำแหน่งเดียว</strong> ถ้าเจอหลายตำแหน่ง ให้ทำอย่างใดอย่างหนึ่ง:</p>
+    <h2>Step 5: test the signature</h2>
+    <p>Test inside Cheat Engine first. Open the Memory Viewer, press Ctrl+F, paste the signature, tick the <code>??</code> wildcard option, and search in the code region.</p>
+    <p>The target is <strong>one hit</strong>. If you get several, do one of these:</p>
     <ol>
-      <li>ขยายลายเซ็นทั้งซ้ายและขวาอีกไม่กี่ไบต์ เพื่อให้ครอบคลุม instruction ก่อนหน้าและถัดไป</li>
-      <li>ย้ายจุดเริ่มต้นไปยังไบต์ที่เฉพาะเจาะจงกว่า เช่น opcode ที่หายาก</li>
-      <li>ตัดไบต์ที่เปลี่ยนบ่อยออก หรือแทนด้วย wildcard มากขึ้น แล้วชดเชยด้วยความยาว</li>
+      <li>Extend the signature a few bytes left and right, to cover the instruction before and after.</li>
+      <li>Move the start to a more specific byte, such as a rare opcode.</li>
+      <li>Drop bytes that change often, or replace more of them with wildcards, and make up for it with length.</li>
     </ol>
-    <p>จากนั้นทดสอบของจริง: ปิดโปรแกรม เปิดใหม่ ทำกิจกรรมเดิม แล้วค้นลายเซ็นอีกรอบ ต้องได้ address เดียว และaddress นั้นต้องชี้ไปยังโค้ดที่ทำหน้าที่เดิม ทำซ้ำอย่างน้อยสามรอบ ถ้าผ่านทั้งสามรอบ ลายเซ็นนี้ใช้ได้ในเครื่องนี้</p>
+    <p>Then test for real: close the program, start it again, do the same action and search again. You must get one address, and that address must point at code that does the same job. Repeat at least three times. If all three passes hold, the signature works on this machine.</p>
 
-    <h2>ข้อผิดพลาดที่พบบ่อย</h2>
+    <h2>Common mistakes</h2>
     <ul>
-      <li><strong>ลายเซ็นสั้นเกินไป</strong> — 4-5 ไบต์มักซ้ำกับที่อื่น ใช้ 12-20 ไบต์จะปลอดภัยกว่า</li>
-      <li><strong>wildcard มากเกินไป</strong> — ถ้าเป็น <code>??</code> เกือบทั้งเส้น จะตรงกับทุกที่ ควรเหลือไบต์จริงอย่างน้อยครึ่งหนึ่ง</li>
-      <li><strong>ใช้ address แทนไบต์</strong> — address เปลี่ยนทุกครั้งที่เปิดโปรแกรม ใช้ไม่ได้</li>
-      <li><strong>ลืมว่าโค้ดถูกแพตช์</strong> — ถ้าเกมมี anti-cheat หรือแพตช์ตัวเอง ลายเซ็นอาจใช้ไม่ได้หลังอัปเดต ควรจดเวอร์ชันไฟล์กำกับไว้</li>
-      <li><strong>ทดสอบรอบเดียว</strong> — รอบเดียวไม่พอ ต้องทดสอบหลายรอบและหลายสถานะของโปรแกรม</li>
+      <li><strong>The signature is too short.</strong> Four or five bytes often match other places. Twelve to twenty bytes is safer.</li>
+      <li><strong>Too many wildcards.</strong> A line that is almost all <code>??</code> matches everywhere. Keep at least half the bytes real.</li>
+      <li><strong>Using an address instead of bytes.</strong> The address changes on every launch, so it is useless as a pattern.</li>
+      <li><strong>Forgetting that code gets patched.</strong> If the game has an anti-cheat or patches itself, the signature may break after an update. Record the file version next to it.</li>
+      <li><strong>Testing once.</strong> One pass is not enough. Test many runs and several program states.</li>
     </ul>
 
-    <h2>สรุป</h2>
-    <p>ขั้นตอนทั้งหมดมีสี่อย่าง: หา address, หา instruction ที่แตะ address นั้น, จดไบต์ที่คงที่พร้อมแทนไบต์ที่เปลี่ยนด้วย <code>??</code>, แล้วทดสอบซ้ำจนเจอจุดเดียว ลายเซ็นที่ดีคือลายเซ็นที่สั้นพออ่านง่ายแต่ยาวพอที่จะไม่ชนกับที่อื่น</p>
-    <p>ถ้าต้องการอ่านโครงสร้างไฟล์ PE เพื่อแปลง RVA เป็น file offset ไปเปิดใน hex editor ต่อ ดูบทความ <a href="pe-file-basics.html">โครงสร้างไฟล์ PE คืออะไร</a></p>
+    <h2>Summary</h2>
+    <p>The whole job is four steps: find the address, find the instruction that touches it, write down the stable bytes and replace the changing ones with <code>??</code>, then test until you get one hit. A good signature is short enough to read and long enough not to collide.</p>
+    <p>If you need the PE layout to turn an RVA into a file offset for a hex editor, read <a href="pe-file-basics.html">What is a PE file</a>.</p>
   </div>
 
-  <p class="back"><a class="btn" href="../index.html">← กลับหน้าแรก</a> <a class="btn" href="../tools/aob-pattern-generator.html">เปิด AOB generator →</a></p>
+  <p class="back"><a class="btn" href="../index.html">← Back to home</a><a class="btn" href="../tools/aob-pattern-generator.html">Open AOB generator →</a><a class="btn" href="index.html">All guides →</a></p>
 </main>
 
 <footer class="site-footer">
   <span>STEMTV.exe</span>
-  <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+  <span class="muted"><a href="../privacy.html">Privacy</a> · © <span id="year">2026</span> STEMTV CH</span>
   <nav class="footer-nav" aria-label="site links">
+    <a href="../about.html">about</a>
+    <a href="../index.html#projects">projects</a>
     <a href="../tools/index.html">tools</a>
-    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../guides/index.html">guides</a>
+    <a href="../stemtv-exe.html">STEMTV.EXE</a>
+    <a href="../updates.html">updates</a>
+    <a href="../faq.html">FAQ</a>
     <a href="../guides/find-aob-pattern.html">AOB pattern</a>
     <a href="../guides/cheat-engine-aob-scan.html">AOB scan</a>
     <a href="../guides/pe-file-basics.html">PE basics</a>
     <a href="../guides/check-if-exe-packed.html">packed exe</a>
     <a href="../guides/ai-reverse-engineering-tools.html">AI RE tools</a>
     <a href="../guides/ghidra-mcp-setup.html">GhidraMCP setup</a>
-    <a href="../projects/stemtv-exe.html">STEMTV.exe project</a>
+    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../projects/stemtv-exe.html">stemtv-site</a>
     <a href="../projects/recovered-source.html">recovered_source</a>
     <a href="../projects/isle-menu.html">isle-menu</a>
     <a href="../projects/crackme-practice.html">crackme practice</a>

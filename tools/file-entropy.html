@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>File Entropy Calculator | วัด entropy ของไฟล์</title>
-<meta name="description" content="วัดค่า Shannon entropy 0-8 ของไฟล์ ทั้งไฟล์ ต่อ section และต่อบล็อก พร้อมกราฟแท่งและคำตอบว่าไฟล์ดูเหมือน packed หรือไม่ ทำงานในเบราว์เซอร์">
+<title>File Entropy Calculator | STEMTV.exe</title>
+<meta name="description" content="Measure Shannon entropy from 0 to 8 for the whole file, per PE section and per block, with a bar chart and a packed-or-not verdict.">
 <meta name="author" content="STEMTV CH">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/tools/file-entropy.html">
@@ -14,13 +14,13 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STEMTV.exe">
-<meta property="og:title" content="File Entropy Calculator | วัด entropy ของไฟล์">
-<meta property="og:description" content="วัดค่า Shannon entropy 0-8 ของไฟล์ ทั้งไฟล์ ต่อ section และต่อบล็อก พร้อมกราฟแท่งและคำตอบว่าไฟล์ดูเหมือน packed หรือไม่ ทำงานในเบราว์เซอร์">
+<meta property="og:title" content="File Entropy Calculator">
+<meta property="og:description" content="Measure Shannon entropy from 0 to 8 for the whole file, per PE section and per block, with a bar chart and a packed-or-not verdict.">
 <meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/tools/file-entropy.html">
 <meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="File Entropy Calculator | วัด entropy ของไฟล์">
-<meta name="twitter:description" content="วัดค่า Shannon entropy 0-8 ของไฟล์ ทั้งไฟล์ ต่อ section และต่อบล็อก พร้อมกราฟแท่งและคำตอบว่าไฟล์ดูเหมือน packed หรือไม่ ทำงานในเบราว์เซอร์">
+<meta name="twitter:title" content="File Entropy Calculator">
+<meta name="twitter:description" content="Measure Shannon entropy from 0 to 8 for the whole file, per PE section and per block, with a bar chart and a packed-or-not verdict.">
 
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
@@ -28,12 +28,12 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "File Entropy Calculator",
-  "description": "คำนวณ Shannon entropy ของไฟล์ทั้งหมด ต่อ section ของ PE และต่อบล็อก พร้อมกราฟแท่งและข้อสรุปว่าไฟล์น่าจะถูก pack หรือไม่",
+  "description": "Shannon entropy of the whole file, per PE section and per block, with a bar chart and a packed-or-not verdict.",
   "url": "https://yoigame887.github.io/STEMTV-exe/tools/file-entropy.html",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
-  "browserRequirements": "ต้องใช้ JavaScript และ File API",
-  "inLanguage": "th",
+  "browserRequirements": "Requires JavaScript and the File API",
+  "inLanguage": "en",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "THB" },
   "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
@@ -48,10 +48,11 @@
 
 <header class="site-header">
   <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
-  <nav aria-label="เมนูหลัก">
-    <a href="../index.html#about">about</a>
+  <nav aria-label="Main menu">
+    <a href="../about.html">about</a>
     <a href="../index.html#projects">projects</a>
-    <a href="index.html">tools</a>
+    <a href="../tools/index.html">tools</a>
+    <a href="../guides/index.html">guides</a>
     <a href="../index.html#links">links</a>
   </nav>
 </header>
@@ -61,23 +62,23 @@
 
   <p class="tag">// tools</p>
   <h1 class="project-title">File Entropy Calculator</h1>
-  <p class="tagline">ไฟล์ที่ถูก pack หรือเข้ารหัสมักมีไบต์กระจายตัวสม่ำเสมอ ทำให้ค่า entropy สูงใกล้ 8 — วัดได้จากไฟล์ในเครื่องคุณเลย</p>
+  <p class="tagline">A packed or encrypted file spreads its bytes evenly, which pushes entropy close to 8. Measure it on a file on your own machine.</p>
   <p class="tagline muted">Shannon entropy per file, per PE section and per block. Everything runs in the tab.</p>
 
-  <p class="tool-note">เลือกไฟล์ใดก็ได้ หน้าเว็บจะอ่านไบต์ทั้งหมดในแท็บนี้ ไม่มีการอัปโหลดหรือเรียกเซิร์ฟเวอร์</p>
+  <p class="tool-note">Pick any file. The page reads every byte in this tab, with no upload and no server call.</p>
 
   <div class="window tool">
     <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">file-entropy</span></div>
     <div class="window-body">
 
       <div class="field">
-        <label for="ent-file">ไฟล์ที่ต้องการวัด</label>
-        <input id="ent-file" type="file" aria-label="เลือกไฟล์จากเครื่อง">
+        <label for="ent-file">File to measure</label>
+        <input id="ent-file" type="file" aria-label="choose a file from your machine">
       </div>
 
       <div class="field">
-        <label for="ent-block">ขนาดบล็อกสำหรับกราฟ</label>
-        <select id="ent-block" aria-label="ขนาดบล็อก">
+        <label for="ent-block">Block size for the chart</label>
+        <select id="ent-block" aria-label="block size">
           <option value="256">256 bytes</option>
           <option value="512">512 bytes</option>
           <option value="1024" selected>1024 bytes</option>
@@ -86,21 +87,21 @@
         </select>
       </div>
 
-      <p class="tool-status" id="ent-status" role="status" aria-live="polite">ยังไม่ได้เลือกไฟล์</p>
+      <p class="tool-status" id="ent-status" role="status" aria-live="polite">No file chosen yet</p>
 
       <div id="ent-result" hidden>
         <ul class="kv" id="ent-summary"></ul>
 
         <div class="ent-verdict" id="ent-verdict" role="status" aria-live="polite"></div>
 
-        <h2 style="margin:22px 0 4px">entropy ต่อบล็อก</h2>
-        <p class="tool-note" style="margin:0 0 8px">แท่งสูง = ไบต์ในบล็อกนั้นกระจายตัวมาก (ใกล้สุ่ม) แท่งต่ำ = ข้อมูลซ้ำหรือมีแบบแผน</p>
+        <h2 style="margin:22px 0 4px">entropy per block</h2>
+        <p class="tool-note" style="margin:0 0 8px">A tall bar means the bytes in that block are spread out (close to random). A short bar means the data repeats or has a pattern.</p>
         <div class="ent-chart" id="ent-chart" aria-hidden="true"></div>
         <p class="tool-note" id="ent-chart-note" style="margin:6px 0 0"></p>
 
         <div id="ent-sections-wrap" hidden>
-          <h2 style="margin:22px 0 4px">entropy ต่อ section (PE)</h2>
-          <p class="tool-note" style="margin:0 0 6px">ค่าใน .text ที่สูงเกือบ 8 พร้อมขนาด raw เล็กผิดปกติเป็นสัญญาณที่พบบ่อยของ packer</p>
+          <h2 style="margin:22px 0 4px">entropy per section (PE)</h2>
+          <p class="tool-note" style="margin:0 0 6px">A .text value near 8 with an unusually small raw size is a common packer signal.</p>
           <div class="table-wrap">
             <table class="sections" id="ent-sections">
               <thead>
@@ -108,7 +109,7 @@
                   <th scope="col">section</th>
                   <th scope="col">raw size</th>
                   <th scope="col">entropy</th>
-                  <th scope="col">ไบต์ต่างกัน</th>
+                  <th scope="col">distinct bytes</th>
                 </tr>
               </thead>
               <tbody></tbody>
@@ -122,34 +123,40 @@
   <div class="window" style="margin-top:18px">
     <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">shannon-entropy.txt</span></div>
     <div class="window-body">
-      <p>Shannon entropy วัดว่าข้อมูลคาดเดายากแค่ไหน คำนวณจากความถี่ของแต่ละค่าไบต์: <code>H = −Σ p·log2(p)</code> โดย <code>p</code> คือความถี่ของไบต์ค่านั้นหารด้วยจำนวนไบต์ทั้งหมด</p>
-      <p>หน่วยเป็นบิตต่อไบต์ ค่าต่ำสุดคือ 0 (ทุกไบต์เหมือนกันหมด) ค่าสูงสุดคือ 8 (ไบต์ทั้ง 256 ค่าเกิดเท่ากันเป๊ะ) ไฟล์ข้อความทั่วไปอยู่ราว 4.5-5.5 ไฟล์ที่คอมไพล์แล้วราว 6-6.5 ส่วนไฟล์ที่บีบอัด เข้ารหัส หรือ pack แล้วมักเกิน 7.2</p>
-      <p class="muted">Entropy สูงไม่ใช่หลักฐานว่าเป็นมัลแวร์เสมอ ไฟล์มีเดียที่บีบอัดอยู่แล้วก็สูงได้ ต้องดู section, strings และ header ประกอบ</p>
+      <p>Shannon entropy measures how hard the data is to predict. It is computed from the frequency of each byte value: <code>H = −Σ p·log2(p)</code> where <code>p</code> is the frequency of that byte divided by the total byte count</p>
+      <p>The unit is bits per byte. The lowest value is 0 (every byte the same) and the highest is 8 (all 256 values equally frequent). Plain text files sit around 4.5 to 5.5, compiled files around 6 to 6.5, and compressed, encrypted or packed files usually pass 7.2.</p>
+      <p class="muted">High entropy is not proof of malware. Media files are already compressed and can score high, so read the sections, strings and header as well.</p>
       <ul class="facts">
-        <li><span class="k">การคำนวณ</span><span class="v">256 counters ต่อบล็อก · O(n)</span></li>
-        <li><span class="k">ความเป็นส่วนตัว</span><span class="v">ไฟล์อยู่ในแท็บนี้เท่านั้น · file stays in this tab</span></li>
-        <li><span class="k">กราฟ</span><span class="v">แสดงสูงสุด 512 บล็อกแรก</span></li>
+        <li><span class="k">Computation</span><span class="v">256 counters per block · O(n)</span></li>
+        <li><span class="k">Privacy</span><span class="v">The file stays in this tab.</span></li>
+        <li><span class="k">Chart</span><span class="v">Shows the first 512 blocks at most</span></li>
       </ul>
-      <p class="muted" style="margin-top:12px">อ่านเพิ่ม: <a href="../guides/check-if-exe-packed.html">ดูว่า .exe ถูก pack หรือไม่</a> · เครื่องมือที่เกี่ยวข้อง: <a href="pe-header-viewer.html">pe header viewer</a>, <a href="strings-extractor.html">strings extractor</a></p>
+      <p class="muted" style="margin-top:12px">Read more: <a href="../guides/check-if-exe-packed.html">Is this .exe packed?</a> · Related tools: <a href="pe-header-viewer.html">pe header viewer</a>, <a href="strings-extractor.html">strings extractor</a></p>
     </div>
   </div>
 
-  <p class="back"><a class="btn" href="index.html">← กลับไปหน้า tools</a></p>
+  <p class="back"><a class="btn" href="index.html">← Back to tools</a></p>
 </main>
 
 <footer class="site-footer">
   <span>STEMTV.exe</span>
-  <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+  <span class="muted"><a href="../privacy.html">Privacy</a> · © <span id="year">2026</span> STEMTV CH</span>
   <nav class="footer-nav" aria-label="site links">
+    <a href="../about.html">about</a>
+    <a href="../index.html#projects">projects</a>
     <a href="../tools/index.html">tools</a>
-    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../guides/index.html">guides</a>
+    <a href="../stemtv-exe.html">STEMTV.EXE</a>
+    <a href="../updates.html">updates</a>
+    <a href="../faq.html">FAQ</a>
     <a href="../guides/find-aob-pattern.html">AOB pattern</a>
     <a href="../guides/cheat-engine-aob-scan.html">AOB scan</a>
     <a href="../guides/pe-file-basics.html">PE basics</a>
     <a href="../guides/check-if-exe-packed.html">packed exe</a>
     <a href="../guides/ai-reverse-engineering-tools.html">AI RE tools</a>
     <a href="../guides/ghidra-mcp-setup.html">GhidraMCP setup</a>
-    <a href="../projects/stemtv-exe.html">STEMTV.exe project</a>
+    <a href="../tools/base64-hex.html">base64/hex</a>
+    <a href="../projects/stemtv-exe.html">stemtv-site</a>
     <a href="../projects/recovered-source.html">recovered_source</a>
     <a href="../projects/isle-menu.html">isle-menu</a>
     <a href="../projects/crackme-practice.html">crackme practice</a>
@@ -209,7 +216,7 @@ function peSections(d) {
     var o = table + i * 40;
     if (o + 40 > d.length) break;
     list.push({
-      name: readName(d, o, 8) || '(ไม่มีชื่อ)',
+      name: readName(d, o, 8) || '(no name)',
       rawsize: u32(d, o + 16),
       rawptr: u32(d, o + 20)
     });
@@ -218,9 +225,9 @@ function peSections(d) {
 }
 
 function verdictFor(h) {
-  if (h >= 7.2) return { cls: 'high', text: 'น่าจะ packed หรือ encrypted — ไบต์กระจายตัวสม่ำเสมอเกือบเต็ม 8 บิต' };
-  if (h >= 6.5) return { cls: 'mid', text: 'ค่อนข้างสุ่ม — อาจเป็นโค้ดที่คอมไพล์แล้ว หรือข้อมูลที่บีบอัดบางส่วน ควรดู section กับ strings ประกอบ' };
-  return { cls: 'low', text: 'ดูเป็นไฟล์ปกติ — ข้อมูลยังมีแบบแผน ซ้ำกัน หรือเป็นข้อความอยู่' };
+  if (h >= 7.2) return { cls: 'high', text: 'likely packed or encrypted: bytes are spread out almost evenly across 8 bits' };
+  if (h >= 6.5) return { cls: 'mid', text: 'fairly random: could be dense compiled code or partly compressed data. Check the sections and strings too.' };
+  return { cls: 'low', text: 'looks normal: the data still has patterns, repeats or readable text' };
 }
 
 function bootEntropy() {
@@ -257,11 +264,11 @@ function bootEntropy() {
     var blockSize = parseInt(blockSel.value, 10);
 
     summary.textContent = '';
-    summary.appendChild(row('ไฟล์', fileName));
-    summary.appendChild(row('ขนาด', d.length.toLocaleString('en-US') + ' bytes'));
-    summary.appendChild(row('entropy ทั้งไฟล์', whole.h.toFixed(4) + ' / 8'));
-    summary.appendChild(row('ไบต์ที่พบ', whole.distinct + ' จาก 256 ค่า'));
-    summary.appendChild(row('จำนวนบล็อก', Math.ceil(d.length / blockSize).toLocaleString('en-US') + ' × ' + blockSize + ' bytes'));
+    summary.appendChild(row('file', fileName));
+    summary.appendChild(row('size', d.length.toLocaleString('en-US') + ' bytes'));
+    summary.appendChild(row('whole-file entropy', whole.h.toFixed(4) + ' / 8'));
+    summary.appendChild(row('distinct bytes', whole.distinct + ' of 256 values'));
+    summary.appendChild(row('blocks', Math.ceil(d.length / blockSize).toLocaleString('en-US') + ' × ' + blockSize + ' bytes'));
 
     var v = verdictFor(whole.h);
     verdict.className = 'ent-verdict ' + v.cls;
@@ -284,8 +291,8 @@ function bootEntropy() {
       chart.appendChild(bar);
     }
     chartNote.textContent = blocks > shown
-      ? 'แสดง ' + shown + ' จาก ' + blocks.toLocaleString('en-US') + ' บล็อก (บล็อกแรกถึงบล็อกที่ ' + shown + ')'
-      : 'แสดงครบ ' + blocks.toLocaleString('en-US') + ' บล็อก';
+      ? 'showing ' + shown + ' of ' + blocks.toLocaleString('en-US') + ' blocks (first to block ' + shown + ')'
+      : 'all ' + blocks.toLocaleString('en-US') + ' blocks shown';
 
     var secs = peSections(d);
     if (secs) {
@@ -315,19 +322,19 @@ function bootEntropy() {
 
     result.hidden = false;
     status.className = 'tool-status';
-    status.textContent = 'วัดเสร็จ: entropy ' + whole.h.toFixed(4) + ' จาก ' + d.length.toLocaleString('en-US') + ' ไบต์';
+    status.textContent = 'done: entropy ' + whole.h.toFixed(4) + ' over ' + d.length.toLocaleString('en-US') + ' bytes';
   }
 
   fileInput.addEventListener('change', function () {
     var file = fileInput.files && fileInput.files[0];
     if (!file) return;
     status.className = 'tool-status';
-    status.textContent = 'กำลังอ่าน ' + file.name + ' ...';
+    status.textContent = 'reading ' + file.name + ' ...';
     var reader = new FileReader();
-    reader.onerror = function () { fail('อ่านไฟล์ไม่สำเร็จ'); };
+    reader.onerror = function () { fail('could not read the file'); };
     reader.onload = function () {
       current = new Uint8Array(reader.result);
-      if (!current.length) { fail('ไฟล์ว่าง ไม่มีไบต์ให้วัด'); return; }
+      if (!current.length) { fail('the file is empty, no bytes to measure'); return; }
       render(file.name);
     };
     reader.readAsArrayBuffer(file);
