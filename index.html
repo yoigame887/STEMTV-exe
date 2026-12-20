@@ -50,6 +50,7 @@
     <a href="#about">about</a>
     <a href="#projects">projects</a>
     <a href="tools/index.html">tools</a>
+    <a href="#guides">guides</a>
     <a href="#links">links</a>
   </nav>
 </header>
@@ -123,6 +124,18 @@
         <span class="meta">windows / PE</span>
         <span class="card-more">เปิดเครื่องมือ →</span>
       </a>
+      <a class="card" href="tools/pe-rva-converter.html">
+        <h3>pe rva converter</h3>
+        <p>แปลง RVA เป็น file offset และกลับกันจาก section header</p>
+        <span class="meta">windows / PE</span>
+        <span class="card-more">เปิดเครื่องมือ →</span>
+      </a>
+      <a class="card" href="tools/xor-encoder.html">
+        <h3>xor encoder</h3>
+        <p>XOR ข้อความหรือไฟล์ด้วยคีย์ hex หรือ ascii</p>
+        <span class="meta">crypto / encoding</span>
+        <span class="card-more">เปิดเครื่องมือ →</span>
+      </a>
       <a class="card" href="tools/hash-encode.html">
         <h3>hash &amp; encode</h3>
         <p>SHA-1/256/512, base64, hex, URL และ XOR</p>
@@ -137,6 +150,25 @@
       </a>
     </div>
     <p style="margin:18px 0 0"><a class="btn" href="tools/index.html">ดู tools ทั้งหมด →</a></p>
+  </section>
+
+  <section id="guides" class="section">
+    <h2>guides</h2>
+    <p class="muted" style="margin:-6px 0 18px;font-size:14px">บทความภาษาไทยเรื่อง reverse engineering และโครงสร้างไฟล์ อ่านฟรี ไม่ต้องสมัคร</p>
+    <div class="cards">
+      <a class="card" href="guides/find-aob-pattern.html">
+        <h3>หา AOB pattern ด้วย Cheat Engine + IDA Free</h3>
+        <p>ตั้งแต่หา address, ดู instruction, เลือกไบต์ที่มั่นคง ไปจนถึงทดสอบ signature</p>
+        <span class="meta">guide</span>
+        <span class="card-more">อ่านบทความ →</span>
+      </a>
+      <a class="card" href="guides/pe-file-basics.html">
+        <h3>โครงสร้างไฟล์ PE คืออะไร</h3>
+        <p>DOS header, NT headers, sections และเหตุผลที่ RVA ไม่เท่ากับ file offset</p>
+        <span class="meta">guide</span>
+        <span class="card-more">อ่านบทความ →</span>
+      </a>
+    </div>
   </section>
 
   <section id="links" class="section">

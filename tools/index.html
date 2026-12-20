@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tools | เครื่องมือ RE และ security ใช้ฟรีในเบราว์เซอร์ | STEMTV.exe</title>
-<meta name="description" content="รวมเครื่องมือ reverse engineering และ security ที่ใช้ฟรีในเบราว์เซอร์: สร้าง AOB signature, อ่าน PE header, แฮชและ encode, ดึง strings จากไฟล์ ทำงานในเครื่องทั้งหมด ไม่มีการอัปโหลด | Free browser tools for reverse engineering and security.">
+<meta name="description" content="รวมเครื่องมือ reverse engineering และ security ที่ใช้ฟรีในเบราว์เซอร์: สร้าง AOB signature, อ่าน PE header, แปลง RVA เป็น file offset, เข้ารหัส XOR, แฮชและ encode, ดึง strings จากไฟล์ ทำงานในเครื่องทั้งหมด ไม่มีการอัปโหลด | Free browser tools for reverse engineering and security.">
 <meta name="author" content="STEMTV CH">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/tools/">
@@ -84,6 +84,18 @@
     <a class="card" href="hash-encode.html">
       <h3>hash &amp; encode</h3>
       <p>แฮช SHA-1/256/512 ของข้อความและไฟล์, base64, hex, URL encode/decode และ XOR ด้วยคีย์ hex</p>
+      <span class="meta">crypto / encoding</span>
+      <span class="card-more">เปิดเครื่องมือ →</span>
+    </a>
+    <a class="card" href="pe-rva-converter.html">
+      <h3>pe rva converter</h3>
+      <p>แปลง RVA เป็น file offset และกลับกันจาก section header ของไฟล์ PE พร้อม image base และตาราง section</p>
+      <span class="meta">windows / PE</span>
+      <span class="card-more">เปิดเครื่องมือ →</span>
+    </a>
+    <a class="card" href="xor-encoder.html">
+      <h3>xor encoder</h3>
+      <p>XOR ข้อความหรือไฟล์ทั้งไฟล์ด้วยคีย์ hex หรือ ascii แสดงผลเป็น hex และ printable ดาวน์โหลดผลได้</p>
       <span class="meta">crypto / encoding</span>
       <span class="card-more">เปิดเครื่องมือ →</span>
     </a>

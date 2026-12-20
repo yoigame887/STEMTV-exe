@@ -37,6 +37,30 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://yoigame887.github.io/STEMTV-exe/tools/pe-rva-converter.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yoigame887.github.io/STEMTV-exe/tools/xor-encoder.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yoigame887.github.io/STEMTV-exe/guides/find-aob-pattern.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yoigame887.github.io/STEMTV-exe/guides/pe-file-basics.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://yoigame887.github.io/STEMTV-exe/projects/stemtv-exe.html</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>

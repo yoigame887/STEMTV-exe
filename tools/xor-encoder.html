@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XOR Encoder | เข้ารหัสและถอดรหัส XOR ด้วยคีย์ hex หรือ ascii | STEMTV.exe</title>
+<meta name="description" content="เข้ารหัสและถอดรหัส XOR ข้อความหรือไฟล์ ด้วยคีย์ hex หรือ ascii แสดงผลเป็น hex และ printable ดาวน์โหลดผลได้ ทำงานในเบราว์เซอร์ ไม่มีการอัปโหลด | XOR encoder and decoder for text and files, client-side.">
+<meta name="author" content="STEMTV CH">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/tools/xor-encoder.html">
+<meta name="theme-color" content="#0b0f0d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STEMTV.exe">
+<meta property="og:title" content="XOR Encoder | STEMTV.exe">
+<meta property="og:description" content="XOR ข้อความหรือไฟล์ด้วยคีย์ hex หรือ ascii แสดง Hex และ printable">
+<meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/tools/xor-encoder.html">
+<meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="XOR Encoder | STEMTV.exe">
+<meta name="twitter:description" content="เข้ารหัสและถอดรหัส XOR ด้วยคีย์ hex หรือ ascii ในเบราว์เซอร์">
+
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "XOR Encoder",
+  "description": "เข้ารหัสและถอดรหัส XOR ของข้อความและไฟล์ด้วยคีย์ hex หรือ ascii พร้อมผลลัพธ์ hex และ printable",
+  "url": "https://yoigame887.github.io/STEMTV-exe/tools/xor-encoder.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "ต้องใช้ JavaScript และ File API",
+  "inLanguage": "th",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "THB" },
+  "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
+  "isPartOf": { "@type": "WebSite", "name": "STEMTV.exe", "url": "https://yoigame887.github.io/STEMTV-exe/" }
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8870098751318400"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
+  <nav aria-label="เมนูหลัก">
+    <a href="../index.html#about">about</a>
+    <a href="../index.html#projects">projects</a>
+    <a href="index.html">tools</a>
+    <a href="../index.html#links">links</a>
+  </nav>
+</header>
+
+<main id="top" class="project-page">
+  <p class="crumbs"><a href="../index.html">STEMTV.exe</a><span class="sep">/</span><a href="index.html">tools</a><span class="sep">/</span><span class="current">xor-encoder</span></p>
+
+  <p class="tag">// tools</p>
+  <h1 class="project-title">XOR Encoder</h1>
+  <p class="tagline">XOR ข้อความหรือไฟล์ทั้งไฟล์ด้วยคีย์ hex หรือ ascii แล้วดูผลเป็น hex และ printable</p>
+  <p class="tagline muted">XOR text or a whole file with a hex or ascii key.</p>
+
+  <p class="tool-note">XOR เป็นการดำเนินการแบบสมมาตร ใช้ปุ่มเดิมกับผลลัพธ์ก็จะได้ข้อมูลเดิมกลับมา ไฟล์ที่เลือกถูกอ่านในแท็บนี้เท่านั้น ไม่มีการอัปโหลด</p>
+
+  <div class="window tool">
+    <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">xor-encoder</span></div>
+    <div class="window-body">
+
+      <div class="row" style="margin-bottom:14px">
+        <div class="field">
+          <label for="x-mode">ข้อมูลต้นทาง</label>
+          <select id="x-mode" aria-label="เลือกชนิดข้อมูลต้นทาง">
+            <option value="text">ข้อความ (UTF-8)</option>
+            <option value="file">ไฟล์</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="x-keymode">รูปแบบคีย์</label>
+          <select id="x-keymode" aria-label="รูปแบบคีย์">
+            <option value="hex">hex (เช่น 4B6579)</option>
+            <option value="ascii">ascii (เช่น Key)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="x-key">คีย์</label>
+          <input id="x-key" type="text" value="4B6579" spellcheck="false" aria-label="คีย์สำหรับ XOR">
+        </div>
+      </div>
+
+      <div id="x-text-wrap">
+        <div class="field">
+          <label for="x-text">ข้อความ</label>
+          <textarea id="x-text" spellcheck="false" aria-label="ข้อความสำหรับ XOR">STEMTV.exe</textarea>
+        </div>
+        <div class="field">
+          <label for="x-hexsrc">หรือวาง hex ที่ต้องการถอดรหัส (ใช้แทนข้อความ)</label>
+          <textarea id="x-hexsrc" spellcheck="false" placeholder="48 45 4C 4C 4F" aria-label="hex ต้นทาง"></textarea>
+        </div>
+      </div>
+
+      <div id="x-file-wrap" hidden>
+        <div class="field">
+          <label for="x-file">ไฟล์ (อ่านทั้งไฟล์ ไม่มีการอัปโหลด)</label>
+          <input id="x-file" type="file" aria-label="เลือกไฟล์สำหรับ XOR">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" type="button" id="x-go">XOR / แปลง</button>
+        <button class="btn" type="button" id="x-copy-hex">คัดลอก hex</button>
+        <button class="btn" type="button" id="x-copy-print">คัดลอก printable</button>
+        <button class="btn" type="button" id="x-download">ดาวน์โหลดผลลัพธ์ (.bin)</button>
+      </div>
+
+      <p class="tool-status" id="x-status" role="status" aria-live="polite"></p>
+
+      <div class="field">
+        <label for="x-out-hex">ผลลัพธ์ hex</label>
+        <textarea id="x-out-hex" spellcheck="false" readonly aria-label="ผลลัพธ์ hex"></textarea>
+      </div>
+      <div class="field">
+        <label for="x-out-print">ผลลัพธ์ printable (ไบต์ที่พิมพ์ไม่ได้แสดงเป็น .)</label>
+        <textarea id="x-out-print" spellcheck="false" readonly aria-label="ผลลัพธ์ printable"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="window" style="margin-top:18px">
+    <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">notes.txt</span></div>
+    <div class="window-body">
+      <p>คีย์จะวนซ้ำจนครบข้อมูล คีย์ hex ต้องมีจำนวนตัวอักษรเป็นเลขคู่ ถ้าต้องการถอดข้อมูลที่ได้จากโปรแกรมอื่น ให้วาง hex ในช่อง hex ต้นทางแล้วกดปุ่มเดิม</p>
+      <p class="muted">XOR is symmetric, so the same key decodes the output. The key repeats over the data.</p>
+      <ul class="facts">
+        <li><span class="k">ใช้กับ</span><span class="v">ข้อความ, hex ที่วางมา, ไฟล์ทั้งไฟล์</span></li>
+        <li><span class="k">ความเป็นส่วนตัว</span><span class="v">ข้อมูลอยู่ในแท็บนี้เท่านั้น · stays in this tab</span></li>
+      </ul>
+      <p class="muted" style="margin-top:12px">เครื่องมือที่เกี่ยวข้อง: <a href="hash-encode.html">hash &amp; encode</a> · <a href="strings-extractor.html">strings extractor</a></p>
+    </div>
+  </div>
+
+  <p class="back"><a class="btn" href="index.html">← กลับไปหน้า tools</a></p>
+</main>
+
+<footer class="site-footer">
+  <span>STEMTV.exe</span>
+  <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+</footer>
+
+<script src="../script.js" defer></script>
+<script>
+function toHex(bytes) {
+  var out = '';
+  for (var i = 0; i < bytes.length; i++) out += ('0' + bytes[i].toString(16)).slice(-2).toUpperCase();
+  return out;
+}
+
+function spacedHex(bytes) {
+  var parts = [];
+  for (var i = 0; i < bytes.length; i++) parts.push(('0' + bytes[i].toString(16)).slice(-2).toUpperCase());
+  return parts.join(' ');
+}
+
+function fromHex(str) {
+  var raw = String(str).trim();
+  if (!raw) return new Uint8Array(0);
+  if (!/^(?:0x)?[0-9a-fA-F]{2}(?:[\s,]*(?:0x)?[0-9a-fA-F]{2})*$/.test(raw)) {
+    throw new Error('hex ไม่ถูกต้อง (ต้องเป็นคู่อย่าง 48 8B หรือ 488B)');
+  }
+  var s = raw.replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+  var out = new Uint8Array(s.length / 2);
+  for (var i = 0; i < out.length; i++) out[i] = parseInt(s.substr(i * 2, 2), 16);
+  return out;
+}
+
+function printable(bytes) {
+  var s = '';
+  for (var i = 0; i < bytes.length; i++) {
+    var b = bytes[i];
+    s += (b >= 0x20 && b <= 0x7e) ? String.fromCharCode(b) : '.';
+  }
+  return s;
+}
+
+function xorBytes(bytes, key) {
+  if (!key.length) throw new Error('คีย์ว่าง');
+  var out = new Uint8Array(bytes.length);
+  for (var i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ key[i % key.length];
+  return out;
+}
+
+function utf8Bytes(text) { return new TextEncoder().encode(text); }
+
+function bootXor() {
+  var mode = document.getElementById('x-mode');
+  var keyMode = document.getElementById('x-keymode');
+  var keyInput = document.getElementById('x-key');
+  var textWrap = document.getElementById('x-text-wrap');
+  var fileWrap = document.getElementById('x-file-wrap');
+  var textArea = document.getElementById('x-text');
+  var hexSrc = document.getElementById('x-hexsrc');
+  var fileInput = document.getElementById('x-file');
+  var outHex = document.getElementById('x-out-hex');
+  var outPrint = document.getElementById('x-out-print');
+  var status = document.getElementById('x-status');
+  var lastBytes = null;
+  var fileName = 'xor-output.bin';
+
+  function setStatus(msg, isErr) {
+    status.textContent = msg;
+    status.className = isErr ? 'tool-status err' : 'tool-status';
+  }
+
+  function copyText(text, okMsg) {
+    if (!text) { setStatus('ยังไม่มีผลลัพธ์ให้คัดลอก', true); return; }
+    function done() { setStatus(okMsg); }
+    function fail() { setStatus('คัดลอกไม่ได้ ให้เลือกข้อความแล้วกด Ctrl+C', true); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? done() : fail(); } catch (e) { fail(); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+
+  function readKey() {
+    var raw = keyInput.value;
+    if (keyMode.value === 'hex') {
+      var k = fromHex(raw);
+      if (!k.length) throw new Error('คีย์ hex ว่าง');
+      return k;
+    }
+    var bytes = utf8Bytes(raw);
+    if (!bytes.length) throw new Error('คีย์ว่าง');
+    return bytes;
+  }
+
+  function show(bytes, label) {
+    lastBytes = bytes;
+    var hex = spacedHex(bytes);
+    outHex.value = hex;
+    outPrint.value = printable(bytes);
+    setStatus(label + ' · ' + bytes.length.toLocaleString('en-US') + ' ไบต์');
+  }
+
+  function run() {
+    try {
+      var key = readKey();
+      var src;
+      if (mode.value === 'file') {
+        if (!lastBytes || !fileInput.files || !fileInput.files[0]) {
+          setStatus('เลือกไฟล์ก่อนแล้วกดปุ่ม XOR', true);
+          return;
+        }
+        src = lastBytes;
+      } else if (hexSrc.value.trim()) {
+        src = fromHex(hexSrc.value);
+      } else {
+        src = utf8Bytes(textArea.value);
+      }
+      var res = xorBytes(src, key);
+      show(res, 'XOR แล้ว');
+    } catch (e) {
+      setStatus('ผิดพลาด: ' + e.message, true);
+    }
+  }
+
+  mode.addEventListener('change', function () {
+    var isFile = mode.value === 'file';
+    fileWrap.hidden = !isFile;
+    textWrap.hidden = isFile;
+    lastBytes = null;
+    outHex.value = '';
+    outPrint.value = '';
+    setStatus(isFile ? 'เลือกไฟล์แล้วกดปุ่ม XOR' : 'พิมพ์ข้อความแล้วกดปุ่ม XOR');
+  });
+
+  fileInput.addEventListener('change', function () {
+    var f = fileInput.files && fileInput.files[0];
+    if (!f) return;
+    fileName = f.name + '.xor.bin';
+    setStatus('กำลังอ่าน ' + f.name + ' ...');
+    var reader = new FileReader();
+    reader.onerror = function () { setStatus('อ่านไฟล์ไม่สำเร็จ', true); };
+    reader.onload = function () {
+      lastBytes = new Uint8Array(reader.result);
+      setStatus('อ่าน ' + f.name + ' แล้ว (' + lastBytes.length.toLocaleString('en-US') + ' ไบต์) กดปุ่ม XOR');
+      outHex.value = '';
+      outPrint.value = '';
+    };
+    reader.readAsArrayBuffer(f);
+  });
+
+  document.getElementById('x-go').addEventListener('click', run);
+  document.getElementById('x-copy-hex').addEventListener('click', function () { copyText(outHex.value, 'คัดลอก hex แล้ว'); });
+  document.getElementById('x-copy-print').addEventListener('click', function () { copyText(outPrint.value, 'คัดลอก printable แล้ว'); });
+
+  document.getElementById('x-download').addEventListener('click', function () {
+    if (!lastBytes) { setStatus('ยังไม่มีผลลัพธ์ให้ดาวน์โหลด', true); return; }
+    var blob = new Blob([mode.value === 'file' ? lastBytes : lastBytes], { type: 'application/octet-stream' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = mode.value === 'file' ? fileName : 'xor-output.bin';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    setStatus('ดาวน์โหลดแล้ว');
+  });
+
+  keyMode.addEventListener('change', function () {
+    keyInput.value = keyMode.value === 'hex' ? '4B6579' : 'Key';
+  });
+
+  run();
+}
+
+if (typeof document !== 'undefined') bootXor();
+</script>
+</body>
+</html>
