@@ -1,0 +1,41 @@
+# STEMTV.exe
+
+> Portfolio and free browser tools for reverse engineering, Windows internals and security research, by STEMTV CH.
+> All tools run client-side in the browser. No file is uploaded. No account is needed.
+> Pages are in Thai and English. Canonical host: https://yoigame887.github.io/STEMTV-exe/
+
+## Tools
+- [Tools hub](https://yoigame887.github.io/STEMTV-exe/tools/): index of every free browser tool.
+- [AOB pattern generator](https://yoigame887.github.io/STEMTV-exe/tools/aob-pattern-generator.html): turn hex bytes into an AOB signature with wildcards.
+- [PE header viewer](https://yoigame887.github.io/STEMTV-exe/tools/pe-header-viewer.html): read DOS/NT headers, entry point, image size and the section table of a .exe or .dll.
+- [PE RVA converter](https://yoigame887.github.io/STEMTV-exe/tools/pe-rva-converter.html): convert between RVA and file offset using the real section headers.
+- [File entropy calculator](https://yoigame887.github.io/STEMTV-exe/tools/file-entropy.html): Shannon entropy for the whole file, per PE section and per block, with a bar chart and a packed/not-packed verdict.
+- [Strings extractor](https://yoigame887.github.io/STEMTV-exe/tools/strings-extractor.html): pull ASCII and UTF-16LE strings out of a file.
+- [Hash & encode](https://yoigame887.github.io/STEMTV-exe/tools/hash-encode.html): SHA-1/256/512, base64, hex, URL encoding.
+- [Base64 / hex converter](https://yoigame887.github.io/STEMTV-exe/tools/base64-hex.html): convert between UTF-8 text, Base64 and hex in all directions.
+- [XOR encoder](https://yoigame887.github.io/STEMTV-exe/tools/xor-encoder.html): XOR text or a whole file with a hex or ASCII key.
+- [MCP config generator](https://yoigame887.github.io/STEMTV-exe/tools/mcp-config-generator.html): build an MCP server config for Claude Code, Claude Desktop, Codex or Cursor.
+
+## Guides
+- [Find an AOB pattern with Cheat Engine and IDA Free](https://yoigame887.github.io/STEMTV-exe/guides/find-aob-pattern.html): locate an address, read the instruction, choose stable bytes, test the signature.
+- [Scan AOB in Cheat Engine, step by step](https://yoigame887.github.io/STEMTV-exe/guides/cheat-engine-aob-scan.html): Array of Bytes scan, picking results, checking neighbouring bytes, building a wildcard pattern.
+- [PE file basics](https://yoigame887.github.io/STEMTV-exe/guides/pe-file-basics.html): DOS header, NT headers, sections, and why RVA is not a file offset.
+- [Is this .exe packed?](https://yoigame887.github.io/STEMTV-exe/guides/check-if-exe-packed.html): five signals, from entropy per section to missing imports and strings.
+- [AI reverse engineering tools compared, December 2026](https://yoigame887.github.io/STEMTV-exe/guides/ai-reverse-engineering-tools.html): REA, GhidraMCP, ghidra-mcp, ida-pro-mcp, Hex-Rays ida-mcp, Binary Ninja MCP, GhidrAssist and ReVa.
+- [GhidraMCP setup with Claude Code on Windows](https://yoigame887.github.io/STEMTV-exe/guides/ghidra-mcp-setup.html): install Ghidra 12.1.4, load the extension, run the bridge, add the server, fix common errors.
+
+## Projects
+- [STEMTV.exe](https://yoigame887.github.io/STEMTV-exe/projects/stemtv-exe.html): the site and the tooling around it.
+- [recovered_source](https://yoigame887.github.io/STEMTV-exe/projects/recovered-source.html): study of source code recovered from a binary.
+- [isle-menu](https://yoigame887.github.io/STEMTV-exe/projects/isle-menu.html): a private test menu, on the author's own machine.
+- [crackme practice](https://yoigame887.github.io/STEMTV-exe/projects/crackme-practice.html): graded binary cracking exercises.
+
+## Site
+- [Home](https://yoigame887.github.io/STEMTV-exe/): about, projects, tools, guides, links.
+- [Privacy](https://yoigame887.github.io/STEMTV-exe/privacy.html): what the site stores and what Google AdSense cookies mean.
+- [Sitemap](https://yoigame887.github.io/STEMTV-exe/sitemap.xml)
+
+## Notes for parsers
+- Every tool page is a single HTML file with inline JavaScript. No build step, no framework, no external script except the AdSense loader.
+- Facts about third-party AI reverse engineering projects are checked against each repository and release page; where a project does not state a value, the page says "not stated".
+- Contact and source: https://github.com/yoigame887

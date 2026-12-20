@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI reverse engineering tools compared (December 2026) | STEMTV.exe</title>
+<meta name="description" content="Side-by-side table of AI reverse engineering tools as of December 2026: REA, GhidraMCP, ghidra-mcp, ida-pro-mcp, Hex-Rays ida-mcp, Binary Ninja MCP, GhidrAssist and ReVa. Host tool, MCP transport, supported versions, license and what each one does best, with sources.">
+<meta name="author" content="STEMTV CH">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/guides/ai-reverse-engineering-tools.html">
+<meta name="theme-color" content="#0b0f0d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="STEMTV.exe">
+<meta property="og:title" content="AI reverse engineering tools compared (December 2026)">
+<meta property="og:description" content="REA, GhidraMCP, ghidra-mcp, ida-pro-mcp, Hex-Rays ida-mcp, Binary Ninja MCP, GhidrAssist and ReVa in one table, with transport, versions and license.">
+<meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/guides/ai-reverse-engineering-tools.html">
+<meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI reverse engineering tools compared (December 2026)">
+<meta name="twitter:description" content="Eight AI RE tools, their host tool, transport, versions and license">
+
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI reverse engineering tools compared: December 2026",
+  "description": "Comparison of AI reverse engineering tools in December 2026: REA, GhidraMCP, ghidra-mcp, ida-pro-mcp, Hex-Rays ida-mcp, Binary Ninja MCP, GhidrAssist and ReVa, with host tool, MCP transport, supported versions, license and limits.",
+  "url": "https://yoigame887.github.io/STEMTV-exe/guides/ai-reverse-engineering-tools.html",
+  "inLanguage": "en",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
+  "publisher": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
+  "isPartOf": { "@type": "WebSite", "name": "STEMTV.exe", "url": "https://yoigame887.github.io/STEMTV-exe/" },
+  "mainEntityOfPage": "https://yoigame887.github.io/STEMTV-exe/guides/ai-reverse-engineering-tools.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which AI reverse engineering tool should I start with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with GhidraMCP (LaurieWired) if you want the shortest setup: one extension zip, one Python server, Ghidra 12.1.4. Move to ghidra-mcp (bethington) or ReVa when you need write access, many tools, or headless runs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an LLM decompile a binary correctly on its own?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The decompiled pseudocode comes from Ghidra, IDA or Binary Ninja. The model only reads and explains it. Names, types and purpose can be wrong, so every result must be checked against the disassembly and the data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do these tools need an internet connection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The disassembler and the MCP server run locally. The model can be local (Ollama, LM Studio) or remote. GhidrAssist works with any OpenAI v1 compatible endpoint, so a local server is an option."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is IDA Free enough for MCP work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not for mrexodia ida-pro-mcp, which states that IDA Free is not supported and needs IDA Pro 8.3 or newer. The official Hex-Rays ida-mcp needs IDA 9.4 or newer with idalib, and lists Home, Pro and Classroom."
+      }
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8870098751318400"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
+  <nav aria-label="Main menu">
+    <a href="../index.html#about">about</a>
+    <a href="../index.html#projects">projects</a>
+    <a href="../tools/index.html">tools</a>
+    <a href="../index.html#links">links</a>
+  </nav>
+</header>
+
+<main id="top" class="project-page">
+  <p class="crumbs"><a href="../index.html">STEMTV.exe</a><span class="sep">/</span><a href="../index.html#guides">guides</a><span class="sep">/</span><span class="current">ai-reverse-engineering-tools</span></p>
+
+  <p class="tag">// guides</p>
+  <h1 class="project-title">AI reverse engineering tools compared</h1>
+  <p class="tagline">Eight projects, one table, facts checked against each repository in December 2026</p>
+
+  <p class="article-meta">2026-12-20 · about 12 minutes · by STEMTV CH</p>
+
+  <div class="article-body">
+    <p class="article-note">Every number and version below comes from the project repository, its release page or its documentation. Where a project does not state something, the table says "not stated" instead of a guess.</p>
+
+    <h2>What these tools are</h2>
+    <p>All of them are glue between a binary analysis tool (Ghidra, IDA, Binary Ninja, Hopper) and a language model. The disassembler does the real work: it loads the file, builds a database, finds functions, and decompiles them. The MCP server exposes that database as a small set of callable tools.</p>
+    <p>MCP means Model Context Protocol. An agent connects to the server, asks for a function list, asks for decompiled code, asks for cross references, and writes names and comments back. The model never sees the binary itself. It sees what the tool returns.</p>
+
+    <h2>The table</h2>
+    <div class="table-wrap">
+      <table class="sections">
+        <thead>
+          <tr>
+            <th scope="col">project</th>
+            <th scope="col">host tool</th>
+            <th scope="col">transport</th>
+            <th scope="col">versions</th>
+            <th scope="col">license</th>
+            <th scope="col">stands out for</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="nm">REA<br><span class="muted">morluto/rea</span></td>
+            <td>Ghidra, IDA, Hopper. Also JavaScript, Electron, .NET, Android APK and browser targets</td>
+            <td>stdio (<code>rea mcp</code>)</td>
+            <td>Ghidra 12.2+, IDA verified profiles, Hopper 12+ on macOS/Linux. Node 22.23.4+, 24.22.1+ or 26.12.1+. Release 7.2.0 on 2026-12-16</td>
+            <td>MIT</td>
+            <td>One server for native, JavaScript and .NET. Ships an agent skill and says where each finding came from</td>
+          </tr>
+          <tr>
+            <td class="nm">GhidraMCP<br><span class="muted">LaurieWired</span></td>
+            <td>Ghidra</td>
+            <td>stdio, streamable HTTP</td>
+            <td>Ghidra 12.1.4. Python 3.10+ or uv. Headless mode needs Python 3.10-3.13 and PyGhidra</td>
+            <td>Apache-2.0</td>
+            <td>Shortest setup: one extension zip, one Python server, one <code>claude mcp add</code> line. Tool count not stated in the README</td>
+          </tr>
+          <tr>
+            <td class="nm">ghidra-mcp<br><span class="muted">bethington</span></td>
+            <td>Ghidra, GUI plugin or headless server, plus Docker</td>
+            <td>stdio, streamable HTTP, SSE (marked deprecated)</td>
+            <td>Ghidra 12.2, Java 25, Python 3.10+. The extension loads only in the exact Ghidra version it was built for. Release 7.2.0</td>
+            <td>Apache-2.0</td>
+            <td>227 tools, P-code emulation, live debugger, batch calls, Ghidra Server integration, lazy tool loading</td>
+          </tr>
+          <tr>
+            <td class="nm">ida-pro-mcp<br><span class="muted">mrexodia</span></td>
+            <td>IDA Pro</td>
+            <td>stdio, streamable HTTP, SSE</td>
+            <td>IDA Pro 8.3+ (9 recommended). IDA Free not supported. Python 3.11+. Commit 127f4da on 2026-12-02</td>
+            <td>MIT</td>
+            <td>88 tools including writes and debugger tools. Typed tools such as <code>decompile</code>, <code>xrefs_to</code>, <code>patch_asm</code>. Headless path is <code>idalib-mcp</code></td>
+          </tr>
+          <tr>
+            <td class="nm">ida-mcp<br><span class="muted">Hex-Rays official</span></td>
+            <td>IDA, GUI plugin or idalib</td>
+            <td>stdio, streamable HTTP</td>
+            <td>IDA 9.4+ with idalib (Home, Pro, Classroom). Python 3.11+. Release v20261207.0.1</td>
+            <td>MIT</td>
+            <td>Only 6 tools: <code>open_database</code>, <code>execute_python</code>, <code>reference</code>, <code>list_databases</code>, <code>save_database</code>, <code>close_database</code>. The agent writes IDAPython itself</td>
+          </tr>
+          <tr>
+            <td class="nm">Binary Ninja MCP</td>
+            <td>Binary Ninja</td>
+            <td>Official: HTTP in the GUI, stdio headless. Community (fosdickio): HTTP from the plugin, bridge to stdio</td>
+            <td>Official ships with GUI editions, headless binary on macOS/Linux for Commercial and Ultimate. Community needs Python 3.12+</td>
+            <td>Official: not stated, ships with Binary Ninja. Community fosdickio: GPL-3.0</td>
+            <td>Decompile, IL levels (HLIL/MLIL/LLIL), rename, comments, types. Community plugin switches between open binaries</td>
+          </tr>
+          <tr>
+            <td class="nm">GhidrAssist<br><span class="muted">symgraph</span></td>
+            <td>Ghidra, model runs inside the CodeBrowser</td>
+            <td>No MCP needed. MCP through the separate GhidrAssistMCP (SSE, HTTP)</td>
+            <td>Ghidra 11.0 minimum per README. Release zips are built per Ghidra version. Release 2.3.0 on 2026-12-12. Ghidra 12.2 zip not stated</td>
+            <td>MIT</td>
+            <td>Chat, explain, rename proposals and a semantic graph inside Ghidra. Any OpenAI v1 endpoint, so a local model works</td>
+          </tr>
+          <tr>
+            <td class="nm">ReVa<br><span class="muted">cyberkaida</span></td>
+            <td>Ghidra, plus a headless mode</td>
+            <td>Streamable HTTP on port 8080, or stdio through <code>mcp-reva</code></td>
+            <td>Ghidra 12.0+. Java 21, or Java 25 for Ghidra 12.2+. Release 7.3.2 on 2026-11-13</td>
+            <td>Apache-2.0</td>
+            <td>Small tools built to limit context rot: data-flow tracing, binary diffing, every edit in a Ghidra transaction. Ships Claude Code skills</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Two naming notes so the table is not misread. The official Binary Ninja server and the community <code>fosdickio/binary_ninja_mcp</code> are different projects with different licenses. GhidrAssist and GhidrAssistMCP are also separate repositories by the same author; the first is the in-Ghidra assistant, the second is the MCP server.</p>
+
+    <h2>How it works</h2>
+    <p>The chain has four parts and each one can fail:</p>
+    <ol>
+      <li><strong>The loader.</strong> Ghidra, IDA or Binary Ninja parses the file into a database. Packed or malformed files break here first.</li>
+      <li><strong>The extension.</strong> A plugin inside the host tool answers HTTP calls on a local port with data from the open database.</li>
+      <li><strong>The bridge.</strong> A small Python process converts MCP calls into those HTTP calls. Some projects skip it and speak MCP from inside the extension.</li>
+      <li><strong>The agent.</strong> Your client (Claude Code, Codex, Cursor, Claude Desktop) picks a tool, sends arguments, reads the result, and decides what to do next.</li>
+    </ol>
+    <p>Only step four uses the model. Everything before it is deterministic code, so the same question against the same database returns the same bytes. The model's job is to read those bytes and form a guess. That guess is the part you must check.</p>
+
+    <h2>Limits</h2>
+    <ul>
+      <li><strong>Decompiler output is already a guess.</strong> Ghidra and IDA reconstruct C from machine code. Types, struct boundaries and array sizes are often wrong before any AI sees them.</li>
+      <li><strong>The model can invent names and purpose.</strong> A function that is called <code>process_data</code> after an agent run is still the same bytes. If the name is wrong, every later question inherits the error.</li>
+      <li><strong>Writes are real.</strong> Renames, comments, types and patches go into the database, and several servers also patch instructions. Keep a copy of the database before a long session.</li>
+      <li><strong>Context limits cut whole functions.</strong> A 2000-line function does not fit. Servers that page results help, but the model still sees a slice.</li>
+      <li><strong>Version lock.</strong> Ghidra extensions load only in the exact version they were built for. bethington states this in bold, and LaurieWired pins Ghidra 12.1.4.</li>
+      <li><strong>Local does not mean offline.</strong> The server is local. The model may not be. If the binary is sensitive, point the client at a local model.</li>
+    </ul>
+    <p>A practical rule: let the agent propose, then confirm each claim against the disassembly, the strings, and the data flow. If the agent says a value comes from a config file, open that address and look.</p>
+
+    <h2>How to start</h2>
+    <p>Pick a host tool you already have. Ghidra is free, so it is the cheapest path and covers four of the eight projects above.</p>
+    <ul>
+      <li>Shortest path, no license cost: <a href="ghidra-mcp-setup.html">GhidraMCP with Claude Code on Windows, step by step</a>.</li>
+      <li>Need a config file for any client: <a href="../tools/mcp-config-generator.html">MCP config generator</a> builds the JSON and the <code>claude mcp add</code> line from the command, args and env you type.</li>
+      <li>Already running ReVa or the official IDA server: paste the URL form (<code>http://localhost:8080/mcp/message</code>) into the generator and pick the HTTP transport.</li>
+    </ul>
+
+    <h2>Sources</h2>
+    <ul>
+      <li>REA: <a href="https://github.com/morluto/rea" target="_blank" rel="noopener">github.com/morluto/rea</a>, <a href="https://rea.tools/get-started" target="_blank" rel="noopener">rea.tools</a></li>
+      <li>GhidraMCP: <a href="https://github.com/LaurieWired/GhidraMCP" target="_blank" rel="noopener">github.com/LaurieWired/GhidraMCP</a></li>
+      <li>ghidra-mcp: <a href="https://github.com/bethington/ghidra-mcp" target="_blank" rel="noopener">github.com/bethington/ghidra-mcp</a></li>
+      <li>ida-pro-mcp: <a href="https://github.com/mrexodia/ida-pro-mcp" target="_blank" rel="noopener">github.com/mrexodia/ida-pro-mcp</a></li>
+      <li>Hex-Rays ida-mcp: <a href="https://github.com/HexRaysSA/ida-mcp" target="_blank" rel="noopener">github.com/HexRaysSA/ida-mcp</a></li>
+      <li>Binary Ninja: <a href="https://docs.binary.ninja/guide/mcp.html" target="_blank" rel="noopener">docs.binary.ninja</a>, <a href="https://github.com/fosdickio/binary_ninja_mcp" target="_blank" rel="noopener">github.com/fosdickio/binary_ninja_mcp</a></li>
+      <li>GhidrAssist: <a href="https://github.com/symgraph/GhidrAssist" target="_blank" rel="noopener">github.com/symgraph/GhidrAssist</a></li>
+      <li>ReVa: <a href="https://github.com/cyberkaida/reverse-engineering-assistant" target="_blank" rel="noopener">github.com/cyberkaida/reverse-engineering-assistant</a></li>
+    </ul>
+
+    <h2>Related pages</h2>
+    <p><a href="pe-file-basics.html">PE file basics</a> explains the headers these tools read. <a href="check-if-exe-packed.html">Is this .exe packed?</a> covers the case where the loader fails. <a href="../tools/file-entropy.html">File Entropy Calculator</a> measures the file before you load it.</p>
+  </div>
+
+  <p class="back"><a class="btn" href="../index.html">← Back to home</a> <a class="btn" href="ghidra-mcp-setup.html">Set up GhidraMCP →</a></p>
+</main>
+
+<footer class="site-footer">
+  <span>STEMTV.exe</span>
+  <span class="muted"><a href="../privacy.html">Privacy</a> · © <span id="year">2026</span> STEMTV CH</span>
+</footer>
+
+<script src="../script.js" defer></script>
+</body>
+</html>

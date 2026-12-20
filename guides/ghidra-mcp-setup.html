@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GhidraMCP setup with Claude Code on Windows, step by step | STEMTV.exe</title>
+<meta name="description" content="Install GhidraMCP (LaurieWired) with Claude Code on Windows: install Ghidra 12.1.4 and Java 21, load the extension zip, check the HTTP server on port 8080, run the MCP server with uvx, add it to Claude Code, test the first call, and fix the common errors.">
+<meta name="author" content="STEMTV CH">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/guides/ghidra-mcp-setup.html">
+<meta name="theme-color" content="#0b0f0d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="STEMTV.exe">
+<meta property="og:title" content="GhidraMCP setup with Claude Code on Windows">
+<meta property="og:description" content="From a clean Windows machine to the first MCP call in Ghidra, with the errors you will hit and how to fix them.">
+<meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/guides/ghidra-mcp-setup.html">
+<meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GhidraMCP setup with Claude Code on Windows">
+<meta name="twitter:description" content="Ghidra 12.1.4, extension zip, bridge on port 8080, claude mcp add">
+
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "GhidraMCP setup with Claude Code on Windows, step by step",
+  "description": "Install GhidraMCP and connect it to Claude Code on Windows: Ghidra, Java, the extension zip, the bridge on port 8080, the MCP config and the common errors.",
+  "url": "https://yoigame887.github.io/STEMTV-exe/guides/ghidra-mcp-setup.html",
+  "inLanguage": "en",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
+  "publisher": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
+  "isPartOf": { "@type": "WebSite", "name": "STEMTV.exe", "url": "https://yoigame887.github.io/STEMTV-exe/" },
+  "mainEntityOfPage": "https://yoigame887.github.io/STEMTV-exe/guides/ghidra-mcp-setup.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which Ghidra version does GhidraMCP need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The README asks for Ghidra 12.1.4 and the release zip is built for that exact version. A different Ghidra version will refuse to load the extension."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need Python?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, if you use uv. The command uvx --from git+https://github.com/LaurieWired/GhidraMCP ghidra-mcp downloads the package and runs it. Pip needs Python 3.10 or newer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the agent see no tools in Claude Code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually Ghidra is not running, no program is open, or the plugin is not enabled under File, Configure, Developer. Check http://127.0.0.1:8080/ first."
+      }
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8870098751318400"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
+  <nav aria-label="Main menu">
+    <a href="../index.html#about">about</a>
+    <a href="../index.html#projects">projects</a>
+    <a href="../tools/index.html">tools</a>
+    <a href="../index.html#links">links</a>
+  </nav>
+</header>
+
+<main id="top" class="project-page">
+  <p class="crumbs"><a href="../index.html">STEMTV.exe</a><span class="sep">/</span><a href="../index.html#guides">guides</a><span class="sep">/</span><span class="current">ghidra-mcp-setup</span></p>
+
+  <p class="tag">// guides</p>
+  <h1 class="project-title">GhidraMCP setup with Claude Code on Windows</h1>
+  <p class="tagline">From a clean machine to the first MCP call, with the errors you will actually hit</p>
+
+  <p class="article-meta">2026-12-20 · about 10 minutes · by STEMTV CH</p>
+
+  <div class="article-body">
+    <p class="article-note">These steps follow the GhidraMCP README from LaurieWired. Run them on a binary you own or are allowed to test. Tools used: Ghidra 12.1.4, Java 21, uv, Claude Code.</p>
+
+    <h2>What you are building</h2>
+    <pre><code>Claude Code  ──stdio──▶  ghidra-mcp (Python)  ──HTTP 8080──▶  Ghidra + GhidraMCPPlugin  ──▶  .exe</code></pre>
+    <p>Three processes. If the agent finds no tools, the break is almost always the middle or right box, not Claude Code.</p>
+
+    <h2>Step 1: install the prerequisites</h2>
+    <p>You need Ghidra 12.1.4, a JDK 21 for building the extension, uv for the Python side, and Claude Code.</p>
+    <ul>
+      <li>Ghidra: download the release zip from the Ghidra GitHub releases page and extract it. Use 12.1.4 to match the extension.</li>
+      <li>Java: install a JDK 21. Ghidra 12.1.4 does not need Java 25; that starts at 12.2.</li>
+      <li>uv: run <code>powershell -c "irm https://astral.sh/uv/install.ps1 | iex"</code> and open a new terminal.</li>
+    </ul>
+    <p>Check the two commands you will use all day:</p>
+    <pre><code>where.exe uv
+where.exe claude</code></pre>
+    <p>If either prints nothing, the PATH is wrong. Fix that before you go on.</p>
+
+    <h2>Step 2: set GHIDRA_INSTALL_DIR</h2>
+    <p>The build script reads this variable. Set it for the user, not only for the current window:</p>
+    <pre><code>setx GHIDRA_INSTALL_DIR "C:\ghidra_12.1.4_PUBLIC"</code></pre>
+    <p>Open a new terminal and check:</p>
+    <pre><code>echo %GHIDRA_INSTALL_DIR%</code></pre>
+    <p>Adjust the path to where you extracted the zip. The folder must contain <code>ghidraRun.bat</code> directly, not one level down.</p>
+
+    <h2>Step 3: get the extension</h2>
+    <p>Two ways. The release zip is faster; the build is the fallback when there is no matching zip.</p>
+    <h3>Option A: release zip</h3>
+    <p>Download from the GhidraMCP releases page the file named like <code>ghidra_12.1.4_PUBLIC_&lt;date&gt;_GhidraMCP.zip</code>. Do not extract it; Ghidra imports the zip itself.</p>
+    <h3>Option B: build from source</h3>
+    <pre><code>git clone https://github.com/LaurieWired/GhidraMCP
+cd GhidraMCP\extension
+%GHIDRA_INSTALL_DIR%\support\gradle\gradlew buildExtension</code></pre>
+    <p>The output lands in <code>extension\dist\</code> and must contain <code>lib\GhidraMCP.jar</code>, <code>extension.properties</code> and <code>Module.manifest</code>.</p>
+
+    <h2>Step 4: install the extension in Ghidra</h2>
+    <ol>
+      <li>Start Ghidra with <code>ghidraRun.bat</code>.</li>
+      <li>File → Install Extensions.</li>
+      <li>Click the green <strong>+</strong> button.</li>
+      <li>Select the zip from step 3.</li>
+      <li>Restart Ghidra when it asks.</li>
+      <li>File → Configure → Developer, and make sure GhidraMCPPlugin is ticked.</li>
+    </ol>
+    <p>The plugin starts an HTTP server on port 8080 by default. Change it in Edit → Tool Options → GhidraMCP HTTP Server if 8080 is taken.</p>
+
+    <h2>Step 5: open a program and test the server</h2>
+    <p>Import a binary, run auto analysis, and keep the CodeBrowser window open. The server answers only while a program is loaded. Then test the port from a terminal:</p>
+    <pre><code>curl http://127.0.0.1:8080/</code></pre>
+    <p>Any HTTP answer means the plugin is up and Ghidra is holding a program. Connection refused means the plugin is not running.</p>
+
+    <h2>Step 6: add the MCP server to Claude Code</h2>
+    <p>The README gives this one line. Run it in the folder where you want the agent to work:</p>
+    <pre><code>claude mcp add ghidra -- uvx --from git+https://github.com/LaurieWired/GhidraMCP ghidra-mcp --ghidra-server http://127.0.0.1:8080/</code></pre>
+    <p>The first run downloads the package, so it takes a minute. Check the registration:</p>
+    <pre><code>claude mcp list</code></pre>
+    <p>If you use another client, the JSON is the same shape. Paste this into the client config, or generate it with the <a href="../tools/mcp-config-generator.html">MCP config generator</a>:</p>
+    <pre><code>{
+  "mcpServers": {
+    "ghidra": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/LaurieWired/GhidraMCP", "ghidra-mcp", "--ghidra-server", "http://127.0.0.1:8080/"]
+    }
+  }
+}</code></pre>
+    <p>For clients that take a URL instead of a command, run the server yourself and point the client at it:</p>
+    <pre><code>uvx --from git+https://github.com/LaurieWired/GhidraMCP ghidra-mcp --transport streamable-http --mcp-host 127.0.0.1 --mcp-port 8081 --ghidra-server http://127.0.0.1:8080/</code></pre>
+    <p>Then add <code>http://127.0.0.1:8081/mcp</code> as a remote server.</p>
+
+    <h2>Step 7: the first test</h2>
+    <p>Start Claude Code in your project folder and ask something small and checkable:</p>
+    <pre><code>&gt; list the functions in the current program
+&gt; decompile main and tell me what the first argument is used for</code></pre>
+    <p>Then verify the answer inside Ghidra: jump to the function, read the disassembly, and confirm the claim. If the agent cannot list functions, go to the troubleshooting table.</p>
+
+    <h2>Optional: headless mode</h2>
+    <p>GhidraMCP can import and analyse a file with no GUI, using PyGhidra. It needs Python 3.10-3.13 and the extension installed:</p>
+    <pre><code>uvx --python 3.13 --from "ghidra-mcp[headless] @ git+https://github.com/LaurieWired/GhidraMCP" ghidra-mcp --headless --binary C:\samples\target.exe</code></pre>
+    <p>Add <code>--project C:\ghidra-projects</code> to keep the database between runs.</p>
+
+    <h2>Troubleshooting</h2>
+    <div class="table-wrap">
+      <table class="sections">
+        <thead>
+          <tr><th scope="col">symptom</th><th scope="col">cause</th><th scope="col">fix</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>The zip does not appear in Install Extensions</td><td>Built for another Ghidra version</td><td>Use the zip that matches 12.1.4, or rebuild with the right <code>GHIDRA_INSTALL_DIR</code></td></tr>
+          <tr><td>Plugin is missing from Configure → Developer</td><td>Extension installed but not enabled, or Ghidra was not restarted</td><td>Restart Ghidra, then tick GhidraMCPPlugin</td></tr>
+          <tr><td>Connection refused on port 8080</td><td>No program open, plugin off, or another process holds the port</td><td>Open a program in CodeBrowser, check the port with <code>netstat -ano | findstr 8080</code></td></tr>
+          <tr><td><code>claude mcp list</code> shows the server as failed</td><td><code>uvx</code> not on PATH for the shell Claude Code was started from</td><td>Use the absolute path to <code>uvx.exe</code> in the config</td></tr>
+          <tr><td>Tools listed but every call errors</td><td>Server points at the wrong port or the plugin was configured to another one</td><td>Match <code>--ghidra-server</code> to Tool Options</td></tr>
+          <tr><td>First call is slow then fails</td><td>The <code>uvx</code> git install is downloading on first run</td><td>Wait, or pre-install with <code>uv tool install git+https://github.com/LaurieWired/GhidraMCP</code></td></tr>
+          <tr><td>Names do not appear in Ghidra after a run</td><td>Agent only read; renames need the write tools</td><td>Ask for a rename explicitly, then check the listing</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Keep the work checkable</h2>
+    <p>Save the Ghidra project before a long session, and keep a copy of the database. Every rename and comment the agent writes goes into that project. If a batch of names comes out wrong, you want a clean copy to go back to.</p>
+    <p>Compare options first: <a href="ai-reverse-engineering-tools.html">AI reverse engineering tools compared</a>. For a packer check before loading, see <a href="check-if-exe-packed.html">Is this .exe packed?</a></p>
+  </div>
+
+  <p class="back"><a class="btn" href="../index.html">← Back to home</a> <a class="btn" href="../tools/mcp-config-generator.html">Open MCP config generator →</a></p>
+</main>
+
+<footer class="site-footer">
+  <span>STEMTV.exe</span>
+  <span class="muted"><a href="../privacy.html">Privacy</a> · © <span id="year">2026</span> STEMTV CH</span>
+</footer>
+
+<script src="../script.js" defer></script>
+</body>
+</html>

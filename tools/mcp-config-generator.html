@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP config generator for Claude Code, Claude Desktop, Codex and Cursor | STEMTV.exe</title>
+<meta name="description" content="Fill in a server name, command, args and env vars, then get a ready MCP config for Claude Code, Claude Desktop, Codex and Cursor, plus the claude mcp add command. Validates the input and copies with one click. Runs in the browser, nothing is uploaded.">
+<meta name="author" content="STEMTV CH">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/tools/mcp-config-generator.html">
+<meta name="theme-color" content="#0b0f0d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STEMTV.exe">
+<meta property="og:title" content="MCP config generator | STEMTV.exe">
+<meta property="og:description" content="Build an MCP server config for Claude Code, Claude Desktop, Codex or Cursor from a form, with validation and copy buttons">
+<meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/tools/mcp-config-generator.html">
+<meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MCP config generator | STEMTV.exe">
+<meta name="twitter:description" content="JSON and TOML MCP configs for four clients, built from a form">
+
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "MCP config generator",
+  "description": "Builds Model Context Protocol server configuration for Claude Code, Claude Desktop, Codex and Cursor from a form, with validation.",
+  "url": "https://yoigame887.github.io/STEMTV-exe/tools/mcp-config-generator.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "THB" },
+  "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
+  "isPartOf": { "@type": "WebSite", "name": "STEMTV.exe", "url": "https://yoigame887.github.io/STEMTV-exe/" }
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8870098751318400"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
+  <nav aria-label="Main menu">
+    <a href="../index.html#about">about</a>
+    <a href="../index.html#projects">projects</a>
+    <a href="index.html">tools</a>
+    <a href="../index.html#links">links</a>
+  </nav>
+</header>
+
+<main id="top" class="project-page">
+  <p class="crumbs"><a href="../index.html">STEMTV.exe</a><span class="sep">/</span><a href="index.html">tools</a><span class="sep">/</span><span class="current">mcp-config-generator</span></p>
+
+  <p class="tag">// tools</p>
+  <h1 class="project-title">MCP config generator</h1>
+  <p class="tagline">Type the server details once. Get the config for Claude Code, Claude Desktop, Codex and Cursor, plus the command line form.</p>
+  <p class="tagline muted">Build an MCP server config from a form. Nothing leaves the tab.</p>
+
+  <p class="tool-note">Use the stdio form for servers the client launches itself. Use the HTTP form for servers you already run, such as a Ghidra extension listening on a port.</p>
+
+  <div class="window tool">
+    <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">mcp-config-generator</span></div>
+    <div class="window-body">
+
+      <div class="row">
+        <div class="field">
+          <label for="mc-name">server name</label>
+          <input id="mc-name" type="text" value="ghidra" spellcheck="false" placeholder="ghidra">
+        </div>
+        <div class="field">
+          <label for="mc-transport">transport</label>
+          <select id="mc-transport">
+            <option value="stdio" selected>stdio (client runs the command)</option>
+            <option value="http">http (client connects to a URL)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="stdio-fields">
+        <div class="field">
+          <label for="mc-command">command</label>
+          <input id="mc-command" type="text" value="uvx" spellcheck="false" placeholder="uvx or C:\Users\you\.local\bin\uvx.exe">
+        </div>
+        <div class="field">
+          <label for="mc-args">args (one per line)</label>
+          <textarea id="mc-args" spellcheck="false">--from
+git+https://github.com/LaurieWired/GhidraMCP
+ghidra-mcp
+--ghidra-server
+http://127.0.0.1:8080/</textarea>
+        </div>
+        <div class="field">
+          <label for="mc-env">env (KEY=VALUE, one per line)</label>
+          <textarea id="mc-env" spellcheck="false" placeholder="GHIDRA_MCP_URL=http://127.0.0.1:8080"></textarea>
+        </div>
+      </div>
+
+      <div id="http-fields" hidden>
+        <div class="field">
+          <label for="mc-url">server URL</label>
+          <input id="mc-url" type="text" value="http://localhost:8080/mcp/message" spellcheck="false">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="mc-client">client</label>
+          <select id="mc-client">
+            <option value="claude-code" selected>Claude Code (.mcp.json)</option>
+            <option value="claude-desktop">Claude Desktop (claude_desktop_config.json)</option>
+            <option value="codex">Codex (config.toml)</option>
+            <option value="cursor">Cursor (mcp.json)</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="tool-status" id="mc-status" role="status" aria-live="polite"></p>
+
+      <div class="actions">
+        <button class="btn primary" type="button" id="mc-build">build config</button>
+        <button class="btn" type="button" id="mc-copy">copy</button>
+      </div>
+
+      <div class="field">
+        <label for="mc-out">output</label>
+        <pre class="out-text" id="mc-out" aria-label="generated config"></pre>
+      </div>
+
+      <div id="mc-hint" class="tool-note" style="margin:10px 0 0"></div>
+    </div>
+  </div>
+
+  <div class="window" style="margin-top:18px">
+    <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">where-it-goes.txt</span></div>
+    <div class="window-body">
+      <ul class="facts">
+        <li><span class="k">Claude Code</span><span class="v">.mcp.json in the project, or <code>claude mcp add</code> for user scope</span></li>
+        <li><span class="k">Claude Desktop</span><span class="v">%APPDATA%\Claude\claude_desktop_config.json on Windows</span></li>
+        <li><span class="k">Codex</span><span class="v">~/.codex/config.toml under [mcp_servers.NAME]</span></li>
+        <li><span class="k">Cursor</span><span class="v">~/.cursor/mcp.json or .cursor/mcp.json in the project</span></li>
+      </ul>
+      <p class="muted" style="margin-top:12px">Windows clients started from a GUI do not see your shell PATH. If a server fails to start, put the full path to the command in the config: <code>C:\Users\you\.local\bin\uvx.exe</code>.</p>
+      <p class="muted">Related: <a href="../guides/ghidra-mcp-setup.html">GhidraMCP setup on Windows</a> · <a href="../guides/ai-reverse-engineering-tools.html">AI reverse engineering tools compared</a></p>
+    </div>
+  </div>
+
+  <p class="back"><a class="btn" href="index.html">← Back to tools</a></p>
+</main>
+
+<footer class="site-footer">
+  <span>STEMTV.exe</span>
+  <span class="muted"><a href="../privacy.html">Privacy</a> · © <span id="year">2026</span> STEMTV CH</span>
+</footer>
+
+<script src="../script.js" defer></script>
+<script>
+function splitLines(text) {
+  return String(text || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 0; });
+}
+
+function parseEnv(text) {
+  var lines = splitLines(text);
+  var env = {};
+  for (var i = 0; i < lines.length; i++) {
+    var at = lines[i].indexOf('=');
+    if (at < 1) throw new Error('env line ' + (i + 1) + ' has no KEY=VALUE: ' + lines[i]);
+    var key = lines[i].slice(0, at).trim();
+    var value = lines[i].slice(at + 1).trim();
+    if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) throw new Error('env key ' + key + ' is not a valid name');
+    env[key] = value;
+  }
+  return env;
+}
+
+function tomlString(s) {
+  return '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+}
+
+function buildConfig(input) {
+  var name = input.name;
+  if (!name) throw new Error('server name is empty');
+  if (!/^[A-Za-z0-9_-]+$/.test(name)) throw new Error('server name must use only letters, numbers, dash or underscore');
+
+  if (input.transport === 'http') {
+    if (!input.url) throw new Error('server URL is empty');
+    if (!/^https?:\/\/[^\s]+$/.test(input.url)) throw new Error('server URL must start with http:// or https://');
+  } else {
+    if (!input.command) throw new Error('command is empty');
+    if (/\s/.test(input.command) && !/["']/.test(input.command)) throw new Error('command has a space, wrap the whole path in quotes');
+  }
+
+  var env = parseEnv(input.env);
+  var hasEnv = Object.keys(env).length > 0;
+
+  if (input.client === 'codex') {
+    var lines = ['[mcp_servers.' + name + ']'];
+    if (input.transport === 'http') {
+      lines.push('url = ' + tomlString(input.url));
+    } else {
+      lines.push('command = ' + tomlString(input.command));
+      if (input.args.length) {
+        lines.push('args = [' + input.args.map(tomlString).join(', ') + ']');
+      }
+    }
+    if (hasEnv) {
+      lines.push('');
+      lines.push('[mcp_servers.' + name + '.env]');
+      Object.keys(env).forEach(function (k) { lines.push(k + ' = ' + tomlString(env[k])); });
+    }
+    return lines.join('\n');
+  }
+
+  var entry;
+  if (input.transport === 'http') {
+    entry = { url: input.url };
+  } else {
+    entry = { command: input.command };
+    if (input.args.length) entry.args = input.args;
+    if (hasEnv) entry.env = env;
+  }
+  var obj = {};
+  obj.mcpServers = {};
+  obj.mcpServers[name] = entry;
+  return JSON.stringify(obj, null, 2);
+}
+
+function buildCli(input) {
+  if (input.transport === 'http') {
+    return 'claude mcp add --transport http ' + input.name + ' ' + input.url;
+  }
+  var parts = ['claude', 'mcp', 'add', input.name, '--', input.command].concat(input.args);
+  return parts.join(' ');
+}
+
+function bootMcp() {
+  var nameEl = document.getElementById('mc-name');
+  var transportEl = document.getElementById('mc-transport');
+  var commandEl = document.getElementById('mc-command');
+  var argsEl = document.getElementById('mc-args');
+  var envEl = document.getElementById('mc-env');
+  var urlEl = document.getElementById('mc-url');
+  var clientEl = document.getElementById('mc-client');
+  var status = document.getElementById('mc-status');
+  var out = document.getElementById('mc-out');
+  var hint = document.getElementById('mc-hint');
+  var stdioFields = document.getElementById('stdio-fields');
+  var httpFields = document.getElementById('http-fields');
+
+  function ok(msg) { status.className = 'tool-status'; status.textContent = msg; }
+  function bad(msg) { status.className = 'tool-status err'; status.textContent = msg; }
+
+  function syncTransport() {
+    var http = transportEl.value === 'http';
+    stdioFields.hidden = http;
+    httpFields.hidden = !http;
+  }
+
+  function build() {
+    var input = {
+      name: nameEl.value.trim(),
+      transport: transportEl.value,
+      command: commandEl.value.trim().replace(/^"|"$/g, ''),
+      args: splitLines(argsEl.value),
+      env: envEl.value,
+      url: urlEl.value.trim()
+    };
+    try {
+      var cfg = buildConfig(input);
+      out.textContent = cfg;
+      var where = {
+        'claude-code': 'Save as .mcp.json in the project root. Command form: ' + buildCli(input),
+        'claude-desktop': 'Paste into %APPDATA%\\Claude\\claude_desktop_config.json, then restart Claude Desktop.',
+        'codex': 'Append to ~/.codex/config.toml. Command form: codex mcp add ' + input.name + ' -- ' + (input.transport === 'http' ? input.url : input.command + ' ' + input.args.join(' ')),
+        'cursor': 'Paste into ~/.cursor/mcp.json or .cursor/mcp.json in the project, then reload Cursor.'
+      }[clientEl.value];
+      hint.textContent = where;
+      ok('config built for ' + clientEl.value + (input.transport === 'stdio' ? ' · ' + (input.args.length + 1) + ' argv parts' : ' · url'));
+    } catch (e) {
+      bad('fix this first: ' + e.message);
+      out.textContent = '';
+      hint.textContent = '';
+    }
+  }
+
+  function copyOut() {
+    var text = out.textContent;
+    if (!text) { bad('nothing to copy, build the config first'); return; }
+    function done() { ok('copied'); }
+    function failCopy() { bad('copy failed, select the text and press Ctrl+C'); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? done() : failCopy(); } catch (e) { failCopy(); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+
+  transportEl.addEventListener('change', function () { syncTransport(); build(); });
+  clientEl.addEventListener('change', build);
+  document.getElementById('mc-build').addEventListener('click', build);
+  document.getElementById('mc-copy').addEventListener('click', copyOut);
+
+  syncTransport();
+  build();
+}
+
+if (typeof document !== 'undefined') bootMcp();
+</script>
+</body>
+</html>
