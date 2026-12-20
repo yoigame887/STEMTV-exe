@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ดูว่า .exe ถูก pack หรือไม่: entropy, PE sections, strings | STEMTV.exe</title>
+<meta name="description" content="วิธีตรวจว่าไฟล์ .exe ถูก pack หรือไม่ ด้วย Shannon entropy ของไฟล์และของแต่ละ section, ขนาด section ที่ผิดปกติ, ชื่อ section แปลก, import table น้อย และ strings ที่แทบไม่มี ไล่ทีละขั้นพร้อมสิ่งที่เห็นในแต่ละเคส | How to tell if an EXE is packed.">
+<meta name="author" content="STEMTV CH">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/guides/check-if-exe-packed.html">
+<meta name="theme-color" content="#0b0f0d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="STEMTV.exe">
+<meta property="og:title" content="ดูว่า .exe ถูก pack หรือไม่">
+<meta property="og:description" content="entropy ต่อ section, ชื่อ section แปลก, import table น้อย และ strings ที่หายไป คือสัญญาณที่ต้องดู">
+<meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/guides/check-if-exe-packed.html">
+<meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ดูว่า .exe ถูก pack หรือไม่">
+<meta name="twitter:description" content="ตรวจ entropy, PE sections และ strings เพื่อดูว่าไฟล์ถูก pack">
+
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "ดูว่า .exe ถูก pack หรือไม่: entropy, PE sections และ strings",
+  "description": "วิธีตรวจว่าไฟล์ .exe ถูก pack หรือไม่ ด้วย entropy ของไฟล์และแต่ละ section, ขนาด section ที่ผิดปกติ, ชื่อ section แปลก, import table น้อย และ strings ที่แทบไม่มี",
+  "url": "https://yoigame887.github.io/STEMTV-exe/guides/check-if-exe-packed.html",
+  "inLanguage": "th",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
+  "publisher": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
+  "isPartOf": { "@type": "WebSite", "name": "STEMTV.exe", "url": "https://yoigame887.github.io/STEMTV-exe/" },
+  "mainEntityOfPage": "https://yoigame887.github.io/STEMTV-exe/guides/check-if-exe-packed.html"
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8870098751318400"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
+  <nav aria-label="เมนูหลัก">
+    <a href="../index.html#about">about</a>
+    <a href="../index.html#projects">projects</a>
+    <a href="../tools/index.html">tools</a>
+    <a href="../index.html#links">links</a>
+  </nav>
+</header>
+
+<main id="top" class="project-page">
+  <p class="crumbs"><a href="../index.html">STEMTV.exe</a><span class="sep">/</span><a href="../index.html#guides">guides</a><span class="sep">/</span><span class="current">check-if-exe-packed</span></p>
+
+  <p class="tag">// guides</p>
+  <h1 class="project-title">ดูว่า .exe ถูก pack หรือไม่</h1>
+  <p class="tagline">ห้าสัญญาณที่บอกได้ในไม่กี่นาที และวิธีอ่านผลให้ไม่สรุปผิด</p>
+
+  <p class="article-meta">2026-12-20 · ประมาณ 9 นาที · โดย STEMTV CH</p>
+
+  <div class="article-body">
+    <p class="article-note">ตรวจไฟล์บนเครื่องคุณเองหรือไฟล์ที่ได้รับอนุญาตให้วิเคราะห์ การเปิดไฟล์เพื่ออ่านไบต์ไม่ทำให้โค้ดในไฟล์ทำงาน แต่ไม่ควรเรียกใช้ไฟล์ที่ไม่รู้ที่มา</p>
+
+    <h2>pack คืออะไร</h2>
+    <p>packer คือโปรแกรมที่บีบอัดหรือเข้ารหัสไฟล์ .exe แล้วห่อด้วย stub เล็ก ๆ ตอนรัน stub จะคลายข้อมูลกลับเข้า memory แล้วส่งต่อการทำงานให้โค้ดตัวจริง ผลคือไฟล์บนดิสก์แทบไม่มีโค้ดที่อ่านได้ เหลือแต่ข้อมูลที่ดูสุ่ม</p>
+    <p>คนที่ทำ legit ก็ใช้ packer เพื่อลดขนาดหรือกันการดัดแปลง โปรแกรมป้องกันการละเมิดลิขสิทธิ์ และมัลแวร์ก็ใช้วิธีเดียวกัน เราแยกแยะจาก "เจตนา" ไม่ได้จากไบต์ แต่แยกได้ว่า "ถูก pack หรือไม่"</p>
+
+    <h2>สัญญาณที่ 1: entropy ทั้งไฟล์</h2>
+    <p>เริ่มที่ตัวเลขเดียว: Shannon entropy ของทั้งไฟล์ หน่วยเป็นบิตต่อไบต์ ตั้งแต่ 0 ถึง 8 เปิด <a href="../tools/file-entropy.html">File Entropy Calculator</a> เลือกไฟล์แล้วอ่านค่า</p>
+    <ul>
+      <li>ต่ำกว่า 6.5 — ข้อมูลยังมีแบบแผน ไม่น่าใช่ไฟล์ pack ทั้งไฟล์</li>
+      <li>6.5 ถึง 7.2 — กลาง ๆ อาจเป็นโค้ดที่คอมไพล์แน่น หรือมีข้อมูลบีบอัดปนอยู่</li>
+      <li>สูงกว่า 7.2 — ใกล้สุ่มเต็มที่ เป็นสัญญาณแรงว่า มีการบีบอัดหรือเข้ารหัส</li>
+    </ul>
+    <p>ข้อควรระวัง: ไฟล์ที่ฝังรูปหรือเสียงซึ่งบีบอัดอยู่แล้วก็มี entropy สูงได้ และไฟล์ที่ pack บางตัวมีข้อมูลตารางที่ทำให้ค่าลดลง ตัวเลขเดียวจึงไม่พอ</p>
+
+    <h2>สัญญาณที่ 2: entropy แยกตาม section</h2>
+    <p>นี่คือจุดที่ทำให้เห็นชัดที่สุด เพราะ section ปกติมีโปรไฟล์ต่างกัน:</p>
+    <table>
+      <thead>
+        <tr><th>section</th><th>entropy ปกติ</th><th>ถ้า pack แล้ว</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>.text</code></td><td>5.5-6.5</td><td>ใกล้ 8 และขนาดเล็กมาก</td></tr>
+        <tr><td><code>.rdata</code></td><td>4-6</td><td>หายไปหรือรวมกับ section อื่น</td></tr>
+        <tr><td><code>.data</code></td><td>2-5</td><td>แทบว่าง</td></tr>
+        <tr><td><code>.rsrc</code></td><td>ขึ้นกับไอคอน</td><td>มักยังอยู่ เพราะ stub ต้องมีไอคอน</td></tr>
+      </tbody>
+    </table>
+    <p>ถ้าเห็น section เดียวที่ใหญ่และมี entropy 7.8-7.9 ครอบเกือบทั้งไฟล์ คือรูปแบบคลาสสิกของ UPX และ packer ทั่วไป หน้า <a href="../tools/file-entropy.html">File Entropy Calculator</a> แสดงค่าแยก section ให้อยู่แล้ว และ <a href="../tools/pe-header-viewer.html">PE header viewer</a> แสดงขนาด raw ของแต่ละ section ไว้เทียบกัน</p>
+
+    <h2>สัญญาณที่ 3: ชื่อ section แปลก</h2>
+    <p>ไฟล์ที่คอมไพล์ด้วย MSVC หรือ MinGW จะมีชื่อ section มาตรฐานที่คุ้นเคย:</p>
+    <pre><code>.text  .rdata  .data  .pdata  .rsrc  .reloc  .tls</code></pre>
+    <p>ถ้าเจอชื่ออื่น เช่น <code>UPX0</code>, <code>UPX1</code>, <code>.aspack</code>, <code>.adata</code>, <code>.MPRESS1</code>, <code>.petite</code>, <code>.nsp0</code> หรือชื่อที่อ่านไม่ออกเลย ให้ถือว่ามีแนวโน้มสูงว่าเป็น packer ที่รู้จัก</p>
+    <p>packer บางตัวลบชื่อ section หรือตั้งชื่อให้ดูปกติ ฉะนั้น "ชื่อปกติ" ไม่ได้แปลว่าสะอาด แต่ "ชื่อแปลก" เป็นหลักฐานที่ดี</p>
+
+    <h2>สัญญาณที่ 4: import table น้อยเกินไป</h2>
+    <p>ไฟล์ .exe ปกติต้อง import ฟังก์ชันจาก Windows ไม่กี่สิบถึงหลายร้อยตัว เช่น <code>CreateFileW</code>, <code>GetProcAddress</code>, <code>LoadLibraryA</code> ถ้าเปิดดูแล้วเจอแค่ 3-10 ตัว โดยเฉพาะเมื่อมี <code>LoadLibrary</code> กับ <code>GetProcAddress</code> คู่กัน นั่นคือรูปแบบของ stub ที่จะไปหาฟังก์ชันจริงเองตอนรัน</p>
+    <p>ตรวจได้จาก <a href="../tools/pe-header-viewer.html">PE header viewer</a> ในส่วนข้อมูล import หรือเปิดในเครื่องมืออย่าง CFF Explorer หรือ PE-bear</p>
+
+    <h2>สัญญาณที่ 5: strings หาย</h2>
+    <p>โปรแกรมที่ไม่ได้ pack มักมีข้อความให้เห็น: ชื่อไฟล์ DLL, ข้อความ error, path, ชื่อฟังก์ชัน, URL ถ้าใช้ <a href="../tools/strings-extractor.html">strings extractor</a> แล้วได้ข้อความยาวขั้นต่ำ 4 ตัวอักษรไม่ถึงสิบรายการ ทั้งที่ไฟล์ใหญ่หลายร้อย KB นั่นคืออีกสัญญาณหนึ่ง</p>
+    <p>ในทางกลับกัน ถ้าเจอชื่อ DLL เรียงกันเป็นพรวดเดียว เช่น <code>KERNEL32.dll</code> ตามด้วยชื่อฟังก์ชันจำนวนมาก แปลว่า import table ยังอยู่ครบและน่าจะไม่ถูก pack</p>
+
+    <h2>ประกอบร่าง: สามเคสที่เจอบ่อย</h2>
+    <h3>เคส A: ไม่ได้ pack</h3>
+    <pre><code>entropy ทั้งไฟล์   6.1
+sections          .text 6.3 · .rdata 5.0 · .data 3.2 · .rsrc 7.1
+imports           ~120 ฟังก์ชัน จาก 6 DLL
+strings           เจอพาธ ข้อความ error และชื่อฟังก์ชันครบ</code></pre>
+    <p>สรุป: ไฟล์ปกติ ทำงานต่อได้เลย</p>
+
+    <h3>เคส B: pack ด้วย UPX</h3>
+    <pre><code>entropy ทั้งไฟล์   7.83
+sections          UPX0 (vsize ใหญ่ raw 0) · UPX1 7.9 · .rsrc 6.8
+imports           4 ฟังก์ชัน: LoadLibraryA, GetProcAddress, VirtualProtect, ExitProcess
+strings           แทบไม่มีอะไรนอกจากชื่อ UPX</code></pre>
+    <p>สรุป: pack ชัดเจน ถ้าเป็นไฟล์ของคุณเองและต้องการวิเคราะห์โค้ด ให้คลายด้วย <code>upx -d</code> ก่อน</p>
+
+    <h3>เคส C: คลุมเครือ</h3>
+    <pre><code>entropy ทั้งไฟล์   7.0
+sections          .text 6.8 · .rdata 7.4 (ใหญ่) · .data 4.0
+imports           60 ฟังก์ชัน
+strings           เจอข้อความ แต่ไม่มีชื่อฟังก์ชัน</code></pre>
+    <p>สรุป: มีข้อมูลบีบอัดหรือเข้ารหัสอยู่ใน resource หรือ .rdata แต่ตัวโค้ดยังอ่านได้ นี่คือกรณีที่ตัวเลขเดียวทำให้เข้าใจผิด ต้องดู section ประกอบ</p>
+
+    <h2>หลังรู้ว่า pack แล้วทำอะไรต่อ</h2>
+    <ol>
+      <li>ลองคลายด้วยเครื่องมือที่ตรงกับ packer ที่ระบุได้ เช่น <code>upx -d file.exe</code> สำหรับ UPX</li>
+      <li>ถ้าคลายไม่ได้ ให้รันในเครื่องเสมือนที่ตัดเน็ต แล้ว dump หน่วยความจำหลัง stub คลายเสร็จ</li>
+      <li>ค่อยกลับมาวิเคราะห์โค้ดที่ dump ได้ด้วย disassembler</li>
+    </ol>
+    <p>รายละเอียดการอ่าน header และตำแหน่งไบต์ในไฟล์อยู่ใน <a href="pe-file-basics.html">โครงสร้างไฟล์ PE คืออะไร</a></p>
+
+    <h2>สรุป</h2>
+    <p>entropy สูงอย่างเดียวไม่พอให้สรุป ให้ดูห้าอย่างประกอบกัน: entropy ทั้งไฟล์, entropy ต่อ section, ชื่อ section, จำนวน import และ strings ถ้าทั้งห้าชี้ทางเดียวกัน คำตอบก็ชัด ถ้าขัดกัน ให้เชื่อ section มากที่สุด เพราะมันบอกว่าโค้ดจริงอยู่ตรงไหนและถูกทำให้อ่านไม่ได้หรือเปล่า</p>
+    <p>เครื่องมือ: <a href="../tools/file-entropy.html">File Entropy Calculator</a> · <a href="../tools/pe-header-viewer.html">PE header viewer</a> · <a href="../tools/strings-extractor.html">strings extractor</a></p>
+  </div>
+
+  <p class="back"><a class="btn" href="../index.html">← กลับหน้าแรก</a> <a class="btn" href="../tools/file-entropy.html">เปิด File Entropy Calculator →</a></p>
+</main>
+
+<footer class="site-footer">
+  <span>STEMTV.exe</span>
+  <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+</footer>
+
+<script src="../script.js" defer></script>
+</body>
+</html>

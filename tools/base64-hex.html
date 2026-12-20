@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="q9c8bgtiHultn0DgahK5IP5Br-1YE8q75TYxtJiwfow" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base64 / Hex / Text Converter | แปลงไปกลับได้สามแบบ | STEMTV.exe</title>
+<meta name="description" content="แปลงข้อความ Base64 และ Hex ไปกลับได้ทั้งสามทาง รองรับ UTF-8 ตรวจรูปแบบผิดให้ก่อนแปลง พร้อมปุ่มคัดลอกผลลัพธ์ ทำงานในเบราว์เซอร์ ไม่มีการอัปโหลด | Base64, hex and text converter, client-side.">
+<meta name="author" content="STEMTV CH">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://yoigame887.github.io/STEMTV-exe/tools/base64-hex.html">
+<meta name="theme-color" content="#0b0f0d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STEMTV.exe">
+<meta property="og:title" content="Base64 / Hex / Text Converter | STEMTV.exe">
+<meta property="og:description" content="แปลงข้อความ Base64 และ Hex ไปกลับได้ทั้งสามทาง พร้อมตรวจรูปแบบผิด">
+<meta property="og:url" content="https://yoigame887.github.io/STEMTV-exe/tools/base64-hex.html">
+<meta property="og:image" content="https://yoigame887.github.io/STEMTV-exe/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Base64 / Hex / Text Converter | STEMTV.exe">
+<meta name="twitter:description" content="แปลง Base64, hex และข้อความ ไปกลับได้ในเบราว์เซอร์">
+
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Base64 / Hex / Text Converter",
+  "description": "แปลงข้อมูลระหว่างข้อความ UTF-8, Base64 และ hex ไปกลับได้ทั้งสามทาง พร้อมตรวจรูปแบบผิด",
+  "url": "https://yoigame887.github.io/STEMTV-exe/tools/base64-hex.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "ต้องใช้ JavaScript",
+  "inLanguage": "th",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "THB" },
+  "author": { "@type": "Person", "name": "STEMTV CH", "url": "https://yoigame887.github.io/STEMTV-exe/" },
+  "isPartOf": { "@type": "WebSite", "name": "STEMTV.exe", "url": "https://yoigame887.github.io/STEMTV-exe/" }
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8870098751318400"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="prompt">&gt;</span><span class="brand-name">STEMTV.exe</span><span class="caret"></span></a>
+  <nav aria-label="เมนูหลัก">
+    <a href="../index.html#about">about</a>
+    <a href="../index.html#projects">projects</a>
+    <a href="index.html">tools</a>
+    <a href="../index.html#links">links</a>
+  </nav>
+</header>
+
+<main id="top" class="project-page">
+  <p class="crumbs"><a href="../index.html">STEMTV.exe</a><span class="sep">/</span><a href="index.html">tools</a><span class="sep">/</span><span class="current">base64-hex</span></p>
+
+  <p class="tag">// tools</p>
+  <h1 class="project-title">Base64 / Hex / Text Converter</h1>
+  <p class="tagline">วางข้อความ Base64 หรือ hex แล้วแปลงไปอีกสองแบบในคลิกเดียว ข้อความใช้ UTF-8 ทั้งขาเข้าและขาออก</p>
+  <p class="tagline muted">Convert between UTF-8 text, Base64 and hex. Nothing leaves the tab.</p>
+
+  <p class="tool-note">แปลงจากช่องไหนก็ได้ กดปุ่มของช่องนั้น ระบบจะเติมอีกสองช่องให้ ผลลัพธ์ไม่ถูกส่งออกไปที่ไหน</p>
+
+  <div class="window tool">
+    <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">base64-hex</span></div>
+    <div class="window-body">
+
+      <div class="field">
+        <label for="f-text">ข้อความ (text / UTF-8)</label>
+        <textarea id="f-text" spellcheck="false" placeholder="STEMTV.exe"></textarea>
+        <div class="actions" style="margin-top:4px">
+          <button class="btn primary" type="button" id="from-text">text → base64 + hex</button>
+          <button class="btn" type="button" id="copy-text">คัดลอก text</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-b64">Base64</label>
+        <textarea id="f-b64" spellcheck="false" placeholder="U1RFTVRWLmV4ZQ=="></textarea>
+        <div class="actions" style="margin-top:4px">
+          <button class="btn primary" type="button" id="from-b64">base64 → text + hex</button>
+          <button class="btn" type="button" id="copy-b64">คัดลอก base64</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-hex">Hex</label>
+        <textarea id="f-hex" spellcheck="false" placeholder="53 54 45 4D 54 56 2E 65 78 65"></textarea>
+        <div class="actions" style="margin-top:4px">
+          <button class="btn primary" type="button" id="from-hex">hex → text + base64</button>
+          <button class="btn" type="button" id="copy-hex">คัดลอก hex</button>
+        </div>
+      </div>
+
+      <p class="tool-status" id="bh-status" role="status" aria-live="polite">ยังไม่มีข้อมูล</p>
+
+      <div class="actions">
+        <button class="btn" type="button" id="clear-all">ล้างทั้งหมด</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="window" style="margin-top:18px">
+    <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="window-title">format-notes.txt</span></div>
+    <div class="window-body">
+      <p><strong>Base64</strong> เข้ารหัสทุก 3 ไบต์เป็น 4 ตัวอักษร ใช้เฉพาะ <code>A-Z a-z 0-9 + /</code> และอาจมี <code>=</code> เติมท้ายให้ความยาวหารด้วย 4 ลงตัว ตัวอักษร <code>-</code> กับ <code>_</code> คือแบบ URL-safe ที่ใช้แทน</p>
+      <p><strong>Hex</strong> เขียนแต่ละไบต์เป็นสองหลัก ส่วนตัวคั่นช่องว่าง เครื่องหมายจุลภาค สองจุด และคำนำหน้า <code>0x</code> ถูกตัดทิ้งก่อนแปลง จะได้กี่ไบต์ก็ได้ แต่จำนวนหลักต้องเป็นเลขคู่เสมอ</p>
+      <p class="muted">ถ้าข้อความที่ถอดได้ไม่ใช่ UTF-8 ที่ถูกต้อง ระบบจะแทนไบต์ที่อ่านไม่ได้ด้วยสัญลักษณ์ � เพื่อให้เห็นว่าไบต์ต้นทางไม่ใช่ข้อความ</p>
+      <ul class="facts">
+        <li><span class="k">ทิศทาง</span><span class="v">text ↔ base64 ↔ hex ครบทุกคู่</span></li>
+        <li><span class="k">การตรวจ</span><span class="v">ตรวจตัวอักษรและความยาวก่อนแปลง · validation first</span></li>
+        <li><span class="k">ความเป็นส่วนตัว</span><span class="v">ข้อมูลอยู่ในแท็บนี้เท่านั้น</span></li>
+      </ul>
+      <p class="muted" style="margin-top:12px">เครื่องมือที่เกี่ยวข้อง: <a href="hash-encode.html">hash &amp; encode</a>, <a href="xor-encoder.html">xor encoder</a>, <a href="strings-extractor.html">strings extractor</a></p>
+    </div>
+  </div>
+
+  <p class="back"><a class="btn" href="index.html">← กลับไปหน้า tools</a></p>
+</main>
+
+<footer class="site-footer">
+  <span>STEMTV.exe</span>
+  <span class="muted"><a href="../privacy.html">ความเป็นส่วนตัว</a> · © <span id="year">2026</span> STEMTV CH</span>
+</footer>
+
+<script src="../script.js" defer></script>
+<script>
+function bytesToText(bytes) {
+  return new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+}
+
+function textToBytes(text) {
+  return new TextEncoder().encode(text);
+}
+
+function bytesToB64(bytes) {
+  var s = '';
+  for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s);
+}
+
+function b64ToBytes(str) {
+  var clean = str.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+  if (!clean) return new Uint8Array(0);
+  if (!/^[A-Za-z0-9+/]*={0,2}$/.test(clean)) throw new Error('Base64 มีตัวอักษรที่ไม่ใช่ A-Z a-z 0-9 + / =');
+  if (clean.length % 4 !== 0) throw new Error('ความยาว Base64 ต้องหารด้วย 4 ลงตัว (ตอนนี้ ' + clean.length + ' ตัวอักษร)');
+  var bin = atob(clean);
+  var out = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function hexToBytes(str) {
+  var clean = str.replace(/0x|0X/g, '').replace(/[\s,;:\-]/g, '');
+  if (!clean) return new Uint8Array(0);
+  if (!/^[0-9a-fA-F]+$/.test(clean)) throw new Error('Hex มีตัวอักษรที่ไม่ใช่ 0-9 a-f');
+  if (clean.length % 2 !== 0) throw new Error('จำนวนหลัก hex ต้องเป็นเลขคู่ (ตอนนี้ ' + clean.length + ' หลัก)');
+  var out = new Uint8Array(clean.length / 2);
+  for (var i = 0; i < out.length; i++) out[i] = parseInt(clean.substr(i * 2, 2), 16);
+  return out;
+}
+
+function bytesToHex(bytes) {
+  var parts = [];
+  for (var i = 0; i < bytes.length; i++) {
+    var h = bytes[i].toString(16).toUpperCase();
+    parts.push(h.length < 2 ? '0' + h : h);
+  }
+  return parts.join(' ');
+}
+
+function bootBase64Hex() {
+  var textEl = document.getElementById('f-text');
+  var b64El = document.getElementById('f-b64');
+  var hexEl = document.getElementById('f-hex');
+  var status = document.getElementById('bh-status');
+
+  function ok(msg) { status.className = 'tool-status'; status.textContent = msg; }
+  function bad(msg) { status.className = 'tool-status err'; status.textContent = msg; }
+
+  function copyText(text, label) {
+    if (!text) { bad('ช่อง ' + label + ' ว่าง ไม่มีอะไรให้คัดลอก'); return; }
+    function done() { ok('คัดลอก ' + label + ' แล้ว'); }
+    function failCopy() { bad('คัดลอกไม่ได้ ให้เลือกข้อความแล้วกด Ctrl+C'); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? done() : failCopy(); } catch (e) { failCopy(); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+
+  function fill(bytes, which) {
+    if (which !== 'text') textEl.value = bytesToText(bytes);
+    if (which !== 'b64') b64El.value = bytesToB64(bytes);
+    if (which !== 'hex') hexEl.value = bytesToHex(bytes);
+  }
+
+  document.getElementById('from-text').addEventListener('click', function () {
+    if (!textEl.value) { bad('ยังไม่มีข้อความในช่อง text'); return; }
+    var bytes = textToBytes(textEl.value);
+    fill(bytes, 'text');
+    ok('แปลงจาก text แล้ว: ' + bytes.length + ' ไบต์');
+  });
+
+  document.getElementById('from-b64').addEventListener('click', function () {
+    try {
+      var bytes = b64ToBytes(b64El.value);
+      if (!bytes.length) { bad('ช่อง base64 ว่าง'); return; }
+      fill(bytes, 'b64');
+      ok('แปลงจาก base64 แล้ว: ' + bytes.length + ' ไบต์');
+    } catch (e) {
+      bad('Base64 ไม่ถูกต้อง: ' + e.message);
+    }
+  });
+
+  document.getElementById('from-hex').addEventListener('click', function () {
+    try {
+      var bytes = hexToBytes(hexEl.value);
+      if (!bytes.length) { bad('ช่อง hex ว่าง'); return; }
+      fill(bytes, 'hex');
+      ok('แปลงจาก hex แล้ว: ' + bytes.length + ' ไบต์');
+    } catch (e) {
+      bad('Hex ไม่ถูกต้อง: ' + e.message);
+    }
+  });
+
+  document.getElementById('copy-text').addEventListener('click', function () { copyText(textEl.value, 'text'); });
+  document.getElementById('copy-b64').addEventListener('click', function () { copyText(b64El.value, 'base64'); });
+  document.getElementById('copy-hex').addEventListener('click', function () { copyText(hexEl.value, 'hex'); });
+
+  document.getElementById('clear-all').addEventListener('click', function () {
+    textEl.value = ''; b64El.value = ''; hexEl.value = '';
+    ok('ล้างแล้ว');
+  });
+}
+
+if (typeof document !== 'undefined') bootBase64Hex();
+</script>
+</body>
+</html>
